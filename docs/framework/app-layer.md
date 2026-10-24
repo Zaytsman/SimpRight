@@ -62,7 +62,7 @@ The demo site publishes its default customer's credentials, and other people's f
 - **Roles:** `default` (the run's customer) and `admin` ([`roles.ts`](../../src/config/roles.ts)); a scenario's `guest` is a test with `authMode: 'none'`.
 - **API fixtures** ([`src/api/fixtures/fixtures.ts`](../../src/api/fixtures/fixtures.ts)): every area has the variants its scenarios need (`xClient`, `xClientWithToken`, `xClientWithInvalidToken` with the malformed token `invalid-token`, `xClientForToken(token)`, `adminXService`, ...), plus `accessToken`, `authClient` and `authService`. Role tokens are read per request (`roleToken`), which the invoice PDF polls need: they run longer than a token lives. The variants are an explicit list rather than one factory fixture because their names follow the scenarios' token wording and show in each test's parameters; a factory would have saved about 300 lines but rewritten all 85 API specs (decided in the [review](13-code-review-2026-10.md)).
 - **Cleanup order:** a cart item blocks deleting its product (409), so a test registers the cart after the product, and the cart is removed first.
-- **UI fixtures** ([`src/ui/fixtures/fixtures.ts`](../../src/ui/fixtures/fixtures.ts)): `homePage`, `productPage`, `cartPage`, `rentalsPage` and `shoppingFlow`. Components are reached through their page (`homePage.productGrid`, `homePage.filters`).
+- **UI fixtures** ([`src/ui/fixtures/fixtures.ts`](../../src/ui/fixtures/fixtures.ts)): `homePage`, `productPage`, `cartPage` and `shoppingFlow`. Components are reached through their page (`homePage.productGrid`, `homePage.filters`).
 
 **The precondition fixtures** ([`src/ui/fixtures/preconditions/`](../../src/ui/fixtures/preconditions/), [3](03-fixtures.md#precondition-fixtures-srcuifixturespreconditions)):
 
@@ -74,13 +74,12 @@ The demo site publishes its default customer's credentials, and other people's f
 | `openProductPageInLondonTest` | The same, for a visitor in London (location offers show their discount) |
 | `openProductPageWithNewCustomerTest` | `openProductPageTest`, logged in as a customer registered for this test |
 | `openProductPageWithNewProductTest` | `openProductPageTest` for a product created for this test through the API (`createProductInStock`: a unique name, in stock, removed after the test), so other visitors can't change it |
-| `openRentalsPageTest` | The rentals page open |
 | `openHomePageWithProductInCartTest` | A cart with the in-stock product, made through the API and given to the browser, the home page open |
 | `openHomePageWithRentalAndProductInCartTest` | A rental and a product in the cart (the 15% combined discount checked as setup) |
 
 **The states** the fixtures apply are helpers: the visitor's location (`setVisitorLocation`), a cart (`setVisitorCart`, `putProductsInCart`) and a new customer (`newCustomerFixtures`, applied with `.extend`: it registers a customer through the API, logs the browser in as that customer, and after the test removes the customer's favourites, then the customer, since a user with favourites can't be deleted: 409).
 
-**`@fixtures`** ([`src/fixtures/index.ts`](../../src/fixtures/index.ts)) exports, next to `test` and `expect`: the nine precondition fixtures; the UI setup helpers (`putProductsInCart`, `putProductInCart`, `assertNoEcoRating`, `createProductInStock`, `findProductByName`, `catalogueProductNames`, `registerCustomerForTest`, `removeCartAfterTest`, `AMSTERDAM`); and every API step module with `export *`.
+**`@fixtures`** ([`src/fixtures/index.ts`](../../src/fixtures/index.ts)) exports, next to `test` and `expect`: the eight precondition fixtures; the UI setup helpers (`putProductsInCart`, `putProductInCart`, `assertNoEcoRating`, `createProductInStock`, `findProductByName`, `catalogueProductNames`, `registerCustomerForTest`, `removeCartAfterTest`, `AMSTERDAM`); and every API step module with `export *`.
 
 ## 4. The API layer ([4](04-api-layer.md))
 
@@ -126,9 +125,8 @@ src/ui/
     HomePage.ts           search, sort; holds productGrid, filters, pagination, priceRange
     ProductPage.ts        the product detail: prices, quantity, add to cart, favourites, related
     CartPage.ts           the checkout wizard: cart lines, totals, proceed; holds signInStep
-    RentalsPage.ts        the rentals overview; holds rentalGrid
     LoginPage.ts          project.uiLogin, for the storageState mode
-    components/           NavBar, ProductGrid, ProductFilters, Pagination, PriceRangeSlider, RentalGrid,
+    components/           NavBar, ProductGrid, ProductFilters, Pagination, PriceRangeSlider,
                           CheckoutCartLine, CheckoutSignInStep
   flows/ShoppingFlow.ts   openProduct(name): home, search, the product's card
   visitor/                setVisitorLocation, setVisitorCart
@@ -136,7 +134,7 @@ src/ui/
 
 **`AppPage`** ([`src/ui/pages/AppPage.ts`](../../src/ui/pages/AppPage.ts)) extends the core's `BasePage` and gives every page:
 
-- `navBar`, the [`NavBar`](../../src/ui/pages/components/NavBar.ts) component: `userMenu` (shown only when logged in: the check that a login worked), `cartQuantity`, `openCart()`, `openRentals()`, `openCategoriesMenu()`;
+- `navBar`, the [`NavBar`](../../src/ui/pages/components/NavBar.ts) component: `userMenu` (shown only when logged in: the check that a login worked), `cartQuantity`, `openCart()`;
 - `toast`, the app's ngx-toastr message (role `alert`);
 - `getCartId()`, the visitor's cart id from sessionStorage;
 - `goto(path)`, which throws **"Blocked by the site's Cloudflare bot check (environment): <path>"** when Cloudflare answers with its bot check instead of the app (the `cf-mitigated: challenge` header or the "Just a moment..." title), so the failure names the environment instead of a missing element.
@@ -149,7 +147,6 @@ Prices are read with `parseAmount` ([`src/utils/amounts.ts`](../../src/utils/amo
 | `ProductGrid` | The home and search grid: cards, names, prices, `openProduct(name)`, `waitForQueryResults` |
 | `ProductFilters` | The category and brand checkboxes in the sidebar |
 | `Pagination`, `PriceRangeSlider` | The page numbers; the ngx-slider price range |
-| `RentalGrid` | The rentals page's cards |
 | `CheckoutCartLine` | One line of the checkout's cart step: prices, quantity change, delete |
 | `CheckoutSignInStep` | Step 2 of the wizard: the login form, TOTP, proceed |
 
