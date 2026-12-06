@@ -43,8 +43,30 @@ A validator checks that every scenario and its test match: IDs, names, tags and 
 ✅ **API Coverage Tool** - measure API test coverage against documented API contracts.<br>
 ✅ **Test cases** - a searchable catalog of every scenario, with steps, status, known issues and links to the specs.<br>
 ✅ **Bug tracking** - one file per root cause, linked to the tests that hit it.<br>
-✅ **SimpRight Kit** - the scenario validator, the schemas and the portal are [npm packages](https://github.com/Zaytsman/SimpRightKit) other Playwright projects can use, and the AI agents are its Claude Code plugin; [SimpRightTemplate](https://github.com/Zaytsman/SimpRightTemplate) starts a new one, set up with Claude Code by `/simpright-setup`.<br>
 ✅ **AI agents** - contracts → scenarios → specs → review → healing, with human checkpoints.
+
+## Built with SimpRight Kit
+
+```mermaid
+flowchart LR
+  template["SimpRightTemplate v0.5.0<br/>the core and its docs, two seams"]
+  kit["SimpRight Kit 0.5.0<br/>CLI, scenarios, portal, CI actions,<br/>setup and QA skills, in one release"]
+  coverage["API coverage package<br/>private, optional"]
+  subgraph own [SimpRight]
+    app["The Toolshop's app layer"]
+    tests["About 770 scenarios and their specs,<br/>13 API contracts, 49 bugs"]
+    config["simpright.yml"]
+  end
+  template -- "a tag, by npx simpright upgrade" --> own
+  kit -- "Dependabot's pull request, then npm run apply" --> own
+  coverage -.-> own
+  own -- "CI on GitHub Actions" --> portal["Automation Portal<br/>on GitHub Pages"]
+  own -- "docs/wiki on main" --> wiki["The wiki"]
+```
+
+- [SimpRightTemplate](https://github.com/Zaytsman/SimpRightTemplate) holds the framework's core: the base classes and fixtures, the configuration, the page inspector, the conventions and the [framework's docs](docs/framework/README.md). SimpRight keeps them as the template ships them and moves to a new version with `npx simpright upgrade`; a new project starts from the template, set up with Claude Code by `/simpright-setup`.
+- The [SimpRight Kit](https://github.com/Zaytsman/SimpRightKit) is everything else, in one release: the `simpright` CLI and the `@simpright/scenarios` and `@simpright/portal` packages on npm, the CI actions, and the Claude Code skills for the setup and the QA agents. Dependabot proposes a new release in one pull request, and `npm run apply` writes the generated files (the workflows, the agents) from `simpright.yml`.
+- SimpRight's own part is the [Toolshop's app layer](docs/framework/app-layer.md), the scenarios, specs, contracts and bugs, and its `simpright.yml`. A private package measures the API tests against the contracts when it's installed.
 
 ## How the AI agents work together
 
@@ -108,7 +130,7 @@ Please don't open public issues for security problems. Follow [SECURITY.md](SECU
 ## Status
 
 > [!NOTE]
-> SimpRight is a demo framework. It tests a public demo shop that other people use at the same time and that re-seeds its data every hour, so the tests are written to cope with shared, changing data. Every API scenario is automated; the UI suite is partly automated, and its remaining scenarios are written and waiting.
+> SimpRight is a demo framework. It tests a public demo shop that other people use at the same time and that re-seeds its data every hour, so the tests are written to cope with shared, changing data. Every API scenario is automated; the UI suite is partly automated, and its remaining scenarios are written and waiting. SimpRight is also the first project built on SimpRightTemplate and the SimpRight Kit, and takes each of their releases first, on the way to their 1.0.
 
 ## License
 
