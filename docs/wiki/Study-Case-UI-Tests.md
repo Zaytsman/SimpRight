@@ -51,7 +51,7 @@ The `ui-test-engineer` agent inspects the pages, then plans: the specs, and the 
 
 **Expect a failure:** the story and the app don't agree on one text in the checkout. Leave it failing for now. Commit.
 
-See [/simpright-qa-implement-ui-scenarios](Implement-UI-Scenarios) and [UI Layer](UI-Layer) for how pages and components are built.
+See [/simpright-qa-implement-ui-scenarios](Implement-UI-Scenarios) and the [UI layer](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/06-ui-layer.md) for how pages and components are built (the Toolshop's own: the [app layer](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/app-layer.md#6-the-ui-layer-6)).
 
 ## 4. Record the bug
 

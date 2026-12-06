@@ -93,7 +93,7 @@ Everything is in the **[wiki](https://github.com/Zaytsman/SimpRight/wiki)**:
 | [Study Case](https://github.com/Zaytsman/SimpRight/wiki/Study-Case) | Build API and UI tests with the AI skills, step by step |
 | [Skills](https://github.com/Zaytsman/SimpRight/wiki#skills) | The Claude Code slash commands and the agents they start |
 | [Continuous Integration](https://github.com/Zaytsman/SimpRight/wiki/CI-Pipeline) | The workflows, schedules, publishing and the dashboard |
-| [Framework](https://github.com/Zaytsman/SimpRight/wiki/Architecture) | How the framework is designed, area by area |
+| [Framework](docs/framework/README.md) | How the framework is designed, area by area: SimpRightTemplate's documents and SimpRight's app layer |
 
 The exact conventions a new test must follow are in [docs/framework/conventions.md](docs/framework/conventions.md), the framework's, and [CLAUDE.md](CLAUDE.md), SimpRight's own.
 

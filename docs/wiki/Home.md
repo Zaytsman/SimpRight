@@ -73,18 +73,21 @@ Each slash command, the agent it starts and what you get:
 
 ## Framework
 
-How the framework is designed, one page per area (the rules a new test must follow are in [conventions.md](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/conventions.md), SimpRight's own in [CLAUDE.md](https://github.com/Zaytsman/SimpRight/blob/main/CLAUDE.md)):
+How the framework is designed, one document per area, in the repository's [`docs/framework/`](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/README.md). Documents 1–11 are [SimpRightTemplate](https://github.com/Zaytsman/SimpRightTemplate)'s, kept as the template ships them, so they always describe the core SimpRight has; the app layer is SimpRight's own. The rules a new test must follow are in [conventions.md](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/conventions.md), SimpRight's own in [CLAUDE.md](https://github.com/Zaytsman/SimpRight/blob/main/CLAUDE.md).
 
-1. [Architecture](Architecture): the layers, the folders, what happens during a run, the design principles.
-2. [Configuration](Configuration): environments, secrets, `env.ts`, `playwright.config.ts`, projects, the run's customer, login modes.
-3. [Fixtures](Fixtures): the fixture tree: shared, API and UI fixtures, precondition fixtures, cleanup, what `@fixtures` exports.
-4. [API Layer](API-Layer): `BaseClient`, clients, services, DTOs, tokens, error handling, the coverage hook.
-5. [API Specs](API-Specs): how an API test is written: steps, shared checks, step helpers, templates, attachments.
-6. [UI Layer](UI-Layer): pages, components, dialogs, flows, waits, visitor state, Cloudflare handling.
-7. [UI Specs](UI-Specs): how a UI test is written: preconditions, setup helpers, steps and checks.
-8. [Test Data](Test-Data): seeded constants, factories, unique names, throwaway users, cleanup, shared-data safety.
-9. [Scenarios, Bugs and Validation](Scenarios-Bugs-and-Validation): scenario files, bug files, the project profile, the validator and the project check (`doctor`), the step-title check, the smoke set.
-10. [Reporting and Secrets](Reporting-and-Secrets): reporters, attachments, assertion messages, masking, what never reaches a report.
+1. [Architecture](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/01-architecture.md): the layers, the folders, the core and the app, what happens during a run, the design principles.
+2. [Configuration](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/02-configuration.md): environments, secrets, `env.ts`, `playwright.config.ts`, the projects, the project file and its logins, users created for the run.
+3. [Fixtures](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/03-fixtures.md): the fixture tree: shared, API and UI fixtures, precondition fixtures, cleanup, what `@fixtures` exports.
+4. [API Layer](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/04-api-layer.md): `BaseClient`, clients, services, DTOs, tokens, error handling, the coverage hook.
+5. [API Specs](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/05-api-specs.md): how an API test is written: steps, the shared checks and send helpers, templates, attachments.
+6. [UI Layer](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/06-ui-layer.md): pages, components, dialogs, flows, waiting for the app.
+7. [UI Specs](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/07-ui-specs.md): how a UI test is written: preconditions, setup helpers, steps and checks.
+8. [Test Data](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/08-test-data.md): seeded constants, factories, unique names, users, cleanup, shared-data safety.
+9. [Scenarios, Bugs and Validation](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/09-scenarios-and-bugs.md): scenario and bug files, `simpright.yml`, the validator, `doctor`, the step-title check, the smoke set.
+10. [Reporting and Secrets](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/10-reporting-and-secrets.md): reporters, failure messages, attachments, masking, what never reaches a report.
+11. [The Page Inspector](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/11-page-inspector.md): a live page's test ids and accessibility tree, read-only.
+
+SimpRight's own: [The Toolshop App Layer](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/app-layer.md), what SimpRight builds on the core for the Toolshop, one section per document above: the API login and the run's customer, the clients, checks and templates, `AppPage`, the visitor's state and the checkout, the fixtures and setup helpers, the test data, the smoke set.
 
 ## Links
 
