@@ -122,7 +122,7 @@ After every batch, a step-title check compared each test's steps with its scenar
 | 3 | The cart fixtures opened `/`, then `CartPage.open()` loaded it again (12 tests); `ShoppingFlow.goToCart` duplicated it | `open()` loads `/` only when no app page is open; `goToCart` removed |
 | 4 | `CartPage.open()` couldn't tell "the cart didn't load" from "it rendered slowly" | It waits for `GET /carts/{id}` and fails with what happened |
 | 5 | Five hand-written network-wait predicates | `waitForApiResponse(page, method, path, matches?)` |
-| 6 | Repeated checks in specs | Spec-local check functions ([7](07-ui-specs.md#changed-in-the-review)) |
+| 6 | Repeated checks in specs | Spec-local check functions ([7](https://github.com/Zaytsman/SimpRight/blob/a6c5f81/docs/framework/07-ui-specs.md#changed-in-the-review)) |
 | nits | Dead code (`addProductToCart`, `NavBar.openHome`/`openSignIn`, `ProductGrid.noResults`, the `loginPage` fixture, an exported token key, a favourites cleanup of a brand-new customer); `BaseDialog` not a component and with an unused `config`; toasts per page, a product lookup ×2, customer registration ×2 | Removed; `BaseDialog extends BaseComponent`; `BasePage.toast`, `findProductByName`, `registerCustomerForTest` |
 
 The first triple run of the cart specs found two more problems. UI-055 lost a click on the cart link made right after a fresh page load: this was the cause of the old "cart never rendered" flake. UI-050 got the cart's `GET` answer only after the 10-second wait. `CartPage.open()` now waits for the home page to load first and reports a missing answer clearly. After that the cart specs passed three times in a row (51/51), and the whole UI project passed (60/60).
@@ -140,7 +140,7 @@ Checked locally: the publish scripts against a bare repository (first publish, n
 
 ## Slice 7: propagate
 
-The sweep found no references to removed code. The gaps were in what the agents are told to reuse ([12](12-ai-agents.md#changed-in-the-review)):
+The sweep found no references to removed code. The gaps were in what the agents are told to reuse ([12](https://github.com/Zaytsman/SimpRight/blob/a6c5f81/docs/framework/12-ai-agents.md#changed-in-the-review)):
 
 - **The profile** had no exemplar for `apiChecks.ts` or `apiSteps.ts`, so the API engineer never read them. This was the root of the spec-local helpers. Added as `checks` and `steps`, with a reuse rule.
 - **The review checklists, `CLAUDE.md`, the four code-writing skills and the wiki** now name the rules the slices set. This includes the wiki's sample API spec, which showed the style from before the review.

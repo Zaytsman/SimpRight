@@ -27,8 +27,6 @@ When a page here and the conventions (`conventions.md`, `CLAUDE.md`) disagree, t
 | 8 | [Test data](08-test-data.md) | Seeded constants, factories, unique names, throwaway users, cleanup, shared-data safety |
 | 9 | [Scenarios and bugs](09-scenarios-and-bugs.md) | Scenario files, bug files, the project profile, the validator and the project check (`doctor`), the step-title check, the smoke set |
 | 10 | [Reporting and secrets](10-reporting-and-secrets.md) | Reporters, attachments, assertion messages, masking, what never reaches a report |
-| 11 | [CI and publishing](11-ci-and-publishing.md) | The workflows, the reusable test job, GitHub Pages, hardening, Dependabot |
-| 12 | [AI agents](12-ai-agents.md) | The agents and skills, the profile they read, the exemplars they copy |
 | 13 | [Code review, October 2026](13-code-review-2026-10.md) | What the global review found and changed, slice by slice, with the numbers |
 
 Every area document ends with a **"Changed in the review"** section: the short list for that area. Document 13 has the full story.
@@ -38,8 +36,8 @@ Every area document ends with a **"Changed in the review"** section: the short l
 - **New to the project:** 1 → 2 → 3, then 4–5 (API) or 6–7 (UI).
 - **Writing an API test:** 5, with 4 and 8 for the parts it uses.
 - **Writing a UI test:** 7, with 6 and 8.
-- **Reviewing or maintaining CI:** 11 and 10.
-- **Working with the agents:** 12 and 9.
+- **Reviewing or maintaining CI:** the wiki's [CI Pipeline](https://github.com/Zaytsman/SimpRight/wiki/CI-Pipeline) and the pages next to it, then 10.
+- **Working with the agents:** [`docs/AI_WORKFLOW.md`](../AI_WORKFLOW.md), then 9.
 
 ## Numbers (2026-10-18)
 

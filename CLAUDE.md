@@ -50,7 +50,7 @@ Details: `docs/framework/04-api-layer.md`, `docs/framework/06-ui-layer.md`.
 ## Layout
 
 - `src/ui/visitor/`: the app's browser-storage state (location, cart).
-- **The QA agents and their commands come from the kit's `simpright-qa` plugin** (the agents part, `parts.agents`; overview in `docs/framework/12-ai-agents.md`). `npm run apply` writes it as plain files: the skills in `.claude/skills/simpright-qa-*/`, the agents in `.claude/agents/simpright-qa-*.md`, the shared rules in `.claude/simpright-qa/`, and the kit's setup skills (`/simpright-setup`, `/simpright-doctor`) next to them. The commands are `/simpright-qa-<skill>`.
+- **The QA agents and their commands come from the kit's `simpright-qa` plugin** (the agents part, `parts.agents`; overview in `docs/AI_WORKFLOW.md`). `npm run apply` writes it as plain files: the skills in `.claude/skills/simpright-qa-*/`, the agents in `.claude/agents/simpright-qa-*.md`, the shared rules in `.claude/simpright-qa/`, and the kit's setup skills (`/simpright-setup`, `/simpright-doctor`) next to them. The commands are `/simpright-qa-<skill>`.
   - They load in every session (the desktop app, the terminal, VS Code, the cloud), with no install and no trusted folder. Never edit them by hand: `apply` writes them again with each kit version and stops on a changed file.
   - The chain is contracts → scenarios → specs; stories and bugs go through `/simpright-qa-analyze-requirements`. The agents read `simpright.yml` (`agents`, and the app's source at `paths.appSource`) and the conventions, and keep no project facts of their own.
 - `docs/framework/`: how the framework works, one document per area, and `conventions.md`; when a change alters how an area works, update its document too.
@@ -69,7 +69,7 @@ Details: `docs/framework/02-configuration.md`.
 
 ## CI and GitHub Pages
 
-Details: `docs/framework/11-ci-and-publishing.md` and the wiki's CI and Pages pages.
+Details: the wiki's CI pages (`docs/wiki/CI-Pipeline.md`, `Scheduled-Runs.md`, `CI-Runs.md`, `GitHub-Pages-Publishing.md`) and the kit's `actions/README.md`.
 - **The workflows and `.github/dependabot.yml` are generated** by `npm run apply` (`simpright apply`) from `simpright.yml` (`parts.ci`): never edit them by hand. After a change to `runs`, `ci` or `parts`, a new folder under `tests/ui` or `tests/api` (the custom runs' `area` options) or a new kit version, run `npm run apply -- --dry-run`, read the diff, then `npm run apply`. `.simpright/state.json` (committed) records what it wrote; `doctor` fails `verify` until the files match.
 - `playwright-run.yml` is the reusable test job; its callers are the scheduled (`run-ui-tests.yml`, `run-api-tests.yml`), manual (`custom-*-tests.yml`) and smoke (`smoke-tests.yml`) workflows. Its `keep-runs` input (default 10) sets how many runs of the family stay on Pages; `squash-gh-pages.yml` (monthly) replaces the `gh-pages` history with one commit.
 - **Each caller comes from a `runs` entry in `simpright.yml`:** its `id` is the caller's `family`, its `workflow` the file name, which never changes once the workflow has run (GitHub numbers a workflow's runs per file, and the portal keeps a family's highest numbers).

@@ -85,8 +85,6 @@ How the framework is designed, one page per area (the rules a new test must foll
 8. [Test Data](Test-Data): seeded constants, factories, unique names, throwaway users, cleanup, shared-data safety.
 9. [Scenarios, Bugs and Validation](Scenarios-Bugs-and-Validation): scenario files, bug files, the project profile, the validator and the project check (`doctor`), the step-title check, the smoke set.
 10. [Reporting and Secrets](Reporting-and-Secrets): reporters, attachments, assertion messages, masking, what never reaches a report.
-11. [CI and Publishing](CI-and-Publishing): the workflows, the reusable test job, GitHub Pages, hardening, Dependabot.
-12. [AI Agents](AI-Agents): the agents and skills, the profile they read, the exemplars they copy.
 
 ## Links
 

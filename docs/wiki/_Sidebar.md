@@ -52,5 +52,3 @@
 - [Test Data](Test-Data)
 - [Scenarios, Bugs and Validation](Scenarios-Bugs-and-Validation)
 - [Reporting and Secrets](Reporting-and-Secrets)
-- [CI and Publishing](CI-and-Publishing)
-- [AI Agents](AI-Agents)
