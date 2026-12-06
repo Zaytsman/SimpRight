@@ -9,7 +9,7 @@ The framework's conventions, which the sections below add to:
 
 ## Project
 
-SimpRight is an automated test framework built with TypeScript and Playwright, covering both UI and API testing. It is in early scaffolding: the core layers and a few example tests exist, and most of the app is not covered yet.
+SimpRight is an automated test framework built with TypeScript and Playwright, covering both UI and API testing of the Toolshop demo app. Every API scenario is automated; the UI suite is partly automated, and its remaining scenarios are written and waiting (`npm run validate:scenarios` prints the counts). It's the first project built on SimpRightTemplate and the SimpRight Kit.
 
 ## Commands
 
