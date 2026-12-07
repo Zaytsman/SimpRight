@@ -394,7 +394,7 @@
       </div>
       <div>
         <h1>API Coverage Report</h1>
-        <div class="generated-at">Generated: 2026-12-04T03:14:44.006Z</div>
+        <div class="generated-at">Generated: 2026-12-07T11:36:58.739Z</div>
       </div>
     </header>
 
@@ -407,7 +407,7 @@
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-title">Overall Coverage</div>
-        <div class="stat-value color-success">97%</div>
+        <div class="stat-value color-success">98%</div>
         <div class="stat-sub">Across all API endpoints</div>
       </div>
       <div class="stat-card">
@@ -417,8 +417,8 @@
       </div>
       <div class="stat-card">
         <div class="stat-title">Status Codes</div>
-        <div class="stat-value color-success">246 / 256</div>
-        <div class="stat-sub">96% documented codes tested</div>
+        <div class="stat-value color-success">248 / 256</div>
+        <div class="stat-sub">97% documented codes tested</div>
       </div>
       <div class="stat-card">
         <div class="stat-title">Required Fields</div>
@@ -458,14 +458,14 @@
         <tr>
           <td><strong>Carts</strong></td>
           <td>6 / 6 (100%)</td>
-          <td>13 / 15 (87%)</td>
+          <td>15 / 15 (100%)</td>
           <td>4 / 4 (100%)</td>
           <td style="width: 250px;">
             <div style="display: flex; align-items: center; gap: 10px;">
               <div class="progress-bar-container">
-                <div class="progress-bar-fill fill-green" style="width: 90%;"></div>
+                <div class="progress-bar-fill fill-green" style="width: 100%;"></div>
               </div>
-              <span style="font-weight: 600; font-size: 13px; min-width: 35px;">90%</span>
+              <span style="font-weight: 600; font-size: 13px; min-width: 35px;">100%</span>
             </div>
           </td>
         </tr>
@@ -1045,7 +1045,7 @@
             <span class="service-tag">Carts</span>
           </div>
           <div class="endpoint-right">
-            <span class="hits-badge hits-covered">91 calls</span>
+            <span class="hits-badge hits-covered">95 calls</span>
             <div style="width: 100px;">
               <div class="progress-bar-container">
                 <div class="progress-bar-fill fill-green" style="width: 100%;"></div>
@@ -1094,7 +1094,7 @@
             <span class="service-tag">Carts</span>
           </div>
           <div class="endpoint-right">
-            <span class="hits-badge hits-covered">45 calls</span>
+            <span class="hits-badge hits-covered">50 calls</span>
             <div style="width: 100px;">
               <div class="progress-bar-container">
                 <div class="progress-bar-fill fill-green" style="width: 100%;"></div>
@@ -1109,7 +1109,7 @@
           <p style="margin-bottom: 14px; color: var(--text-muted); font-size: 14px;"><strong>Add item to cart:</strong> Adds a product to the cart. When the product is already in the cart, its quantity is **increased** by `quantity` (`firstOrCreate` + `increment`); no second line is created (1 + 2 = 3, 99 + 99 = 198). _(verified)_ The service&#039;s own test adds 2 to an item with quantity 1 and expects 3. _(source)_</p>
           <div class="details-grid">
             <div class="detail-section">
-              <div class="detail-heading">Status Codes (5 tested / 4 documented)</div>
+              <div class="detail-heading">Status Codes (4 tested / 4 documented)</div>
               <div class="tag-list">
                 <span class="tag tag-success">200 ✓</span><span class="tag tag-success">400 ✓</span><span class="tag tag-success">404 ✓</span><span class="tag tag-success">422 ✓</span>
               </div>
@@ -1135,7 +1135,7 @@
           </div>
         </div>
       </div>
-      <div class="endpoint-card" id="endpoint-get-carts-cartid" data-service="Carts" data-covered="true" data-coverage="70" data-search="GET /carts/:cartId Get cart">
+      <div class="endpoint-card" id="endpoint-get-carts-cartid" data-service="Carts" data-covered="true" data-coverage="100" data-search="GET /carts/:cartId Get cart">
         <div class="endpoint-header" onclick="toggleDetails(this)">
           <div class="endpoint-left">
             <span class="method-badge method-GET">GET</span>
@@ -1143,13 +1143,13 @@
             <span class="service-tag">Carts</span>
           </div>
           <div class="endpoint-right">
-            <span class="hits-badge hits-covered">34 calls</span>
+            <span class="hits-badge hits-covered">38 calls</span>
             <div style="width: 100px;">
               <div class="progress-bar-container">
-                <div class="progress-bar-fill fill-yellow" style="width: 70%;"></div>
+                <div class="progress-bar-fill fill-green" style="width: 100%;"></div>
               </div>
             </div>
-            <span style="font-size: 13px; font-weight: 700; width: 40px; text-align: right;">70%</span>
+            <span style="font-size: 13px; font-weight: 700; width: 40px; text-align: right;">100%</span>
             <span class="chevron">▼</span>
           </div>
         </div>
@@ -1160,7 +1160,7 @@
             <div class="detail-section">
               <div class="detail-heading">Status Codes (2 tested / 2 documented)</div>
               <div class="tag-list">
-                <span class="tag tag-success">200 ✓</span><span class="tag tag-missing">404 ✗</span>
+                <span class="tag tag-success">200 ✓</span><span class="tag tag-success">404 ✓</span>
               </div>
             </div>
             <div class="detail-section">
@@ -1256,7 +1256,7 @@
           <p style="margin-bottom: 14px; color: var(--text-muted); font-size: 14px;"><strong>Remove product from cart:</strong> Deletes the cart&#039;s line for this product and recalculates the cart&#039;s combined (rental + product) discount. _(source)_</p>
           <div class="details-grid">
             <div class="detail-section">
-              <div class="detail-heading">Status Codes (3 tested / 2 documented)</div>
+              <div class="detail-heading">Status Codes (2 tested / 2 documented)</div>
               <div class="tag-list">
                 <span class="tag tag-success">204 ✓</span><span class="tag tag-success">404 ✓</span>
               </div>
@@ -1282,7 +1282,7 @@
           </div>
         </div>
       </div>
-      <div class="endpoint-card" id="endpoint-delete-carts-cartid" data-service="Carts" data-covered="true" data-coverage="70" data-search="DELETE /carts/:cartId Delete cart">
+      <div class="endpoint-card" id="endpoint-delete-carts-cartid" data-service="Carts" data-covered="true" data-coverage="100" data-search="DELETE /carts/:cartId Delete cart">
         <div class="endpoint-header" onclick="toggleDetails(this)">
           <div class="endpoint-left">
             <span class="method-badge method-DELETE">DELETE</span>
@@ -1290,13 +1290,13 @@
             <span class="service-tag">Carts</span>
           </div>
           <div class="endpoint-right">
-            <span class="hits-badge hits-covered">93 calls</span>
+            <span class="hits-badge hits-covered">97 calls</span>
             <div style="width: 100px;">
               <div class="progress-bar-container">
-                <div class="progress-bar-fill fill-yellow" style="width: 70%;"></div>
+                <div class="progress-bar-fill fill-green" style="width: 100%;"></div>
               </div>
             </div>
-            <span style="font-size: 13px; font-weight: 700; width: 40px; text-align: right;">70%</span>
+            <span style="font-size: 13px; font-weight: 700; width: 40px; text-align: right;">100%</span>
             <span class="chevron">▼</span>
           </div>
         </div>
@@ -1307,7 +1307,7 @@
             <div class="detail-section">
               <div class="detail-heading">Status Codes (2 tested / 2 documented)</div>
               <div class="tag-list">
-                <span class="tag tag-success">204 ✓</span><span class="tag tag-missing">404 ✗</span>
+                <span class="tag tag-success">204 ✓</span><span class="tag tag-success">404 ✓</span>
               </div>
             </div>
             <div class="detail-section">
@@ -3301,7 +3301,7 @@ The check runs only for the five exact values in Enums. For any other `payment_m
             <span class="service-tag">Products</span>
           </div>
           <div class="endpoint-right">
-            <span class="hits-badge hits-covered">186 calls</span>
+            <span class="hits-badge hits-covered">180 calls</span>
             <div style="width: 100px;">
               <div class="progress-bar-container">
                 <div class="progress-bar-fill fill-green" style="width: 100%;"></div>
@@ -3316,7 +3316,7 @@ The check runs only for the five exact values in Enums. For any other `payment_m
           <p style="margin-bottom: 14px; color: var(--text-muted); font-size: 14px;"><strong>List products:</strong> Returns the products, 9 per page. Without `is_rental`, rental products are excluded (`is_rental` defaults to false). _(verified)_</p>
           <div class="details-grid">
             <div class="detail-section">
-              <div class="detail-heading">Status Codes (3 tested / 2 documented)</div>
+              <div class="detail-heading">Status Codes (2 tested / 2 documented)</div>
               <div class="tag-list">
                 <span class="tag tag-success">200 ✓</span><span class="tag tag-success">500 ✓</span>
               </div>
@@ -3399,7 +3399,7 @@ The check runs only for the five exact values in Enums. For any other `payment_m
             <span class="service-tag">Products</span>
           </div>
           <div class="endpoint-right">
-            <span class="hits-badge hits-covered">98 calls</span>
+            <span class="hits-badge hits-covered">103 calls</span>
             <div style="width: 100px;">
               <div class="progress-bar-container">
                 <div class="progress-bar-fill fill-green" style="width: 100%;"></div>
@@ -3595,7 +3595,7 @@ The check runs only for the five exact values in Enums. For any other `payment_m
             <span class="service-tag">Products</span>
           </div>
           <div class="endpoint-right">
-            <span class="hits-badge hits-covered">95 calls</span>
+            <span class="hits-badge hits-covered">100 calls</span>
             <div style="width: 100px;">
               <div class="progress-bar-container">
                 <div class="progress-bar-fill fill-green" style="width: 100%;"></div>
@@ -3610,7 +3610,7 @@ The check runs only for the five exact values in Enums. For any other `payment_m
           <p style="margin-bottom: 14px; color: var(--text-muted); font-size: 14px;"><strong>Delete product:</strong> Deletes a product. Admin only. _(source)_</p>
           <div class="details-grid">
             <div class="detail-section">
-              <div class="detail-heading">Status Codes (6 tested / 5 documented)</div>
+              <div class="detail-heading">Status Codes (5 tested / 5 documented)</div>
               <div class="tag-list">
                 <span class="tag tag-success">204 ✓</span><span class="tag tag-success">401 ✓</span><span class="tag tag-success">403 ✓</span><span class="tag tag-success">404 ✓</span><span class="tag tag-success">409 ✓</span>
               </div>
@@ -4134,7 +4134,7 @@ The check runs only for the five exact values in Enums. For any other `payment_m
             <span class="service-tag">Users</span>
           </div>
           <div class="endpoint-right">
-            <span class="hits-badge hits-covered">150 calls</span>
+            <span class="hits-badge hits-covered">151 calls</span>
             <div style="width: 100px;">
               <div class="progress-bar-container">
                 <div class="progress-bar-fill fill-green" style="width: 91%;"></div>
@@ -4855,7 +4855,7 @@ The check runs only for the five exact values in Enums. For any other `payment_m
             <a class="nav-file-link" href="#contract/Carts_API.md" data-file="Carts_API.md">Carts <span class="nav-file-name">Carts_API.md · 6 endpoints, 6 covered</span></a>
           </div>
           <ul class="nav-endpoints" id="nav-endpoints-1" hidden>
-            <li><a href="#contract/Carts_API.md/post-carts" title="POST /carts"><span class="mini-method method-POST">POST</span><span class="mini-path">/carts</span><span class="mini-pct color-success">100%</span></a></li><li><a href="#contract/Carts_API.md/post-carts-cartid" title="POST /carts/:cartId"><span class="mini-method method-POST">POST</span><span class="mini-path">/carts/{cartId}</span><span class="mini-pct color-success">100%</span></a></li><li><a href="#contract/Carts_API.md/get-carts-cartid" title="GET /carts/:cartId"><span class="mini-method method-GET">GET</span><span class="mini-path">/carts/{cartId}</span><span class="mini-pct color-warning">70%</span></a></li><li><a href="#contract/Carts_API.md/put-carts-cartid-product-quantity" title="PUT /carts/:cartId/product/quantity"><span class="mini-method method-PUT">PUT</span><span class="mini-path">/carts/{cartId}/product/quantity</span><span class="mini-pct color-success">100%</span></a></li><li><a href="#contract/Carts_API.md/delete-carts-cartid-product-productid" title="DELETE /carts/:cartId/product/:productId"><span class="mini-method method-DELETE">DELETE</span><span class="mini-path">/carts/{cartId}/product/{productId}</span><span class="mini-pct color-success">100%</span></a></li><li><a href="#contract/Carts_API.md/delete-carts-cartid" title="DELETE /carts/:cartId"><span class="mini-method method-DELETE">DELETE</span><span class="mini-path">/carts/{cartId}</span><span class="mini-pct color-warning">70%</span></a></li>
+            <li><a href="#contract/Carts_API.md/post-carts" title="POST /carts"><span class="mini-method method-POST">POST</span><span class="mini-path">/carts</span><span class="mini-pct color-success">100%</span></a></li><li><a href="#contract/Carts_API.md/post-carts-cartid" title="POST /carts/:cartId"><span class="mini-method method-POST">POST</span><span class="mini-path">/carts/{cartId}</span><span class="mini-pct color-success">100%</span></a></li><li><a href="#contract/Carts_API.md/get-carts-cartid" title="GET /carts/:cartId"><span class="mini-method method-GET">GET</span><span class="mini-path">/carts/{cartId}</span><span class="mini-pct color-success">100%</span></a></li><li><a href="#contract/Carts_API.md/put-carts-cartid-product-quantity" title="PUT /carts/:cartId/product/quantity"><span class="mini-method method-PUT">PUT</span><span class="mini-path">/carts/{cartId}/product/quantity</span><span class="mini-pct color-success">100%</span></a></li><li><a href="#contract/Carts_API.md/delete-carts-cartid-product-productid" title="DELETE /carts/:cartId/product/:productId"><span class="mini-method method-DELETE">DELETE</span><span class="mini-path">/carts/{cartId}/product/{productId}</span><span class="mini-pct color-success">100%</span></a></li><li><a href="#contract/Carts_API.md/delete-carts-cartid" title="DELETE /carts/:cartId"><span class="mini-method method-DELETE">DELETE</span><span class="mini-path">/carts/{cartId}</span><span class="mini-pct color-success">100%</span></a></li>
           </ul>
         </div>
         <div class="nav-file" data-file="Categories_API.md">
@@ -5108,7 +5108,7 @@ Same shape as <code>GET /brands/search</code>, with the header <code>Accept-Quer
 <h2 id="contract-carts-api-md--data-required-for-successful-requests">Data required for successful requests</h2>
 <div class="table-wrap"><table><thead><tr><th>Data</th><th>Needed by</th><th>Requirements</th></tr></thead><tbody><tr><td>Cart id (ULID)</td><td>every endpoint except <code>POST /carts</code></td><td>The <code>id</code> returned by <code>POST /carts</code>. Carts are never listed, so a test must create its own (and delete it afterwards).</td></tr><tr><td>Product id (ULID)</td><td><code>POST /carts/{cartId}</code>, <code>PUT /carts/{cartId}/product/quantity</code> (<code>product_id</code>)</td><td>An existing product (<code>exists:products,id</code>), e.g. an <code>id</code> from <code>GET /products</code>. An unknown id gives <code>422</code>.</td></tr><tr><td>Quantity</td><td><code>POST /carts/{cartId}</code>, <code>PUT /carts/{cartId}/product/quantity</code></td><td>An integer from 1 to 99.</td></tr><tr><td>A product that isn&#039;t &quot;Thor Hammer&quot;</td><td>quantities above 1</td><td>The product named exactly <code>Thor Hammer</code> (seeded) is limited to one per cart. The rule matches the name, so a product created with that name gets the same limit.</td></tr><tr><td>Coordinates (optional)</td><td><code>POST /carts</code> (<code>lat</code>, <code>lng</code>)</td><td>Only needed for the location discount: within 2 degrees of one of the cities listed under Enums.</td></tr></tbody></table></div>
 <h2 id="contract-carts-api-md--endpoints">Endpoints</h2>
-<h3 id="contract-carts-api-md--post-carts">1. Create cart<a class="cov-chip chip-covered" href="#coverage/endpoint-post-carts" title="Show on the coverage tab">91 calls · 100%</a></h3>
+<h3 id="contract-carts-api-md--post-carts">1. Create cart<a class="cov-chip chip-covered" href="#coverage/endpoint-post-carts" title="Show on the coverage tab">95 calls · 100%</a></h3>
 <p>Creates an empty cart and returns its id. The optional coordinates are stored on the cart and later decide the location discount of the items added to it. Nothing is validated. <em>(source)</em></p>
 <p><strong>Endpoint:</strong> <code>POST /carts</code></p>
 <p><strong>Auth:</strong> None <em>(verified)</em></p>
@@ -5124,7 +5124,7 @@ Same shape as <code>GET /brands/search</code>, with the header <code>Accept-Quer
 }</code></pre>
 <p>The handler has no error branch of its own. The source doesn&#039;t show what happens with a non-numeric <code>lat</code>/<code>lng</code> (the columns are <code>decimal</code>; the database may reject the value, which the global handler would turn into a <code>500</code>).</p>
 <hr>
-<h3 id="contract-carts-api-md--post-carts-cartid">2. Add item to cart<a class="cov-chip chip-covered" href="#coverage/endpoint-post-carts-cartid" title="Show on the coverage tab">45 calls · 100%</a></h3>
+<h3 id="contract-carts-api-md--post-carts-cartid">2. Add item to cart<a class="cov-chip chip-covered" href="#coverage/endpoint-post-carts-cartid" title="Show on the coverage tab">50 calls · 100%</a></h3>
 <p>Adds a product to the cart. When the product is already in the cart, its quantity is <strong>increased</strong> by <code>quantity</code> (<code>firstOrCreate</code> + <code>increment</code>); no second line is created (1 + 2 = 3, 99 + 99 = 198). <em>(verified)</em> The service&#039;s own test adds 2 to an item with quantity 1 and expects 3. <em>(source)</em></p>
 <p><strong>Endpoint:</strong> <code>POST /carts/{cartId}</code></p>
 <p><strong>Auth:</strong> None <em>(verified)</em></p>
@@ -5152,7 +5152,7 @@ Same shape as <code>GET /brands/search</code>, with the header <code>Accept-Quer
 200 OK
 { &quot;result&quot;: &quot;item added or updated&quot; }</code></pre>
 <hr>
-<h3 id="contract-carts-api-md--get-carts-cartid">3. Get cart<a class="cov-chip chip-covered" href="#coverage/endpoint-get-carts-cartid" title="Show on the coverage tab">34 calls · 70%</a></h3>
+<h3 id="contract-carts-api-md--get-carts-cartid">3. Get cart<a class="cov-chip chip-covered" href="#coverage/endpoint-get-carts-cartid" title="Show on the coverage tab">38 calls · 100%</a></h3>
 <p>Returns the cart with its items, each with its product. For an item with a non-zero <code>discount_percentage</code>, <code>discounted_price</code> is added: the product price minus the discount, rounded to 2 decimals. <em>(source)</em></p>
 <p><strong>Endpoint:</strong> <code>GET /carts/{cartId}</code></p>
 <p><strong>Auth:</strong> None <em>(verified)</em></p>
@@ -5162,7 +5162,7 @@ Same shape as <code>GET /brands/search</code>, with the header <code>Accept-Quer
 <pre><code class="lang-ts">Cart   // see Data Models</code></pre>
 <p>The route has no cache headers (<code>Cache-Control: no-cache, private</code>), unlike the product routes. <em>(verified)</em></p>
 <p><strong>Error Responses:</strong></p>
-<ul><li><code>404 Not Found</code>: no cart with this id (also for a malformed id such as <code>abc</code>), with <code>{ message: &quot;Requested item not found&quot; }</code> from the global handler <em>(verified)</em><span class="st st-miss" title="No test got 404">✗ not tested</span></li></ul>
+<ul><li><code>404 Not Found</code>: no cart with this id (also for a malformed id such as <code>abc</code>), with <code>{ message: &quot;Requested item not found&quot; }</code> from the global handler <em>(verified)</em><span class="st st-ok" title="A test got 404">✓ tested</span></li></ul>
 <hr>
 <h3 id="contract-carts-api-md--put-carts-cartid-product-quantity">4. Update item quantity<a class="cov-chip chip-covered" href="#coverage/endpoint-put-carts-cartid-product-quantity" title="Show on the coverage tab">9 calls · 100%</a></h3>
 <p>Sets (replaces) the quantity of a product that is in the cart. <em>(source)</em></p>
@@ -5195,14 +5195,14 @@ Same shape as <code>GET /brands/search</code>, with the header <code>Accept-Quer
 <p><strong>Error Responses:</strong></p>
 <ul><li><code>404 Not Found</code>: no cart with this id, with <code>{ message: &quot;Cart doesnt exists&quot; }</code> <em>(verified)</em><span class="st st-ok" title="A test got 404">✓ tested</span></li></ul>
 <hr>
-<h3 id="contract-carts-api-md--delete-carts-cartid">6. Delete cart<a class="cov-chip chip-covered" href="#coverage/endpoint-delete-carts-cartid" title="Show on the coverage tab">93 calls · 70%</a></h3>
+<h3 id="contract-carts-api-md--delete-carts-cartid">6. Delete cart<a class="cov-chip chip-covered" href="#coverage/endpoint-delete-carts-cartid" title="Show on the coverage tab">97 calls · 100%</a></h3>
 <p><strong>Endpoint:</strong> <code>DELETE /carts/{cartId}</code></p>
 <p>Deletes the cart&#039;s items, then the cart. A product can&#039;t be deleted while a cart item points to it (<code>DELETE /products/{productId}</code> returns <code>409</code>), so remove the cart first. <em>(source)</em></p>
 <p><strong>Path Parameters:</strong></p>
 <div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>cartId</code></td><td>string (ULID)</td><td>Yes</td><td>The cart&#039;s id</td></tr></tbody></table></div>
 <p><strong>Response:</strong> <code>204 No Content</code> <em>(verified)</em><span class="st st-ok" title="A test got 204">✓ tested</span></p>
 <p><strong>Error Responses:</strong></p>
-<ul><li><code>404 Not Found</code>: no cart with this id, with <code>{ message: &quot;Cart doesnt exists&quot; }</code> <em>(verified)</em><span class="st st-miss" title="No test got 404">✗ not tested</span></li></ul>
+<ul><li><code>404 Not Found</code>: no cart with this id, with <code>{ message: &quot;Cart doesnt exists&quot; }</code> <em>(verified)</em><span class="st st-ok" title="A test got 404">✓ tested</span></li></ul>
 <h2 id="contract-carts-api-md--data-models">Data Models</h2>
 <h3 id="contract-carts-api-md--cart">Cart</h3>
 <p>Returned by <code>GET /carts/{cartId}</code>. <code>created_at</code> and <code>updated_at</code> are hidden (<code>BaseModel</code>). <em>(source)</em></p>
@@ -6491,7 +6491,7 @@ Accept: application/json
 <h2 id="contract-products-api-md--data-required-for-successful-requests">Data required for successful requests</h2>
 <div class="table-wrap"><table><thead><tr><th>Data</th><th>Needed by</th><th>Requirements</th></tr></thead><tbody><tr><td>Product id (ULID)</td><td><code>GET</code>/<code>PUT</code>/<code>PATCH</code>/<code>DELETE /products/{productId}</code>, <code>/related</code></td><td>An existing product, e.g. the <code>id</code> of an item from <code>GET /products</code>.</td></tr><tr><td>Admin token</td><td><code>DELETE /products/{productId}</code></td><td>A token from <code>POST /users/login</code> for a user whose <code>role</code> is <code>admin</code>.</td></tr><tr><td>Brand id</td><td><code>POST /products</code> (<code>brand_id</code>), filter <code>by_brand</code></td><td>An existing brand id (Brands API). An unknown id makes <code>POST</code> fail with <code>500</code>.</td></tr><tr><td>Category id</td><td><code>POST /products</code> (<code>category_id</code>), filter <code>by_category</code></td><td>An existing category id (Categories API). An unknown id makes <code>POST</code> fail with <code>500</code>.</td></tr><tr><td>Product image id</td><td><code>POST /products</code> (<code>product_image_id</code>)</td><td>An existing product image id (Images API).</td></tr><tr><td>A product nobody references</td><td><code>DELETE /products/{productId}</code></td><td>A product used in an invoice line (or other foreign key) can&#039;t be deleted (<code>409</code>). Create a throw-away product first.</td></tr></tbody></table></div>
 <h2 id="contract-products-api-md--endpoints">Endpoints</h2>
-<h3 id="contract-products-api-md--get-products">1. List products<a class="cov-chip chip-covered" href="#coverage/endpoint-get-products" title="Show on the coverage tab">186 calls · 100%</a></h3>
+<h3 id="contract-products-api-md--get-products">1. List products<a class="cov-chip chip-covered" href="#coverage/endpoint-get-products" title="Show on the coverage tab">180 calls · 100%</a></h3>
 <p>Returns the products, 9 per page. Without <code>is_rental</code>, rental products are excluded (<code>is_rental</code> defaults to false). <em>(verified)</em></p>
 <p><strong>Endpoint:</strong> <code>GET /products</code></p>
 <p><strong>Auth:</strong> None <em>(verified)</em></p>
@@ -6539,7 +6539,7 @@ Accept: application/json
 
 { &quot;sort&quot;: &quot;name,asc&quot; }</code></pre>
 <hr>
-<h3 id="contract-products-api-md--post-products">3. Create product<a class="cov-chip chip-covered" href="#coverage/endpoint-post-products" title="Show on the coverage tab">98 calls · 100%</a></h3>
+<h3 id="contract-products-api-md--post-products">3. Create product<a class="cov-chip chip-covered" href="#coverage/endpoint-post-products" title="Show on the coverage tab">103 calls · 100%</a></h3>
 <p>Creates a product. No token is needed (see Notes). <em>(source)</em></p>
 <p><strong>Endpoint:</strong> <code>POST /products</code></p>
 <p><strong>Auth:</strong> None <em>(source)</em></p>
@@ -6621,7 +6621,7 @@ Accept: application/json
 <p><strong>Error Responses:</strong></p>
 <ul><li><code>404 Not Found</code>: no product with this id; <code>{ message: &quot;Requested item not found&quot; }</code> <em>(verified)</em><span class="st st-ok" title="A test got 404">✓ tested</span></li><li><code>422 Unprocessable Entity</code>: a sent field fails its rule (e.g. <code>price</code> not numeric) <em>(verified)</em><span class="st st-ok" title="A test got 422">✓ tested</span></li></ul>
 <hr>
-<h3 id="contract-products-api-md--delete-products-productid">7. Delete product<a class="cov-chip chip-covered" href="#coverage/endpoint-delete-products-productid" title="Show on the coverage tab">95 calls · 100%</a></h3>
+<h3 id="contract-products-api-md--delete-products-productid">7. Delete product<a class="cov-chip chip-covered" href="#coverage/endpoint-delete-products-productid" title="Show on the coverage tab">100 calls · 100%</a></h3>
 <p>Deletes a product. Admin only. <em>(source)</em></p>
 <p><strong>Endpoint:</strong> <code>DELETE /products/{productId}</code></p>
 <p><strong>Auth:</strong> Bearer token, <code>admin</code> role <em>(source)</em></p>
@@ -6868,7 +6868,7 @@ interface AverageSalesPerWeekRow {
 <h2 id="contract-users-api-md--data-required-for-successful-requests">Data required for successful requests</h2>
 <div class="table-wrap"><table><thead><tr><th>Data</th><th>Needed by</th><th>Requirements</th></tr></thead><tbody><tr><td>Customer credentials</td><td><code>POST /users/login</code></td><td>An existing, enabled account that isn&#039;t locked (fewer than 3 failed logins in a row). Test users come from <code>testUsers</code> in <code>src/envs/&lt;ENV&gt;.json</code> and <code>.env</code>.</td></tr><tr><td>User token</td><td>Every endpoint marked &quot;Any user&quot;</td><td>From <code>POST /users/login</code>; valid for 300 seconds.</td></tr><tr><td>Admin token</td><td><code>GET /users</code>, <code>DELETE /users/{userId}</code>; any user&#039;s id on <code>GET</code>/<code>PUT</code>/<code>PATCH /users/{userId}</code></td><td>Token of a user whose <code>role</code> is <code>admin</code>.</td></tr><tr><td>User id (ULID)</td><td><code>/users/{userId}</code> endpoints</td><td>Your own id from <code>GET /users/me</code>, or any id with an admin token.</td></tr><tr><td>Unique email</td><td><code>POST /users/register</code>; <code>email</code> in <code>PUT</code>/<code>PATCH /users/{userId}</code></td><td>Not used by any other account.</td></tr><tr><td>Strong password</td><td><code>POST /users/register</code>, <code>POST /users/change-password</code></td><td>At least 8 characters, upper and lower case, a number and a symbol, and not found in public data breaches (Laravel <code>Password::uncompromised()</code>).</td></tr><tr><td>Adult date of birth</td><td><code>dob</code> in register, <code>PUT</code>, <code>PATCH</code></td><td>Format <code>YYYY-MM-DD</code>, at least 18 years ago.</td></tr><tr><td>A user nobody references</td><td><code>DELETE /users/{userId}</code></td><td>A user with invoices, favorites or other references can&#039;t be deleted (<code>409</code>).</td></tr></tbody></table></div>
 <h2 id="contract-users-api-md--endpoints">Endpoints</h2>
-<h3 id="contract-users-api-md--post-users-login">1. Login<a class="cov-chip chip-covered" href="#coverage/endpoint-post-users-login" title="Show on the coverage tab">150 calls · 91%</a></h3>
+<h3 id="contract-users-api-md--post-users-login">1. Login<a class="cov-chip chip-covered" href="#coverage/endpoint-post-users-login" title="Show on the coverage tab">151 calls · 91%</a></h3>
 <p>Returns a JWT for the <code>Authorization: Bearer &lt;token&gt;</code> header. Accounts with two-factor auth (TOTP) get a restricted temporary token instead, which is exchanged for a full token by sending it back with the TOTP code. <em>(source)</em></p>
 <p><strong>Endpoint:</strong> <code>POST /users/login</code></p>
 <p><strong>Auth:</strong> None <em>(source)</em></p>
