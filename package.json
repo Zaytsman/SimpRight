@@ -27,7 +27,7 @@
     "node": ">=22.18"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@simpright/portal": "0.4.1",
     "@simpright/scenarios": "0.4.1",
     "@types/node": "^26.6.11",
