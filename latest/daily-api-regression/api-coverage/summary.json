@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T21:41:22.291Z",
+  "generatedAt": "2026-12-16T13:33:20.209Z",
   "totalEndpoints": 85,
   "coveredEndpoints": 85,
   "endpointCoveragePct": 100,
@@ -179,8 +179,8 @@
           "callCount": 10,
           "isCovered": true,
           "testedStatusCodes": [
-            404,
-            200
+            200,
+            404
           ],
           "documentedStatusCodes": [
             200,
@@ -252,9 +252,9 @@
           "callCount": 9,
           "isCovered": true,
           "testedStatusCodes": [
-            200,
             422,
             409,
+            200,
             404
           ],
           "documentedStatusCodes": [
@@ -412,11 +412,11 @@
           "callCount": 28,
           "isCovered": true,
           "testedStatusCodes": [
-            204,
-            404,
-            409,
             401,
-            403
+            204,
+            403,
+            404,
+            409
           ],
           "documentedStatusCodes": [
             204,
@@ -1398,8 +1398,8 @@
           "isCovered": true,
           "testedStatusCodes": [
             200,
-            415,
-            500
+            500,
+            415
           ],
           "documentedStatusCodes": [
             200,
@@ -1727,9 +1727,9 @@
           "callCount": 7,
           "isCovered": true,
           "testedStatusCodes": [
-            200,
             401,
-            403
+            403,
+            200
           ],
           "documentedStatusCodes": [
             200,
@@ -1793,8 +1793,8 @@
           "isCovered": true,
           "testedStatusCodes": [
             201,
-            422,
             401,
+            422,
             409
           ],
           "documentedStatusCodes": [
@@ -1862,9 +1862,9 @@
           "callCount": 10,
           "isCovered": true,
           "testedStatusCodes": [
+            404,
             200,
-            401,
-            404
+            401
           ],
           "documentedStatusCodes": [
             200,
@@ -1922,8 +1922,8 @@
           "callCount": 17,
           "isCovered": true,
           "testedStatusCodes": [
-            401,
-            204
+            204,
+            401
           ],
           "documentedStatusCodes": [
             204,
@@ -2586,9 +2586,9 @@
           "testedStatusCodes": [
             201,
             422,
-            401,
             404,
-            500
+            500,
+            401
           ],
           "documentedStatusCodes": [
             201,
@@ -2680,8 +2680,8 @@
           "testedStatusCodes": [
             201,
             422,
-            404,
-            500
+            500,
+            404
           ],
           "documentedStatusCodes": [
             201,
@@ -2876,8 +2876,8 @@
           "isCovered": true,
           "testedStatusCodes": [
             200,
-            401,
             422,
+            401,
             404
           ],
           "documentedStatusCodes": [
@@ -3326,8 +3326,8 @@
           "testedStatusCodes": [
             200,
             401,
-            404,
-            422
+            422,
+            404
           ],
           "documentedStatusCodes": [
             200,
@@ -3844,9 +3844,9 @@
           "isCovered": true,
           "testedStatusCodes": [
             200,
+            401,
             404,
             422,
-            401,
             302
           ],
           "documentedStatusCodes": [
@@ -4192,9 +4192,9 @@
           "callCount": 13,
           "isCovered": true,
           "testedStatusCodes": [
-            415,
             200,
-            500
+            500,
+            415
           ],
           "documentedStatusCodes": [
             200,
@@ -4598,9 +4598,9 @@
           "isCovered": true,
           "testedStatusCodes": [
             204,
+            409,
             404,
             403,
-            409,
             401
           ],
           "documentedStatusCodes": [
@@ -5055,9 +5055,9 @@
           "callCount": 4,
           "isCovered": true,
           "testedStatusCodes": [
-            200,
+            401,
             403,
-            401
+            200
           ],
           "documentedStatusCodes": [
             200,
@@ -5113,9 +5113,9 @@
           "callCount": 4,
           "isCovered": true,
           "testedStatusCodes": [
+            403,
             200,
-            401,
-            403
+            401
           ],
           "documentedStatusCodes": [
             200,
@@ -5179,9 +5179,9 @@
           "callCount": 5,
           "isCovered": true,
           "testedStatusCodes": [
+            200,
             401,
-            403,
-            200
+            403
           ],
           "documentedStatusCodes": [
             200,
@@ -5342,7 +5342,7 @@
               }
             }
           },
-          "callCount": 149,
+          "callCount": 150,
           "isCovered": true,
           "testedStatusCodes": [
             200,
@@ -5752,9 +5752,9 @@
           "callCount": 6,
           "isCovered": true,
           "testedStatusCodes": [
+            200,
             401,
-            500,
-            200
+            500
           ],
           "documentedStatusCodes": [
             200,
@@ -6123,8 +6123,8 @@
           "callCount": 6,
           "isCovered": true,
           "testedStatusCodes": [
-            422,
-            200
+            200,
+            422
           ],
           "documentedStatusCodes": [
             200,
@@ -6230,9 +6230,9 @@
           "isCovered": true,
           "testedStatusCodes": [
             200,
-            422,
             403,
-            401
+            401,
+            422
           ],
           "documentedStatusCodes": [
             200,
@@ -6503,8 +6503,8 @@
       "callCount": 10,
       "isCovered": true,
       "testedStatusCodes": [
-        404,
-        200
+        200,
+        404
       ],
       "documentedStatusCodes": [
         200,
@@ -6576,9 +6576,9 @@
       "callCount": 9,
       "isCovered": true,
       "testedStatusCodes": [
-        200,
         422,
         409,
+        200,
         404
       ],
       "documentedStatusCodes": [
@@ -6736,11 +6736,11 @@
       "callCount": 28,
       "isCovered": true,
       "testedStatusCodes": [
-        204,
-        404,
-        409,
         401,
-        403
+        204,
+        403,
+        404,
+        409
       ],
       "documentedStatusCodes": [
         204,
@@ -7686,8 +7686,8 @@
       "isCovered": true,
       "testedStatusCodes": [
         200,
-        415,
-        500
+        500,
+        415
       ],
       "documentedStatusCodes": [
         200,
@@ -7997,9 +7997,9 @@
       "callCount": 7,
       "isCovered": true,
       "testedStatusCodes": [
-        200,
         401,
-        403
+        403,
+        200
       ],
       "documentedStatusCodes": [
         200,
@@ -8063,8 +8063,8 @@
       "isCovered": true,
       "testedStatusCodes": [
         201,
-        422,
         401,
+        422,
         409
       ],
       "documentedStatusCodes": [
@@ -8132,9 +8132,9 @@
       "callCount": 10,
       "isCovered": true,
       "testedStatusCodes": [
+        404,
         200,
-        401,
-        404
+        401
       ],
       "documentedStatusCodes": [
         200,
@@ -8192,8 +8192,8 @@
       "callCount": 17,
       "isCovered": true,
       "testedStatusCodes": [
-        401,
-        204
+        204,
+        401
       ],
       "documentedStatusCodes": [
         204,
@@ -8820,9 +8820,9 @@
       "testedStatusCodes": [
         201,
         422,
-        401,
         404,
-        500
+        500,
+        401
       ],
       "documentedStatusCodes": [
         201,
@@ -8914,8 +8914,8 @@
       "testedStatusCodes": [
         201,
         422,
-        404,
-        500
+        500,
+        404
       ],
       "documentedStatusCodes": [
         201,
@@ -9110,8 +9110,8 @@
       "isCovered": true,
       "testedStatusCodes": [
         200,
-        401,
         422,
+        401,
         404
       ],
       "documentedStatusCodes": [
@@ -9542,8 +9542,8 @@
       "testedStatusCodes": [
         200,
         401,
-        404,
-        422
+        422,
+        404
       ],
       "documentedStatusCodes": [
         200,
@@ -10006,9 +10006,9 @@
       "isCovered": true,
       "testedStatusCodes": [
         200,
+        401,
         404,
         422,
-        401,
         302
       ],
       "documentedStatusCodes": [
@@ -10336,9 +10336,9 @@
       "callCount": 13,
       "isCovered": true,
       "testedStatusCodes": [
-        415,
         200,
-        500
+        500,
+        415
       ],
       "documentedStatusCodes": [
         200,
@@ -10742,9 +10742,9 @@
       "isCovered": true,
       "testedStatusCodes": [
         204,
+        409,
         404,
         403,
-        409,
         401
       ],
       "documentedStatusCodes": [
@@ -11181,9 +11181,9 @@
       "callCount": 4,
       "isCovered": true,
       "testedStatusCodes": [
-        200,
+        401,
         403,
-        401
+        200
       ],
       "documentedStatusCodes": [
         200,
@@ -11239,9 +11239,9 @@
       "callCount": 4,
       "isCovered": true,
       "testedStatusCodes": [
+        403,
         200,
-        401,
-        403
+        401
       ],
       "documentedStatusCodes": [
         200,
@@ -11305,9 +11305,9 @@
       "callCount": 5,
       "isCovered": true,
       "testedStatusCodes": [
+        200,
         401,
-        403,
-        200
+        403
       ],
       "documentedStatusCodes": [
         200,
@@ -11450,7 +11450,7 @@
           }
         }
       },
-      "callCount": 149,
+      "callCount": 150,
       "isCovered": true,
       "testedStatusCodes": [
         200,
@@ -11860,9 +11860,9 @@
       "callCount": 6,
       "isCovered": true,
       "testedStatusCodes": [
+        200,
         401,
-        500,
-        200
+        500
       ],
       "documentedStatusCodes": [
         200,
@@ -12231,8 +12231,8 @@
       "callCount": 6,
       "isCovered": true,
       "testedStatusCodes": [
-        422,
-        200
+        200,
+        422
       ],
       "documentedStatusCodes": [
         200,
@@ -12338,9 +12338,9 @@
       "isCovered": true,
       "testedStatusCodes": [
         200,
-        422,
         403,
-        401
+        401,
+        422
       ],
       "documentedStatusCodes": [
         200,
