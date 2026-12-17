@@ -15,8 +15,8 @@ if (!process.env.TEST_WORKER_INDEX) {
 
 export default defineConfig<BaseOptions>({
   testDir: './tests',
-  // Runs the project's beforeRun (src/config/project.ts) and, after the run, its afterRun. With
-  // UI_AUTH_MODE=storageState it also logs in every role through the UI and saves .auth/<role>.json.
+  // Runs the project's beforeRun (src/config/project.ts) and, after the run, its afterRun. In the storageState mode
+  // (UI_AUTH_MODE, or uiAuthMode in the env file) it also logs in every role through the UI and saves .auth/<role>.json.
   globalSetup: './src/globalSetup.ts',
   fullyParallel: true,
   forbidOnly: isCI,

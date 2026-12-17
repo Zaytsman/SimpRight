@@ -1,16 +1,16 @@
 # Conventions
 
-The framework's rules: they hold for any project built on it, whatever app it tests. `CLAUDE.md` imports this file and adds the project's own rules (its app, its other folders, CI and branches); its size rule covers this file too. Names from SimpRight's Toolshop tests appear only as examples, marked "e.g.".
+The framework's rules: they hold for any project built on it, whatever app it tests. `CLAUDE.md` imports this file and adds the project's own rules (its app, its other folders, CI and branches); its size rule covers this file too. Names from SimpRight's Toolshop tests appear only as examples, marked "e.g.". The docs in `docs/framework/` explain the rules (`README.md` there is their index); a section's "Details:" line names its doc.
 
 ## Playwright setup (playwright.config.ts)
 
 Details: `docs/framework/02-configuration.md`.
-- **UI login** (`authMode`, default `UI_AUTH_MODE` = `env.uiAuthMode`; per file `test.use({ authMode })`):
+- **UI login** (`authMode`, default `env.uiAuthMode`: `UI_AUTH_MODE`, else `uiAuthMode` in the env file, else `api`; per file `test.use({ authMode })`):
   - `api` (default): the `storageState` fixture injects a `tokenService` token for the test's role (`project.browserState`); nothing on disk.
-  - `storageState`: `globalSetup` logs every role in and saves `.auth/<role>.json` (git-ignored, a live token). Locally a saved state is reused while its token has more than 2 minutes left; on CI it's always new, and a run user's always is. A role that fails to log in fails the run. `test.use({ authMode: 'storageState' })` works only when the run uses `UI_AUTH_MODE=storageState` (otherwise "No valid saved login").
+  - `storageState`: `globalSetup` logs every role in and saves `.auth/<role>.json` (git-ignored, a live token). Locally a saved state is reused while its token has more than 2 minutes left; on CI it's always new, and a run user's always is. A role that fails to log in fails the run. `test.use({ authMode: 'storageState' })` works only in a `storageState` run (otherwise "No valid saved login"); an app that logs in only through its page sets `"uiAuthMode": "storageState"` in its env files.
   - `none` (test option only): starts logged out. The `api` project sets it because every test resolves the `storageState` fixture (tracing reads the context options): without it each API test would log the default user in, and one locked login would fail the suite. API tests log in only through the fixtures that need a token (e.g. `accessToken`, `productsClientWithToken`, `adminProductsService`).
 - Projects: `api` (`tests/api`, no browser); `ui` (`tests/ui`, Desktop Chrome, headed locally, headless on CI, `HEADLESS` overrides); `inspect` (the page inspector, only while `SIMPRIGHT_INSPECT` is set).
-- **Page inspector:** `npm run inspect:ui -- <path> [--role <role> | --logged-out] [--then click:<data-test> | check:<label> | select:<data-test>=<label>]`, output masked in `test-results/inspect/`. Read-only: never types or submits.
+- **Page inspector:** `npm run inspect:ui -- <path> [--role <role> | --logged-out] [--then click:<data-test> | check:<label> | select:<data-test>=<label>]`, output masked in `test-results/inspect/`. Read-only: never types or submits. Details: `docs/framework/11-page-inspector.md`.
 - The test-id attribute is the project's (`project.testIdAttribute`). Prefer `page.getByTestId(...)`.
 - `trace: 'off'` for every project: traces store requests unmasked (passwords, tokens) and the reports are published. Don't turn it back on.
 - On CI (`env.isCI`): 1 retry, 2 workers, JUnit output, `forbidOnly`.
@@ -50,7 +50,7 @@ Map: `docs/framework/01-architecture.md`.
 
 ## Scenarios and specs
 
-Format: the scenario schema at `paths.scenarioSchema` (key order, required keys, values); `validate:scenarios` checks files, IDs and specs. Details: `docs/framework/09-scenarios-and-bugs.md`.
+Format: the scenario schema at `paths.scenarioSchema` (key order, required keys, values); `validate:scenarios` checks files, IDs and specs. Details: `docs/framework/09-scenarios-and-bugs.md`; the specs: `05-api-specs.md`, `07-ui-specs.md`.
 - **Scenario files:** `<paths.scenarios>/<layer>/<area>/<name>.yml`, the same folders as the specs. API: one file per endpoint, `<method>-<path>.yml` in kebab-case, a path parameter as `by-<name>` (e.g. `get-products-by-product-id.yml`); a scenario calling several endpoints goes in the file of the one it tests. UI: named after the spec. File level: `suite`, `tags` (`@<area>` for UI, `@<area>-api` for API), `scenarios`.
   - IDs are numbered across the whole layer (e.g. `API-0001`, `UI-001`); a new one takes the next free number (`validate:scenarios` prints it). New scenarios are `status: manual`; whoever automates one sets `automated` with `automatedIn`. A missing `role` is the default user; `guest` is logged out (`authMode: 'none'`).
   - `knownIssue` is one sentence naming the wrong behaviour, with `bug`. The test then has `test.fail(true, 'Known issue <bug>: <text>')` right before its first `test.step`, after any setup code, so a failed setup is a real failure. A bug that makes the test too slow (e.g. BUG-047's PDF polls) uses `test.skip(true, ...)` as the first line instead.

@@ -7,7 +7,7 @@
 # It holds facts and pointers, not conventions: those stay in the files listed under
 # project.conventions, and the exemplars show the style to copy.
 
-template: v0.4.1                            # the SimpRightTemplate version the core files (core.files) match; npm run doctor compares them
+template: v0.5.0                            # the SimpRightTemplate version the core files (core.files) match; npm run doctor compares them
 
 project:
   language: typescript
@@ -192,6 +192,17 @@ core:
     - scripts/inspect-ui/inspect-page.spec.ts
     - playwright.config.ts
     - docs/framework/conventions.md         # the framework's rules (CLAUDE.md imports them)
+    - docs/framework/01-architecture.md     # the framework's docs, which the conventions point to
+    - docs/framework/02-configuration.md
+    - docs/framework/03-fixtures.md
+    - docs/framework/04-api-layer.md
+    - docs/framework/05-api-specs.md
+    - docs/framework/06-ui-layer.md
+    - docs/framework/07-ui-specs.md
+    - docs/framework/08-test-data.md
+    - docs/framework/09-scenarios-and-bugs.md
+    - docs/framework/10-reporting-and-secrets.md
+    - docs/framework/11-page-inspector.md
   seams:
     - src/config/roles.ts                   # the roles tests act as
     - src/config/project.ts                 # the app's test ids, logins and run hooks

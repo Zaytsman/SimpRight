@@ -2,36 +2,34 @@
 
 An API spec turns a scenario file into tests, step by step. Most of a step's code is shared: the send and its attachments (`sendAndAttach`), the checks (`src/utils/apiChecks.ts`), and the setup of the area (`src/api/fixtures/<area>Steps.ts`). So a spec reads like its scenario, and the same check fails with the same message everywhere.
 
-The exemplar the agents copy is [`tests/api/products/get-products-search.spec.ts`](../../tests/api/products/get-products-search.spec.ts).
+The exemplar the QA agents copy is the template's [`tests/api/products/get-products-search.spec.ts`](https://github.com/Zaytsman/SimpRightTemplate/blob/main/tests/api/products/get-products-search.spec.ts) (`agents.api.exemplars.spec` in `simpright.yml`).
 
 ## Anatomy of a test
 
 ```ts
-// Scenarios: test-scenarios/api/users/get-users-me.yml
-test.describe('@users-api - Users API', () => {
-  test("API-0063: Current user endpoint returns the logged-in user's profile", { tag: '@smoke' }, async ({ usersClientWithToken, user }) => {
-    const request = { method: 'GET', path: '/users/me' };
+// Scenarios: test-scenarios/api/products/get-products-search.yml
+test.describe('@products-api - Products API', () => {
+  test('API-0002: Search page 2 returns the second page', async ({ productsClient }) => {
+    let request: SearchRequest;
     let response: ApiResponse;
+    let body: Paginated<Product>;
 
-    await test.step("Send GET /users/me with the default user's token.", async () => {
-      ({ response } = await sendAndAttach('Current User', request, () => usersClientWithToken.me()));
+    await test.step('Send GET /products/search with q=pliers and page=2.', async () => {
+      ({ request, response } = await sendSearch(productsClient, TestConstants.products.searchTerm, 2));
     });
 
     await test.step('Verify the response status is 200.', async () => {
-      expectStatus(request, response, 200);
+      body = expectStatusAndBody<Paginated<Product>>(request, response, 200);
     });
 
-    await test.step("Verify email equals the default user's email, and id, first_name and last_name are not empty.", async () => {
-      const profile = parseJson<User>(request, response);
-      // The email is a secret: compare it as a condition so a failure diff doesn't print it.
-      expect(profile.email === user.username, assertMessage({ request, expected: "Email equals the default user's email", actual: profile.email })).toBe(true);
-      for (const field of ['id', 'first_name', 'last_name'] as const) {
-        expect(profile[field], assertMessage({ request, expected: `"${field}" is not empty`, actual: profile })).toBeTruthy();
-      }
+    await test.step('Verify current_page is 2.', async () => {
+      expect(body.current_page, assertMessage({ request, expected: 'current_page is 2', actual: body.current_page })).toBe(2);
     });
   });
 });
 ```
+
+`sendSearch` is the spec's own send helper: it builds the request record and calls `sendAndAttach('Search', request, () => productsClient.search(q, page))`.
 
 What the validator checks ([9](09-scenarios-and-bugs.md)): the `// Scenarios:` comment, the describe `'<tags> - <suite>'`, the title `'<ID>: <name>'` verbatim, and the tag option matching the scenario's `tags`. The step titles are the scenario's steps verbatim; `npm run check:step-titles` compares them after a run.
 
@@ -44,7 +42,7 @@ The full list is in [`conventions.md`](conventions.md) ("Spec style, both layers
 - **Happy paths and setup go through a service; a step that checks a status code goes through the client.**
 - Every assertion passes `assertMessage({ request, expected, actual })`.
 - Secrets are compared as a condition, `expect(a === b, message).toBe(true)`, because a matcher's diff isn't masked.
-- A list check over "every item" starts with `expectSomeItems`, or it passes on an empty page.
+- A check over "every item" starts with `expectSomeItems`, or it passes on an empty page.
 - Records a test creates are removed with `cleanup.add(...)`, registered right after the create succeeds.
 
 ## Sending: `sendAndAttach` and request records
@@ -54,99 +52,73 @@ const request = { method: 'POST', path: '/brands', auth: AUTH.admin, body };
 const { response } = await sendAndAttach('Create Brand', request, () => brandsClientWithToken.create(body));
 ```
 
-`sendAndAttach(name, request, call, describe?)` ([`sendSteps.ts`](../../src/api/fixtures/sendSteps.ts), the core's; `apiSteps.ts` re-exports it) attaches the **request record** as "<name> Request", makes the call, attaches the response as "<name> Response", and returns both. The request record is a plain object describing what was sent; it's also the `request` in every assertion message, so a failure shows exactly what was sent.
+`sendAndAttach(name, request, call, describe?)` ([`sendSteps.ts`](../../src/api/fixtures/sendSteps.ts), the core's; `apiSteps.ts` re-exports it) attaches the **request record** as "<name> Request", makes the call, attaches the response as "<name> Response", and returns both. The request record is a plain object describing what was sent; it's also the `request` in every assertion message, so a failure shows exactly what was sent. `withHeaders`, a `describe` from the same module, attaches the response headers too, for steps that check a header.
+
+The app's `apiSteps.ts` adds what its specs share around a send, as they need it. E.g. [SimpRight's](https://github.com/Zaytsman/SimpRight/blob/main/src/api/fixtures/apiSteps.ts):
 
 | Helper | For |
 |---|---|
-| `AUTH` | The token's name in a record, in the scenarios' wording: `AUTH.none`, `AUTH.malformed`, `AUTH.admin`, `AUTH.defaultUser`, `AUTH.throwaway`, `AUTH.customer`, ...; the login, logout and refresh specs name their token by its state (`AUTH.newLogin`, `AUTH.loggedOut`, `AUTH.refreshed`). Never a string of a spec's own: send helpers and typed records take `auth` as `AuthLabel`, so another string fails the typecheck |
-| `withHeaders` | A `describe` that attaches the response headers too, for steps that check a header |
-| `describePage(item)`, `pageSummary(page, item)` | Attach a page that may list other visitors (users, invoices, messages) as a summary: pagination fields and a reduced view of each item. Reports are public. |
-| `sendQueryAndAttach`, `JSON_QUERY_HEADERS` | The same for `QUERY` requests with explicit Content-Type and Accept |
+| `AUTH` | The token's name in a record, in the scenarios' wording (`AUTH.none`, `AUTH.malformed`, `AUTH.admin`, `AUTH.defaultUser`, ...). Send helpers and typed records take `auth` as `AuthLabel`, so a string of a spec's own fails the typecheck |
+| `describePage(item)`, `pageSummary(page, item)` | Attach a page that may list other people's records (users, invoices, messages) as a summary: the pagination fields and a reduced view of each item, since reports may be public |
+| `sendQueryAndAttach` | The same as `sendAndAttach` for `QUERY` requests, with an explicit Content-Type and Accept |
 
 ## Checking: `src/utils/apiChecks.ts`
 
-Each function holds the checks of one kind of scenario step, with the request in the failure message. The HTTP-level ones (`parseJson`, `expectStatus`, `expectStatusAndBody`, `expectSomeItems`, `expectMessage`, `expectLocation`, the Content-Type checks, `expectEmptyArray`) are the framework's core, in `src/utils/httpChecks.ts`; `apiChecks.ts` re-exports them next to the checks of the Toolshop's own formats, so specs import every check from `@utils/apiChecks`. A new check of the app's formats goes in `apiChecks.ts`.
+Each function holds the checks of one kind of scenario step, with the request in the failure message. The HTTP-level ones are the core's, in [`src/utils/httpChecks.ts`](../../src/utils/httpChecks.ts); `apiChecks.ts` re-exports them next to the checks of the app's own formats, so specs import every check from `@utils/apiChecks`. A new check of the app's formats goes in `apiChecks.ts`.
 
-| Function | Step it checks |
+| Function (the core's) | Step it checks |
 |---|---|
-| `parseJson<T>(request, response)` | (not a step) The body as JSON. A body that isn't JSON (an HTML error page, Cloudflare's check) fails with the request, the status and the body's start, not a bare `SyntaxError`. Never `JSON.parse` in a spec. |
-| `expectStatus(request, response, status, describeBody?)` | "Verify the response status is N." `describeBody` replaces the body in the message (a page summary, or nothing for a body that may list other visitors) |
+| `parseJson<T>(request, response)` | (not a step) The body as JSON. A body that isn't JSON (an HTML error page, a bot check) fails with the request, the status and the body's start, not a bare `SyntaxError`. Never `JSON.parse` in a spec. |
+| `expectStatus(request, response, status, describeBody?)` | "Verify the response status is N." `describeBody` replaces the body in the message (a page summary, or nothing for a body that may list other people's records) |
 | `expectStatusAndBody<T>` | The status, then the parsed body, when later steps read it |
 | `expectSomeItems(request, items, what)` | The guard before an "every item" check |
-| `expectMessage`, `expectSuccess`, `expectErrorText` | The body's `message`, `success`, `error` |
-| `expectErrorKeys`, `expectErrorKeysPresent`, `expectNoOtherKeys` | Laravel's 422 `errors` keys (with messages, keys only, nothing else) |
-| `expectFieldMessages`, `expectFieldMessageIncludes` | A field's messages, for 422 bodies without the `errors` wrapper |
+| `expectMessage` | The body's `message` |
 | `expectLocation` | A redirect's `Location` |
-| `expectContentType`, `expectContentTypeStartsWith`, `expectAcceptQuery` | Response headers |
-| `expectEmptyArray`, `expectItemNamesContain` | Array bodies |
+| `expectContentType`, `expectContentTypeStartsWith` | The response's Content-Type |
+| `expectEmptyArray` | An empty array body |
 
-A check that only one endpoint has stays in its spec.
+The app's own checks follow its API's formats: e.g. SimpRight's [`apiChecks.ts`](https://github.com/Zaytsman/SimpRight/blob/main/src/utils/apiChecks.ts) checks Laravel's 422 `errors` keys (`expectErrorKeys`, `expectFieldMessages`). A check that only one endpoint has stays in its spec.
 
 ## Templates: tests that differ only in data
 
-Families of scenarios with the same steps and different data (the 401/403 access checks every protected endpoint has, the 422 validation cases, the redirects) go through **one template function**, called from a literal `test()` per scenario:
+Families of scenarios with the same steps and different data (the 401 and 403 checks every protected endpoint has, the 422 validation cases, the empty searches) go through **one template function**, called from a literal `test()` per scenario. The template's spec has one, `checkEmptySearch`:
 
 ```ts
-test('API-0150: Delete brand with an invalid token returns 401', async ({ adminBrandsService, brandsClientWithInvalidToken, cleanup }) => {
-  const brand = await createBrand(adminBrandsService, cleanup);   // setup: a brand of its own, removed after the test
+test('API-0003: Search for a term no product has returns an empty page', async ({ productsClient }) => {
+  await checkEmptySearch(productsClient, 'Send GET /products/search with q set to a unique name that no product has.', uniqueName('NoSuchProduct'));
+});
 
-  await checkStatusAndMessage(
-    'Send DELETE /brands/{brandId} with that id, with an invalid token.',
-    () => sendDeleteBrand(brandsClientWithInvalidToken, brand.id, AUTH.malformed),   // the spec's own send helper
-    401,
-    'Unauthorized'
-  );
+test('API-0004: Search without a term returns an empty page', async ({ productsClient }) => {
+  await checkEmptySearch(productsClient, 'Send GET /products/search without query parameters.', undefined);
 });
 ```
 
-| Template (`apiSteps.ts`) | Steps it runs |
+| Where a template lives | E.g. |
 |---|---|
-| `checkStatusAndMessage(sendStep, send, status, message)` | The send, "Verify the response status is N.", "Verify the body's message is "...".". About 90 access, 404 and 415 tests in 37 specs use it. |
-| `checkRejectedBody(sendStep, send, field)` | The send, the 422, "Verify the body has a <field> key with at least one message." (`fieldMessagesStep`) |
-| `checkValidationRedirect(sendStep, send, apiBaseUrl)` | The send, the 302, the Location (compared with the configured `apiBaseUrl`, so it holds in any environment) |
+| The core's `sendSteps.ts` | `checkStatusAndMessage(sendStep, send, status, message)`: the send, "Verify the response status is N.", "Verify the body's message is "...".": the access, 404 and 415 checks of any area |
+| The app's `apiSteps.ts` | SimpRight's `checkRejectedBody` (a 422 with a field's messages) and `checkValidationRedirect` (a 302 and its Location) |
+| An area's `<area>Steps.ts` | A family that one area's specs share |
+| The spec | A family only that spec has, as `checkEmptySearch` above |
 
-Area modules have their own templates (`checkInvalidProductChange`, `checkRejectedRegistration`, `checkUnknownRef`, ...) and specs may define a spec-local `check...` for a family only they have.
-
-**Why not a loop over a table of cases?** The validator finds tests as literal `test('<ID>: <name>'` calls, so every scenario keeps its own `test()` line with its title, and only the body is shared. Setup the scenario has before the send (a record to update, the known-issue line) stays in the test, before the template call.
+**Why not a loop over a table of cases?** The validator finds tests as literal `test('<ID>: <name>'` calls, so every scenario keeps its own `test()` line with its title, and only the body is shared. Setup the scenario has before the send (a record to change, the known-issue line) stays in the test, before the template call.
 
 ## Area step helpers (`src/api/fixtures/<area>Steps.ts`)
 
-Setup steps and checks that several specs of an area share. A helper that is a step returns its result from `test.step` (`return test.step(title, async () => { ...; return product; })`), not through a `let`. Step titles that several scenarios share are constants (`PRODUCT_CREATE_STEP`, `BRAND_CREATE_ID_SLUG_STEP`).
+Setup steps and checks that several specs of an area share, in a module created with the first one. A helper that is a step returns its result from `test.step` (`return test.step(title, async () => { ...; return product; })`), not through a `let`. Step titles that several scenarios share are constants. When the creating call is the one under test, `removeIfCreated(response, cleanup, remove)` (the core's) registers the cleanup only when the response shows a record was created.
 
-| Module | Holds, for example |
-|---|---|
-| `apiSteps.ts` | `AUTH`, the QUERY sends, page summaries, the validation templates; it re-exports the core's `sendSteps.ts` (`sendAndAttach`, `checkStatusAndMessage`, `removeIfCreated`) |
-| `productSteps.ts` | `createProduct` (with cleanup), `takeProductRefs`, `takeFirstProductId`, `checkInvalidProductChange`, `sendCreateProduct` |
-| `userSteps.ts` | `registerThrowawayCustomer`, `loginThrowawayCustomer`, `readCurrentUser`, user page summaries |
-| `cartSteps.ts` | `createCart`, `createProductAndCart`, `getCartOk`, `expectSingleItem` |
-| `invoiceSteps.ts` | Invoice setups for customers and guests, `createProductToOrder` (a product of the test's own to order, so orders don't drain a seeded product's stock), `pollPdfStatus`, invoice page summaries |
-| `brandSteps.ts`, `categorySteps.ts` | Create with cleanup, read back, slug lookups |
-| `favoriteSteps.ts`, `messageSteps.ts`, `productSpecSteps.ts`, `reportSteps.ts` | The same for their areas |
-
-Before writing a helper in a spec, look in these modules and `apiChecks.ts`: a spec never redefines one. When a second spec needs a spec-local helper, it moves to the area's module.
+Before writing a helper in a spec, look in these modules and in `apiChecks.ts`: a spec never redefines one. When a second spec needs a spec-local helper, it moves to the area's module. SimpRight's [step modules](https://github.com/Zaytsman/SimpRight/tree/main/src/api/fixtures) show a whole API's worth.
 
 ## Known issues, roles and tags
 
-- **Known issue:** a scenario with `knownIssue` and `bug` gets `test.fail(true, 'Known issue BUG-010: <text>');` right **before its first `test.step`**, after any setup code. A failed setup (a 5xx during the re-seed) is then a real failure, not "bug still present". A bug that makes a test too slow uses `test.skip(true, ...)` as the first line instead.
+- **Known issue:** a scenario with `knownIssue` and `bug` gets the project's known-issue line (`agents.api.knownIssue`, by default `test.fail(true, 'Known issue BUG-001: <text>');`) right **before its first `test.step`**, after any setup code. A failed setup (an app error while preparing data) is then a real failure, not "bug still present". A bug that makes a test too slow uses `test.skip(true, ...)` as the first line instead.
 - **Role:** `test.use({ role: 'admin' })` in the describe when every scenario has the role; otherwise an anonymous `test.describe(() => { test.use(...); test(...) })`.
 - **Tags:** a scenario's `tags` become the tag option, `{ tag: '@smoke' }`; the title stays verbatim.
 
-## Things that bite
+## Things that bite on a live app
 
-- **Server-side caches:** `GET /products` (5 min), reports (5 min), product-spec names (300 s). Never read a record before changing it in the same test; read back only records the test created.
-- **The hourly re-seed** changes every id: find records by name or take them from a list, never hard-code ids. `UNKNOWN_ID` (a ULID no record has) is the one constant id, for 404 checks.
-- **Shared data:** other visitors can change seeded products at any time (product writes need no token). A list check filtered by brand or category can include other tests' records (`ProductFactory.isTestProduct`).
-- **Rate limits:** anonymous calls share a per-IP limit of 60 per minute; reports are throttled per user.
+An app that others use, or that resets its data, changes under the tests. Record what you learn about yours in `agents.liveApi.transient` in `simpright.yml`, where the QA agents read it. The usual ones:
 
-## Changed in the review
-
-This was the largest slice of the review: all 85 API specs.
-
-- 71 inline status checks became `expectStatus`, 128 `JSON.parse` calls `parseJson`, 29 hand-built send-and-attach blocks plus 52 helpers `sendAndAttach`, and 118 token labels `AUTH`. The users specs' own copies of `expectStatus` and `expectMessage` were removed.
-- Families of identical tests became templates: `checkStatusAndMessage` (about 90 tests in 37 specs), `checkRejectedBody`, `checkValidationRedirect`, `checkRejectedRegistration` (14), `checkInvalidProductChange`, `checkUnknownRef` and more.
-- 23 "every item" loops that passed on an empty list got the `expectSomeItems` guard.
-- The redirect's expected Location comes from `config.apiBaseUrl` instead of a hard-coded host.
-- Every step that returns a value returns it from `test.step` (18 helpers changed).
-- **Effect:** duplicated code fell from 11.5% to 6.9% (jscpd), and `tests/api` from 20,910 to 18,778 lines. All API tests passed, and every step title still matched its scenario.
-
-Details: [13. Code review, October 2026](13-code-review-2026-10.md).
+- **Server-side caches:** a list can lag behind a write. Never read a record before changing it in the same test, and read back only records the test created.
+- **Data resets** change every id: find records by name or take them from a list, never hard-code ids ([8](08-test-data.md)).
+- **Shared data:** other visitors and parallel runs change records at any time, so a list check can include records other tests made.
+- **Rate limits:** anonymous calls may share a limit per IP; run one spec at a time when you repeat it.
