@@ -23,7 +23,7 @@ export type BaseOptions = {
   /** Which test user the test acts as. Override per file or describe with `test.use({ role: 'admin' })`. */
   role: UserRole;
   /**
-   * How the test starts logged in; defaults to UI_AUTH_MODE (see `UiAuthMode`). `none` skips the login:
+   * How the test starts logged in; defaults to `env.uiAuthMode` (UI_AUTH_MODE, else the env file's `uiAuthMode`). `none` skips the login:
    * the `api` project sets it, so only API tests that ask for a token log in.
    */
   authMode: AuthMode;
@@ -96,7 +96,7 @@ export const test = base.extend<BaseOptions & BaseFixtures, BaseWorkerFixtures>(
       const filePath = storageStatePath(role);
       if (!isStorageStateValid(filePath)) {
         throw new Error(
-          `No valid saved login at ${filePath}. globalSetup creates it only when running with UI_AUTH_MODE=storageState.`
+          `No valid saved login at ${filePath}. globalSetup creates it only in the storageState mode (UI_AUTH_MODE, or uiAuthMode in the env file).`
         );
       }
       await use(filePath);

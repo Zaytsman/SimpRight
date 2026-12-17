@@ -45,7 +45,7 @@ flowchart LR
 | Heal | `/simpright-qa-heal-tests [run id \| PR \| spec \| IDs]` | `test-healer` | A failed CI run, a PR's checks, the last local run | A verdict per failure, then the approved fixes |
 | Track bugs | `/simpright-qa-report-bug <description \| IDs> \| import <contract> \| recheck <IDs \| open>` | `bug-reporter` | What someone saw, failing scenarios, a contract's suspected bugs, open bugs | Bug files in `bugs/` (`BUG-NNN`), linked scenarios, fixed bugs closed |
 
-The agents, the commands and the skills they use are the SimpRight Kit's Claude Code plugin [`simpright-qa`](https://github.com/Zaytsman/SimpRightKit/tree/main/plugins/simpright-qa). `npm run apply` writes it into `.claude/` as plain skills and agents, from the installed kit, so every session has them with nothing to install and no folder to trust ([12](framework/12-ai-agents.md#the-plugin)).
+The agents, the commands and the skills they use are the SimpRight Kit's Claude Code plugin [`simpright-qa`](https://github.com/Zaytsman/SimpRightKit/tree/main/plugins/simpright-qa). `npm run apply` writes it into `.claude/` as plain skills and agents, from the installed kit, so every session has them with nothing to install and no folder to trust ([the plugin's README](https://github.com/Zaytsman/SimpRightKit/blob/main/plugins/simpright-qa/README.md#install)).
 
 ## The steps in detail
 

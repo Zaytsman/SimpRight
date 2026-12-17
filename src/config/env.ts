@@ -30,7 +30,7 @@ export interface EnvConfig {
   name: string;
   /** From CI (set by GitHub Actions): retries, workers, reporters, headless browser; the project's run hooks may read it too. */
   isCI: boolean;
-  /** From UI_AUTH_MODE (default `api`). */
+  /** From UI_AUTH_MODE, else `uiAuthMode` in the env file (for an app that logs in only through its page), else `api`. */
   uiAuthMode: UiAuthMode;
   /** From HEADLESS (`true`/`false`); default: headless on CI, a visible browser locally. */
   headless: boolean;
@@ -46,12 +46,19 @@ export interface EnvConfig {
 
 const UI_AUTH_MODES: readonly UiAuthMode[] = ['api', 'storageState'];
 
-function parseUiAuthMode(raw: string | undefined): UiAuthMode {
-  const mode = (raw || 'api') as UiAuthMode;
-  if (!UI_AUTH_MODES.includes(mode)) {
-    throw new Error(`Unknown UI_AUTH_MODE=${raw}. Available: ${UI_AUTH_MODES.join(', ')}`);
+/** UI_AUTH_MODE when it's set, else the env file's `uiAuthMode`, else `api`. */
+function parseUiAuthMode(variable: string | undefined, fromFile: unknown, file: string): UiAuthMode {
+  if (variable) {
+    if (!UI_AUTH_MODES.includes(variable as UiAuthMode)) {
+      throw new Error(`Unknown UI_AUTH_MODE=${variable}. Available: ${UI_AUTH_MODES.join(', ')}`);
+    }
+    return variable as UiAuthMode;
   }
-  return mode;
+  if (fromFile === undefined) return 'api';
+  if (!UI_AUTH_MODES.includes(fromFile as UiAuthMode)) {
+    throw new Error(`${file}: uiAuthMode must be one of ${UI_AUTH_MODES.join(', ')}, not ${JSON.stringify(fromFile)}`);
+  }
+  return fromFile as UiAuthMode;
 }
 
 function parseHeadless(raw: string | undefined, isCI: boolean): boolean {
@@ -86,6 +93,8 @@ interface RawEnvFile {
   apiBaseUrl?: unknown;
   defaultTimeoutMs?: unknown;
   extendedTimeoutMs?: unknown;
+  /** How UI tests start logged in when UI_AUTH_MODE isn't set: `storageState` for an app that logs in only through its page. */
+  uiAuthMode?: unknown;
   testUsers?: Record<string, { username?: unknown; password?: unknown } | undefined>;
 }
 
@@ -121,7 +130,7 @@ function loadEnv(): EnvConfig {
   return Object.freeze({
     name,
     isCI,
-    uiAuthMode: parseUiAuthMode(process.env.UI_AUTH_MODE),
+    uiAuthMode: parseUiAuthMode(process.env.UI_AUTH_MODE, raw.uiAuthMode, file),
     headless: parseHeadless(process.env.HEADLESS, isCI),
     baseUrl: assertUrl(raw.baseUrl, 'baseUrl', file),
     apiBaseUrl: assertUrl(raw.apiBaseUrl, 'apiBaseUrl', file),

@@ -1,12 +1,12 @@
 # 4. API layer
 
-The API layer is three tiers: **clients** send requests and return raw responses, **services** turn happy-path calls into typed results, and **DTOs** type the bodies. Every request in the framework, the UI tests' setup and the run's customer included, goes through one method: `BaseClient.executeRequest`.
+The API layer is three tiers: **clients** send requests and return raw responses, **services** turn happy-path calls into typed results, and **DTOs** type the bodies. Every request in the framework, the UI tests' setup and the project's run hooks included, goes through one method: `BaseClient.executeRequest`.
 
 ```
 spec / step helper
-   │  "check the status"            "set up a record"
+   │  "check the status"            "set up or read a record"
    ▼                                 ▼
-ProductsClient.create(body)     ProductsService.create(body)  ──► parseOk: 2xx or ApiError, JSON parsed
+ProductsClient.search(q)        ProductsService.search(q)  ──► parseOk: 2xx or ApiError, JSON parsed
    │                                 │
    └──────────────┬──────────────────┘
                   ▼
@@ -31,40 +31,36 @@ ProductsClient.create(body)     ProductsService.create(body)  ──► parseOk:
 `executeRequest` details:
 
 - **Defaults:** `Accept: application/json`; a `data` body is sent as JSON with `Content-Type: application/json; charset=utf-8`.
-- **Negative tests:** `rawData` sends a body as-is with its `contentType` (the 415 checks); `accept` replaces or removes Accept; `headers` adds extra ones (`If-None-Match`); `multipart` sends a form (listeners see files as name, type and size, never their bytes).
-- **QUERY** (the HTTP method with criteria in the body): `queryBody` sends an object as JSON, or a string as-is with a given Content-Type.
+- **Negative tests:** `rawData` sends a body as it is, with its `contentType` (the 415 checks); `accept` replaces or removes Accept; `headers` adds others (`If-None-Match`); `multipart` sends a form (listeners see each file as its name, type and size, never its bytes).
+- **QUERY** (the HTTP method with criteria in the body): `queryBody` sends an object as JSON, or a string as it is with a given Content-Type.
 - **Failed requests** (no response at all): Playwright's error includes a call log listing every request header, the bearer token included. `describeRequestError` masks `Authorization`, `Cookie` and `Set-Cookie` before the error is rethrown as `<METHOD> <url> failed: ...`, because errors reach published reports and public CI logs.
 
-## Clients ([`src/api/clients/`](../../src/api/clients/))
+## Clients (`src/api/clients/`)
 
-One client per API area (14: Auth, Brands, Carts, Categories, Favorites, Images, Invoices, Messages, Payment, Postcode, ProductSpecs, Products, Reports, Users), with **one public method per endpoint**:
+One client per API area, with **one public method per endpoint**, built on a verb helper:
 
 ```ts
 export class ProductsClient extends BaseClient {
+  /** GET /products/search. Without `query`, no `q` is sent at all; an empty string sends `q=`. */
   async search(query?: string, page?: number): Promise<ApiResponse> {
     return this.get('/products/search', queryString({ q: query, page }));
-  }
-  async create(body: CreateProductRequest | Record<string, unknown>): Promise<ApiResponse> {
-    return this.post('/products', { data: body });
-  }
-  /** PATCH /products/{productId}. */
-  async partialUpdate(productId: string, body: PatchProductRequest | Record<string, unknown>): Promise<ApiResponse> {
-    return this.patch(`/products/${productId}`, { data: body });
   }
 }
 ```
 
 - Clients don't parse and don't check statuses: a step that checks a status code uses the client.
-- Write methods accept their DTO **or any object**, so validation scenarios can send invalid bodies; services keep the strict types.
+- Write methods accept their DTO **or any object** (`Record<string, unknown>`), so validation scenarios can send invalid bodies; services keep the strict types.
 - The PATCH method is `partialUpdate`, because `patch` is the verb helper.
 
-## Services ([`src/api/services/`](../../src/api/services/))
+The template's [`ProductsClient`](https://github.com/Zaytsman/SimpRightTemplate/blob/main/src/api/clients/ProductsClient.ts) has the one endpoint its examples call; SimpRight's [clients](https://github.com/Zaytsman/SimpRight/tree/main/src/api/clients) cover a whole API.
+
+## Services (`src/api/services/`)
 
 Domain operations on top of a client, for happy paths, setup and cleanup. They expect success:
 
 ```ts
-async create(body: CreateProductRequest): Promise<Product> {
-  return parseOk(await this.client.create(body), `create product "${body.name}"`);
+async search(query: string, page?: number): Promise<Paginated<Product>> {
+  return parseOk(await this.client.search(query, page), `search products "${query}"`);
 }
 ```
 
@@ -74,45 +70,33 @@ async create(body: CreateProductRequest): Promise<Product> {
 |---|---|
 | `ApiError` | A non-2xx where a happy path was expected; carries `status`, so callers tell a 5xx from a 4xx |
 | `assertOk(response, action)` | Throws `ApiError` with the status and the start of the body |
-| `assertOkOrNotFound` | The same, but a 404 counts as done: for `deleteIfExists`, the cleanup of a record the test may already have deleted |
+| `assertOkOrNotFound` | The same, but a 404 counts as done: for the cleanup of a record the test may already have deleted (a `deleteIfExists`) |
 | `parseOk<T>(response, action)` | `assertOk`, then the parsed body; a 2xx body that isn't JSON fails with the action and the body's start |
 
-## DTOs ([`src/api/dto/`](../../src/api/dto/))
+## DTOs (`src/api/dto/`)
 
-Request and response types per area (14 modules), written from the contracts in `docs/api/contracts/`: optional fields with `?`, nullable ones with `| null`. `common.ts` holds what areas share: `Paginated<T>` (Laravel's page), `FieldValidationError`, `ValidationErrors`. Shared shapes are reused, not copied: a cart item's product is the `Product` type, and its category and brand are `Category` and `Brand`.
+Request and response types per area, written from the API contracts (`paths.contracts`) when the project has them: optional fields with `?`, nullable ones with `| null`. A `common.ts` holds what areas share, such as the template's `Paginated<T>` (the Toolshop's page envelope). Shared shapes are reused, not copied: e.g. a cart item's product is the `Product` type.
 
-## Authentication ([`src/api/auth/`](../../src/api/auth/))
+## Authentication
 
-- **`POST /users/login`** returns `access_token` and `expires_in` (300 s). The JWT's `role` claim is `admin` or `user`.
-- **`TokenService`** (worker-scoped): `getAccessToken(role)` logs in once through the project's `login` (`apiLogin`, the call above), caches the token until `TOKEN_EXPIRY_MARGIN_MS` (2 minutes) before it expires, then logs in again. A failed login throws `ApiError` with a hint: a 5xx means the site, not the credentials.
-- **`roleToken(tokenService, role)`** (in the API fixtures): the token function role and admin clients get, read when each request is sent.
-- **`runUser.ts`**: the run's customer, registered and deleted around the run by the project's `beforeRun` and `afterRun` ([2](02-configuration.md#the-runs-customer-the-default-role)).
+- **The login** is the project's: `project.login` ([2](02-configuration.md#the-project-file)) returns a user's bearer token and its lifetime.
+- **[`TokenService`](../../src/api/auth/TokenService.ts)** (worker-scoped): `getAccessToken(role)` logs the role's user in once through `project.login`, caches the token until `TOKEN_EXPIRY_MARGIN_MS` (2 minutes) before it expires, then logs in again. A failed login throws an `ApiError` that names the role; a 5xx says it's the app, not the credentials.
+- **Role tokens** reach clients as a function, read when each request is sent ([3](03-fixtures.md#api-fixtures-srcapifixturesfixturests)).
+- **Users created for the run** come from the project's `beforeRun` ([2](02-configuration.md#users-created-for-the-run)).
 
 ## API coverage (optional)
 
-[`src/api/coverage/apiCoverage.ts`](../../src/api/coverage/apiCoverage.ts) loads the private package `@zaytsman/playwright-api-coverage` with `require` **only when it's installed**:
+[`src/api/coverage/apiCoverage.ts`](../../src/api/coverage/apiCoverage.ts) loads the API coverage package (`@zaytsman/playwright-api-coverage`, private: the kit's coverage part needs access to it) with `require` **only when it's installed**:
 
 - `loadApiCoverage()` returns the package or `undefined`; the auto worker fixture `apiCoverage` then records every call through `onApiCall`.
 - `apiCoverageReporter(options)` returns the reporter entry for `playwright.config.ts`, or nothing.
-- The part of the package's API used here is declared locally, so the typecheck passes without the package. Specs never import the package: forks and their pull requests don't have it.
+- The part of the package's API used here is declared locally, so the typecheck passes without the package. Specs never import the package: a project or a fork without it runs the same tests.
 
-The reporter compares the recorded calls with `docs/api/contracts/` and writes `test-results/api-coverage/` (`index.html`, `summary.json`). `DISABLE_API_COVERAGE=true`, or a CLI `--reporter`, turns it off.
+The reporter compares the recorded calls with the contracts in `docs/api/contracts/` and writes `test-results/api-coverage/` (`index.html`, `summary.json`). `DISABLE_API_COVERAGE=true`, or a CLI `--reporter`, turns it off.
 
 ## How to add an endpoint
 
-1. Check its contract in `docs/api/contracts/<Area>_API.md` (add the endpoint if it's missing).
+1. Check its contract in `paths.contracts` when the project has contracts (add the endpoint if it's missing).
 2. Add a client method in the area's client, built on a verb helper; types in the area's DTO module.
 3. Add a service method only if a step uses the endpoint as a happy path, setup or cleanup.
-4. A new client or service is registered in `src/api/fixtures/fixtures.ts` ([3](03-fixtures.md)).
-
-## Changed in the review
-
-- **Blocker fixed:** a failed request's error carried the bearer token, from Playwright's call log, into test errors, cleanup warnings, CI logs and the coverage report. Now `describeRequestError` masks the credential headers. A local probe confirmed it.
-- One `queryBody` replaced 7 copies of the QUERY-with-body branch; one `queryString` replaced query strings built by hand in 9 methods; `RequestOptions` replaced `{ accept, maxRedirects }` passed field by field in 4 places.
-- `BaseClient`: the unused `setToken` and `config` were removed, `baseUrl` made read-only, the verb helpers made `protected`, and every write helper takes the same `(path, { data, query })` shape.
-- `parseOk` fails with context on a 2xx body that isn't JSON; `deleteIfExists` (4 copies) uses `assertOkOrNotFound`.
-- DTOs: `CartProduct` and `FavoriteProduct` reuse `Product` instead of repeating its 9 fields, `PaymentMethod` is defined once, and the unused `UpdateUserResponse` was removed.
-- `ApiError` carries the status (used by `runUser`'s retry), and the token is fetched per request (the token function).
-- 17 copies of the same JSDoc boilerplate became one block in `BaseClient`.
-
-Details: [13. Code review, October 2026](13-code-review-2026-10.md).
+4. Register a new client or service in `src/api/fixtures/fixtures.ts` ([3](03-fixtures.md)).

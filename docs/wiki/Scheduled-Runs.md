@@ -64,7 +64,7 @@ A workflow can have several `- cron:` lines; it runs at each of them. [crontab.g
 
 ## Add a new scheduled run
 
-A run is an entry in the `runs` list of [`simpright.yml`](https://github.com/Zaytsman/SimpRight/blob/main/simpright.yml). `npm run apply` writes its workflow, a caller of `playwright-run.yml` with the entry's `id` as its `family` ([CI and Publishing](CI-and-Publishing#the-runs-in-simprightyml) lists the fields). For example, the products UI area every weekday at 12:15 UTC:
+A run is an entry in the `runs` list of [`simpright.yml`](https://github.com/Zaytsman/SimpRight/blob/main/simpright.yml). `npm run apply` writes its workflow, a caller of `playwright-run.yml` with the entry's `id` as its `family` (the kit's [`simpright.yml` reference](https://github.com/Zaytsman/SimpRightKit/blob/main/docs/simpright-yml.md#runs) lists the fields). For example, the products UI area every weekday at 12:15 UTC:
 
 1. Add the entry to `runs` in `simpright.yml`:
 

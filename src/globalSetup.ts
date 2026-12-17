@@ -6,7 +6,7 @@ import { isStorageStateValid } from './ui/auth/authState';
 /**
  * Runs once before all tests:
  * 1. The project's `beforeRun` (src/config/project.ts), for example creating users for the run (`setRunUser`).
- * 2. With UI_AUTH_MODE=storageState only: logs in every role through the app's login page (`project.uiLogin`) and
+ * 2. In the storageState mode only (UI_AUTH_MODE, or `uiAuthMode` in the env file): logs in every role through the app's login page (`project.uiLogin`) and
  *    saves `.auth/<role>.json`, which the `storageState` fixture then loads. In the default `api` mode, UI tests get a
  *    fresh API token per test instead.
  * The returned function is the global teardown: the project's `afterRun` (for example, deleting those users).
@@ -39,7 +39,7 @@ async function saveUiLogins(): Promise<void> {
 
   const { uiLogin } = project;
   if (!uiLogin) {
-    throw new Error('UI_AUTH_MODE=storageState needs project.uiLogin in src/config/project.ts: how a user logs in through the app.');
+    throw new Error('The storageState mode (UI_AUTH_MODE, or uiAuthMode in the env file) needs project.uiLogin in src/config/project.ts: how a user logs in through the app.');
   }
 
   const roles = ROLES.filter(

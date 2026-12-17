@@ -136,7 +136,7 @@ Defined in `tsconfig.json` and resolved by Playwright, so imports don't climb fo
 | A test area folder | `tests/<layer>/<area>/` and `test-scenarios/<layer>/<area>/` | Add it to `ids.areas` in `simpright.yml`, and run `npm run apply` (the custom workflow's area options); `npm run validate:scenarios` checks the first, `npm run doctor` the second |
 | A test run (a report family) | An entry in the `runs` list of `simpright.yml` | `npm run apply` writes its caller of `playwright-run.yml` ([Scheduled Runs](Scheduled-Runs#add-a-new-scheduled-run)) |
 | A CI step | The SimpRight Kit's actions, in a kit release | The new kit version, then `npm run apply` ([CI Pipeline](CI-Pipeline#changing-the-pipeline)) |
-| An agent or skill | The SimpRight Kit's `simpright-qa` plugin, in a kit release | The new kit version, then `npm run apply`, which writes the plugin's new plain files in `.claude/` ([AI Agents](AI-Agents#the-plugin)) |
+| An agent or skill | The SimpRight Kit's `simpright-qa` plugin, in a kit release | The new kit version, then `npm run apply`, which writes the plugin's new plain files in `.claude/` ([the plugin's README](https://github.com/Zaytsman/SimpRightKit/blob/main/plugins/simpright-qa/README.md#install)) |
 
 ## Scripts and the kit's commands
 

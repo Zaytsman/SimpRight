@@ -25,8 +25,8 @@ export interface Project {
   /** The browser storage state of a page logged in with `token`: UI tests start with it (`authMode: 'api'`). */
   browserState(baseUrl: string, token: string): BrowserState;
   /**
-   * Logs `user` in through the app's login page, for `UI_AUTH_MODE=storageState` (globalSetup then saves the browser's
-   * state). Throws with the app's message when the login fails.
+   * Logs `user` in through the app's login page, for the storageState mode (UI_AUTH_MODE, or `uiAuthMode` in the env
+   * file; globalSetup then saves the browser's state). Throws with the app's message when the login fails.
    */
   uiLogin?(args: { page: Page; config: EnvConfig; user: TestUser }): Promise<void>;
   /** Runs once before the tests, in globalSetup: for example, creates users for the run (`setRunUser`). */

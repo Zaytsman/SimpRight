@@ -1,8 +1,8 @@
 # 7. UI specs
 
-A UI spec turns a scenario file into browser tests. Its tests start from a prepared state (a precondition fixture or setup code made through the API), then make the scenario's steps through page objects and check what a user sees with web-first assertions.
+A UI spec turns a scenario file into browser tests. Its tests start from a prepared state (a precondition fixture, or setup code that prepares data through the API), then make the scenario's steps through page objects and check what a user sees with web-first assertions.
 
-The exemplar the agents copy is [`tests/ui/products/product-search.spec.ts`](../../tests/ui/products/product-search.spec.ts).
+The exemplar the QA agents copy is the template's [`tests/ui/products/product-search.spec.ts`](https://github.com/Zaytsman/SimpRightTemplate/blob/main/tests/ui/products/product-search.spec.ts) (`agents.ui.exemplars.spec` in `simpright.yml`).
 
 ## Anatomy of a test
 
@@ -10,6 +10,7 @@ The exemplar the agents copy is [`tests/ui/products/product-search.spec.ts`](../
 // Every scenario here has the precondition "The home page is open.": the fixture opens it before the steps.
 import { openHomePageTest as test, expect } from '@fixtures';
 import { TestConstants } from '@data/TestConstants';
+import type { HomePage } from '@ui/pages/HomePage';
 
 /** The checks of a "Verify every product name contains "<term>" (case-insensitive)." step: the grid's page 1. */
 async function expectEveryNameContains(homePage: HomePage, term: string): Promise<void> {
@@ -20,6 +21,9 @@ async function expectEveryNameContains(homePage: HomePage, term: string): Promis
 
 // Scenarios: test-scenarios/ui/products/product-search.yml
 test.describe('@products - Product search', () => {
+  // The scenarios' role is guest: a visitor who isn't logged in.
+  test.use({ authMode: 'none' });
+
   test('UI-001: Search by name shows only matching products', { tag: '@smoke' }, async ({ homePage }) => {
     const term = TestConstants.products.searchTerm;
 
@@ -48,11 +52,11 @@ A scenario's `preconditions` are **statements** about the starting state ("The h
 
 | Situation | How |
 |---|---|
-| Several tests share the precondition | A precondition fixture, imported **as `test`**: `import { openHomePageTest as test } from '@fixtures'`. The 8 fixtures are listed in [3. Fixtures](03-fixtures.md#precondition-fixtures-srcuifixturespreconditions). |
-| Tests in one file have different preconditions | Wrap those that share a fixture in an anonymous `test.describe(() => { const test = openHomePageWithProductInCartTest; ... })` |
+| Several tests share the precondition | A precondition fixture, imported **as `test`**: `import { openHomePageTest as test } from '@fixtures'` ([3](03-fixtures.md#precondition-fixtures-srcuifixturespreconditions)) |
+| Tests in one file have different preconditions | Wrap those that share a fixture in an anonymous `test.describe(() => { const test = openProductPageTest; ... })` |
 | Only one test has it | Setup code at the top of the test with a `// Precondition: <text>` comment |
 
-Setup code uses the **UI setup helpers**, which prepare data through the API and register its cleanup:
+Setup code uses **UI setup helpers** in `src/ui/fixtures/`, which prepare data through the API and register its cleanup. E.g. [SimpRight's](https://github.com/Zaytsman/SimpRight/tree/main/src/ui/fixtures):
 
 ```ts
 // Precondition: The customer's location is Amsterdam, and a product with a location offer is added to the cart.
@@ -65,18 +69,7 @@ await test.step('Open the checkout page.', async () => {
 });
 ```
 
-| Helper ([`src/ui/fixtures/`](../../src/ui/fixtures/)) | Prepares |
-|---|---|
-| `putProductsInCart(page, productsService, cartsService, cleanup, items, { location? })` | A cart made through the API with the named seeded products (in order, with quantities or rental hours), given to the browser with `setVisitorCart`; removed after the test |
-| `putProductInCart(...)` | The same for one product (the seeded in-stock product by default) |
-| `findProductByName(productsService, name)` | The seeded product with exactly that name |
-| `createProductInStock(...)` | A product of the test's own, in stock, removed after the test (for a test that must not depend on other visitors) |
-| `catalogueProductNames(...)` | The names the API lists for a category and brand in the page's default price range, for the filter checks to compare the grid with |
-| `registerCustomerForTest(services, cleanup)` | A customer registered for this test only, logged in through the API; returns its body, id and token |
-| `removeCartAfterTest(page, cartsService, cleanup)` | Registers the removal of a cart the app made itself after a UI "Add to cart" |
-| `assertNoEcoRating(products)` | Fails setup when a product has an eco rating that would add an unexpected discount |
-
-**Setup errors start with `Setup:`** (`Setup: no product named exactly "..."`, `Setup: "..." was not put in the cart`), so the report tells a broken setup from a failed check. Data a test needs is never created by clicking through the UI, unless creating it is what the scenario tests.
+Its helpers put products in a cart made through the API and give the cart to the browser, find a seeded product by name, create a product of the test's own, and register a customer for one test. **Setup errors start with `Setup:`** (`Setup: no product named exactly "..."`), so the report tells a broken setup from a failed check. Data a test needs is never created by clicking through the UI, unless creating it is what the scenario tests.
 
 ## Steps and checks
 
@@ -84,39 +77,27 @@ await test.step('Open the checkout page.', async () => {
 - **Verify steps** only read the page. Every assertion has a **plain-text message** saying what is checked (`'The caption names the search term'`); UI specs don't use `assertMessage`.
 - **Web-first assertions** on locators (`toHaveText`, `toBeVisible`, `toHaveCount`, `toBeChecked`) retry until the page settles. A value read once (`getProductNames()`) is only for checks a locator assertion can't express (an order, a sum, "every name contains"), and only after the action has waited for its signal.
 - **"Shown" means visible:** `toHaveText` and `toHaveCount` pass on hidden elements, so a step about what the user sees needs `toBeVisible` too.
-- **Every item and order checks** first check that the list isn't empty. Order checks compare the list with a sorted copy, using the comparison the step implies (names case-insensitively, prices as numbers), and put the list in the message.
+- **Every-item and order checks** first check that the list isn't empty. An order check compares the list with a sorted copy, using the comparison the step implies (names case-insensitively, prices as numbers), and puts the list in the message.
 - **Approved readings:** when the user approved how to read a step ("the first page of all products" = the same names in the same order), a comment above the check records it.
 - **Repeated checks** that several tests of a spec make go in a function in that spec (`expectEveryNameContains`, `expectGridUnchanged`), not copied.
-- **No selectors** in specs: a check goes through a page object getter.
+- **No selectors** in specs: a check goes through a page object's getter.
 
 ## Roles and logins
 
 | Scenario `role` | Spec |
 |---|---|
-| absent (the run's customer) | nothing to set: the browser starts logged in |
-| `admin` | `test.use({ role: 'admin' })` |
-| `guest` (logged out) | `test.use({ authMode: 'none' })` |
-| a customer of the test's own | `openProductPageWithNewCustomerTest`, or `registerCustomerForTest` in setup |
+| absent (the default role) | nothing to set: the browser starts logged in as the default role's user (once `project.login` is set up, [2](02-configuration.md#the-project-file)) |
+| another role, such as `admin` | `test.use({ role: 'admin' })` |
+| `guest` (logged out) | `test.use({ authMode: 'none' })`: the template's examples |
+| a user of the test's own | a setup helper that registers one (e.g. SimpRight's `registerCustomerForTest`), or a precondition fixture extended with such a state |
 
 ## Known issues and tags
 
-The same as API specs ([5](05-api-specs.md#known-issues-roles-and-tags)): `test.fail(true, 'Known issue BUG-0xx: <text>')` right before the first `test.step`, after setup; `{ tag: '@smoke' }` for smoke scenarios.
+The same as API specs ([5](05-api-specs.md#known-issues-roles-and-tags)): the known-issue line (`agents.ui.knownIssue`) right before the first `test.step`, after setup; `{ tag: '@smoke' }` for smoke scenarios.
 
 ## Things that bite
 
-- **The re-seed** changes record ids every hour: find products by visible name, never by id.
-- **Other visitors** can change seeded products (stock, price, category). Tests that depend on exact values use their own product (`createProductInStock`, or `openProductPageWithNewProductTest` for tests that start on its page) or check what the API says first.
+- **Data resets** change record ids: find records by their visible name, never by id.
+- **Other visitors** can change seeded records (stock, price, category). Tests that depend on exact values use a record of their own, made through the API, or check what the API says first.
 - **Re-renders:** a list that re-renders after an action can be read half-updated; the action must wait for its signal first.
-- **The checkout** is always opened with `cartPage.open()`, never by loading `/checkout` ([6](06-ui-layer.md#the-checkout-and-cloudflare)).
-- **Locations and discounts:** a cart with city coordinates gives every product the city's discount (BUG-024), and eco ratings A/B add a discount of their own, so cart setups guard against both.
-
-## Changed in the review
-
-- `createProductInStock` was a `test.step` (a step that no scenario has) for UI-002's precondition. It's now setup code that fails with a `Setup:` error, and `findProductByName` replaced two copies of the same lookup.
-- UI-002 opens the cart with `cartPage.open()` instead of the removed `ShoppingFlow.goToCart`.
-- Repeated checks became spec-local functions: `expectEveryNameContains` (×3) and `expectGridUnchanged` (×2) in product-search, `expectGridMatchesCatalogue` (×3) in product-filters, `expectBillingAddressStep` (×2) in checkout-sign-in.
-- `registerCustomerForTest` is shared by `newCustomerFixtures` and UI-060; `putProductInCart` takes a location (UI-055).
-- UI-028 no longer removes favourites of a customer that was just created and has none.
-- After the changes the whole UI project passed (60/60), the cart specs passed three times in a row (51/51), and every step title matched its scenario.
-
-Details: [13. Code review, October 2026](13-code-review-2026-10.md).
+- **Bot checks:** a site behind a bot check may challenge direct loads of some pages from CI runners (never locally). A move inside the app loads no page, so a test can reach such a page by clicking through (SimpRight's checkout).
