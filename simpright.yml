@@ -258,4 +258,4 @@ portal:
   titleAccent: Right                        # the end of the title in the accent color
   tagline: Automation Framework
   description: Automated UI and API tests for the Toolshop (practicesoftwaretesting.com), built with TypeScript and Playwright.
-  healthThreshold: { ui: 1, api: 1 }        # % failed below which a layer's latest regression counts as healthy
+  healthThreshold: { ui: 1, api: 1 }        # the highest % failed at which a layer's latest regression still counts as healthy

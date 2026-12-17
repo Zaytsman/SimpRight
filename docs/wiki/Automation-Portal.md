@@ -16,7 +16,7 @@ Its look follows the README banner's logo: GitHub's dark greys with the logo's g
 |---|---|
 | Logo | The brand from `portal` in `simpright.yml`: **SimpRight**, Automation Framework |
 | **Navigate** | **Known issues** and **Run history** (jump to those sections), **Schedule a test run** (the repository's Actions tab, to start a run by hand; see [CI Runs](CI-Runs)) and **Wiki** (this wiki); the last two open in a new tab |
-| **Latest reports** | Links to the newest report of each run in `simpright.yml`: UI regression, API regression, Smoke, Custom UI, Custom API. A dot shows how the newest run went: for the regressions (the runs with a `trend`) green **healthy**, red **unhealthy**; for the others green without failures, red with failures; grey before the first run |
+| **Latest reports** | Links to the newest report of each run in `simpright.yml`: UI regression, API regression, Smoke, Custom UI, Custom API. A dot shows how the newest run went: for the regressions (the runs with a `trend`) green **healthy**, red **unhealthy**; for the others green without failures, red with failures; grey before the first run, and when the newest run had no tests |
 
 The **Schedule a test run** and **Wiki** links point to the repository the site was published from (`repository` in `portal.json`, which the publish takes from GitHub Actions), so a fork's portal links to the fork.
 
@@ -34,11 +34,11 @@ On a narrow screen the side panel moves above the content.
 
 | Card | Shows |
 |---|---|
-| **UI regression**, **API regression** | **Healthy** or **Unhealthy** for the latest regression run, and its total number of tests. A layer without a regression (no run with its `trend`) has no card and no trends |
+| **UI regression**, **API regression** | **Healthy** or **Unhealthy** for the latest regression run (**No tests** when it ran none), and its total number of tests. A layer without a regression (no run with its `trend`) has no card and no trends |
 | **API contract coverage** | The overall API contract coverage in percent, with a bar (only with coverage published) |
 | **Endpoints covered** | The API endpoints covered (`covered / total`) and a link to the coverage report (only with coverage published) |
 
-A run is **healthy** when its failure rate is below the threshold: **1 % for both UI and API** (`portal.healthThreshold` in `simpright.yml`).
+A run is **healthy** when its failure rate is at or below the threshold: **1 % for both UI and API** (`portal.healthThreshold` in `simpright.yml`).
 
 ### UI trends and API trends
 
@@ -57,7 +57,7 @@ The charts are **collapsed**: **Show trends** opens two of them (and becomes **H
 
 | Chart | Shows |
 |---|---|
-| **Failure rate per run** | A line of the failure rate, each point green below the health threshold and red above it, and the threshold as a dashed line. The line is green when the latest run is healthy, red when it isn't |
+| **Failure rate per run** | A line of the failure rate, each point green up to the health threshold and red above it, and the threshold as a dashed line. The line is green when the latest run is healthy, red when it isn't |
 | **Duration per run** | A line of the run duration in seconds |
 
 How the numbers are counted, from the stats of Playwright's JSON report (`results.json`), which the publish copies into the family's history file:
@@ -77,7 +77,7 @@ The table is **collapsed** to its first 3 rows; **Show all N known issues** belo
 
 ### Run history
 
-One row per run in `simpright.yml` (UI regression, API regression, Smoke, Custom UI, Custom API). Each row shows the latest 10 runs as squares, oldest to newest: green without failures, red with failures, grey without results. **Show runs** lists them, newest first, each with its result (`3 of 98 failed`, `98 passed`) and a link to its full Playwright report. The site keeps the latest 10 runs per family by default (the workflows' `keep-runs` setting); older ones are pruned.
+One row per run in `simpright.yml` (UI regression, API regression, Smoke, Custom UI, Custom API). Each row shows the latest 10 runs as squares, oldest to newest: green without failures, red with failures, grey without results or without tests. **Show runs** lists them, newest first, each with its result (`3 of 98 failed`, `98 passed`, `No tests`) and a link to its full Playwright report. The site keeps the latest 10 runs per family by default (the workflows' `keep-runs` setting); older ones are pruned.
 
 ## Where the data comes from
 
