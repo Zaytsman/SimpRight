@@ -56,7 +56,7 @@ Each layer only calls the one below it:
 | `simpright.yml`, `.simpright/` | The project config the kit's commands and the agents read (tests never do), and what `npm run apply` wrote | [9](09-scenarios-and-bugs.md#the-project-config-simprightyml) |
 | `docs/framework/` | These docs and the framework's [conventions](conventions.md) | |
 
-The scenarios part, `doctor` and `apply` come from the [SimpRight Kit](https://github.com/Zaytsman/SimpRightKit)'s npm packages, devDependencies pinned to one version: `simpright` (`npm run doctor`, `npm run apply`, the schema of `simpright.yml`) and `@simpright/scenarios` (the scenario and bug schemas, the validator, the step-title check). The kit's other parts (CI, the portal on GitHub Pages, a wiki, the QA agents) are off in the template, and `/simpright-setup` turns on the ones a project wants.
+The scenarios part, `doctor` and `apply` come from the [SimpRight Kit](https://github.com/Zaytsman/SimpRightKit)'s npm packages, devDependencies pinned to one version: `simpright` (`npm run doctor`, `npm run apply`, `npx simpright upgrade`, the schema of `simpright.yml`) and `@simpright/scenarios` (the scenario and bug schemas, the validator, the step-title check). The kit's other parts (CI, the portal on GitHub Pages, a wiki, the QA agents) are off in the template, and `/simpright-setup` turns on the ones a project wants.
 
 Path aliases (`tsconfig.json`, resolved by Playwright): `@fixtures` (= `src/fixtures/index.ts`), `@api/*`, `@ui/*`, `@config/*`, `@data/*`, `@fixtures/*`, `@utils/*`.
 
@@ -71,7 +71,7 @@ The core reaches the app only through two **seams**, the project's own files:
 
 A core code file imports only core files, the seams and packages, and `npm run doctor` fails otherwise. Where the app's code does a core job its own way, it builds on the core: `AppPage` extends `BasePage`, and `apiChecks.ts` and `apiSteps.ts` re-export the core's checks and send helpers (`httpChecks.ts`, `sendSteps.ts`) next to the app's own.
 
-`template` in `simpright.yml` records the template version the core files came from, and `npm run doctor` compares them with that version's copies on GitHub. So a project never edits a core file: a change the core needs goes into the template, and the project moves to the new version with `npx simpright upgrade`, which replaces the core files and records the version. SimpRight is built this way: its core is the template's, and its app layer adds what the Toolshop needs (e.g. an `AppPage` with the nav bar and the toast, an API login, a customer registered for each run).
+`template` in `simpright.yml` records the template version the core files came from, and `npm run doctor` compares them with that version's copies on GitHub. So a project never edits a core file: a change the core needs goes into the template, and the project moves to the new version with `npx simpright upgrade`, which replaces the core files, records the version, and names the project's own files that the template changed too. SimpRight is built this way: its core is the template's, and its app layer adds what the Toolshop needs (e.g. an `AppPage` with the nav bar and the toast, an API login, a customer registered for each run).
 
 ## What happens during a run
 

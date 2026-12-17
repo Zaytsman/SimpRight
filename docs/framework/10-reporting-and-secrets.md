@@ -58,6 +58,7 @@ What masking can't cover, and how the framework handles it:
 | A failed test's page snapshot (in its error context), which records every field's value, password fields included | The `page` fixture blanks the fields `fillSecret` filled after the test, before the snapshot. The failure screenshot and video are taken earlier: they show an email in clear, a password as dots |
 | Playwright's call log in a failed request's error (it lists the `Authorization` header) | `BaseClient` masks the credential headers in the error before rethrowing it ([4](04-api-layer.md#baseclient-srcapiclientsbaseclientts)) |
 | Traces (every request and response, unmasked: login bodies, tokens, other people's data) | `trace: 'off'` for every project; don't turn it back on |
+| A secret the app shows on a page (a two-factor setup secret, an API key), in the page inspector's output | The inspector masks the text of an element whose test id or name says it's a secret, wherever it appears, and secrets in URLs' query strings ([11](11-page-inspector.md#what-it-prints)) |
 | The saved UI logins (`.auth/<role>.json` holds a live token) | Git-ignored, never published |
 | Resolved config (passwords) | Kept in memory only, never written to disk |
 | CI logs | GitHub masks the secrets it injects; the framework never prints credentials |

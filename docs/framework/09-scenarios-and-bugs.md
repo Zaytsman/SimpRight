@@ -99,7 +99,7 @@ It prints a line per check; in the template, offline:
 
 ```
 Config OK: simpright.yml matches its schema, and every path it names exists.
-Kit OK: simpright, @simpright/scenarios at 0.4.1.
+Kit OK: simpright, @simpright/scenarios at 1.0.0.
 Generated OK: 9 file(s) as simpright apply writes them (.simpright/state.json).
 Package OK: package.json has the kit's packages and scripts as simpright apply writes them.
 Core OK: 34 file(s), the code importing only each other, 2 seam(s) and packages.

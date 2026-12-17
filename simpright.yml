@@ -7,7 +7,7 @@
 # It holds facts and pointers, not conventions: those stay in the files listed under
 # project.conventions, and the exemplars show the style to copy.
 
-template: v0.5.0                            # the SimpRightTemplate version the core files (core.files) match; npm run doctor compares them
+template: v1.0.0                            # the SimpRightTemplate version the core files (core.files) match; npm run doctor compares them
 
 project:
   language: typescript
@@ -258,4 +258,4 @@ portal:
   titleAccent: Right                        # the end of the title in the accent color
   tagline: Automation Framework
   description: Automated UI and API tests for the Toolshop (practicesoftwaretesting.com), built with TypeScript and Playwright.
-  healthThreshold: { ui: 1, api: 1 }        # % failed below which a layer's latest regression counts as healthy
+  healthThreshold: { ui: 1, api: 1 }        # the highest % failed at which a layer's latest regression still counts as healthy
