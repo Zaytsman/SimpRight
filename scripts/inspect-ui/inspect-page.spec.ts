@@ -11,13 +11,22 @@ import { redact } from '@utils/assertHelpers';
 // the listed steps, and writes what a test writer needs: the accessibility tree and every element with the
 // app's test-id attribute (`project.testIdAttribute`, here data-test). Read-only: the steps click, check filters
 // and pick list options, which change only what the page shows; it never types or submits. The output is masked
-// like reports.
+// like reports, and so are the secrets the page itself shows (maskShownSecrets).
 
 const OUTPUT_DIR = path.join('test-results', 'inspect');
 const TEST_ID = project.testIdAttribute;
 const MAX_TEXT = 80;
 /** Ids such as product-01JZ... (ULIDs) are collapsed to product-<id>, so a grid of cards is one row. */
 const RECORD_ID = /-[0-9A-HJKMNP-TV-Z]{26}$/;
+/** What redact puts in a secret's place. */
+const MASK = '***';
+/**
+ * A test id, aria-label or title that names a secret: an element (not a link, button or field) named so shows one,
+ * such as a two-factor setup secret, an API key or a one-time password.
+ */
+const SECRET_NAME = '(^|[^a-z])(secret|token|password|passwd|passcode|api[-_ ]?key|otp|totp|mfa|2fa)([^a-z]|$)';
+/** A secret in a URL's query string, e.g. otpauth://totp/...?secret=<value> or a reset link's token=<value>. */
+const SECRET_QUERY = /([?&](?:secret|token|key|code|password|otp)=)[^&#\s"'<>]+/gi;
 
 interface TestIdElement {
   testId: string;
@@ -26,6 +35,8 @@ interface TestIdElement {
   text: string;
   visible: boolean;
   disabled: boolean;
+  /** The full text of an element that shows a secret, to mask it wherever it appears; its `text` is masked. */
+  secret?: string;
 }
 
 /**
@@ -66,7 +77,7 @@ async function makeStep(page: Page, step: string): Promise<void> {
 
 async function readTestIdElements(page: Page): Promise<TestIdElement[]> {
   return page.locator(`[${TEST_ID}]`).evaluateAll(
-    (elements, { maxText, testIdAttribute }) => {
+    (elements, { maxText, testIdAttribute, secretName, mask }) => {
       const implicitRole = (tag: string, type: string | null): string => {
         if (tag === 'a') return 'link';
         if (tag === 'button') return 'button';
@@ -107,18 +118,42 @@ async function readTestIdElements(page: Page): Promise<TestIdElement[]> {
             .map((name) => (name === 'required' ? name : `${name} ${el.getAttribute(name)}`));
           if (limits.length) text = `${text ? `${text}; ` : ''}limits: ${limits.join(', ')}`;
         }
+        const role = el.getAttribute('role') ?? implicitRole(tag, type);
+        // A field never shows its value here, and a link's or a button's text is a label ("Forgot your password?").
+        const names = `${el.getAttribute(testIdAttribute) ?? ''} ${named}`.toLowerCase();
+        const showsSecret = !isField && role !== 'link' && role !== 'button' && new RegExp(secretName).test(names);
+        const shown = ((el as HTMLElement).innerText ?? '').trim();
         return {
           testId: el.getAttribute(testIdAttribute) ?? '',
           element: type ? `${tag}[${type}]` : tag,
-          role: el.getAttribute('role') ?? implicitRole(tag, type),
-          text,
+          role,
+          text: showsSecret && shown ? mask : text,
           visible: (el as HTMLElement).checkVisibility(),
           disabled: (el as HTMLButtonElement).disabled === true || el.getAttribute('aria-disabled') === 'true',
+          ...(showsSecret && shown ? { secret: shown } : {}),
         };
       });
     },
-    { maxText: MAX_TEXT, testIdAttribute: TEST_ID }
+    { maxText: MAX_TEXT, testIdAttribute: TEST_ID, secretName: SECRET_NAME, mask: MASK }
   );
+}
+
+/**
+ * The report with what the page shows of a secret masked everywhere, the accessibility tree included: the whole text
+ * of each element that shows one (readTestIdElements), and each of its words that looks like a key or a code (12
+ * characters or more, or 6 or more with a digit, so "Secret:" stays), longest first; then secrets in URLs' query
+ * strings. The values reach no file.
+ */
+function maskShownSecrets(report: string, secrets: string[]): string {
+  const values = new Set<string>();
+  for (const secret of secrets) {
+    if (secret.length >= 6) values.add(secret);
+    for (const word of secret.split(/\s+/)) {
+      if (word.length >= 12 || (word.length >= 6 && /\d/.test(word))) values.add(word);
+    }
+  }
+  const masked = [...values].sort((a, b) => b.length - a.length).reduce((text, value) => text.replaceAll(value, MASK), report);
+  return masked.replace(SECRET_QUERY, `$1${MASK}`);
 }
 
 /** How many different texts a row lists before "+N more". */
@@ -184,6 +219,7 @@ test('inspect page', async ({ page, role, authMode }) => {
   ].join('\n');
 
   const slug = [request.path, request.role, ...request.steps].join('-').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '') || 'root';
+  const secrets = elements.flatMap((element) => (element.secret ? [element.secret] : []));
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-  fs.writeFileSync(path.join(OUTPUT_DIR, `${slug}.md`), redact(report) as string);
+  fs.writeFileSync(path.join(OUTPUT_DIR, `${slug}.md`), redact(maskShownSecrets(report, secrets)) as string);
 });

@@ -29,7 +29,7 @@ npm run inspect:ui -- / --then "check:Hammer" --then "select:sort=Price (High - 
 - **The test-id elements:** one row per test id, with record ids collapsed (`product-01JZ...` becomes `product-<id>`, so a grid of cards is one row): how many there are and how many are visible, the element and its role, the first texts (up to a few, then "+N more"), and whether it's disabled.
 - **The accessibility tree** of the page (Playwright's ARIA snapshot): roles, names and labels, for `getByRole` and `getByLabel`.
 
-The output is masked like the reports ([10](10-reporting-and-secrets.md#masking)) and saved in `test-results/inspect/` (emptied by the next test run).
+The output is masked like the reports ([10](10-reporting-and-secrets.md#masking)) and saved in `test-results/inspect/` (emptied by the next test run). A secret the page itself shows is masked too: an element that its test id, `aria-label` or `title` names as one (secret, token, password, key, OTP), unless it's a link, a button or a field (a field never shows its value here), has its text masked wherever it appears, the accessibility tree included; so has a secret in a URL's query string (`secret=`, `token=`, `key=`, `code=`, ...), such as a two-factor QR code's link.
 
 ## How it works
 

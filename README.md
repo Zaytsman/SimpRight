@@ -49,8 +49,8 @@ A validator checks that every scenario and its test match: IDs, names, tags and 
 
 ```mermaid
 flowchart LR
-  template["SimpRightTemplate v0.5.0<br/>the core and its docs, two seams"]
-  kit["SimpRight Kit 0.5.0<br/>CLI, scenarios, portal, CI actions,<br/>setup and QA skills, in one release"]
+  template["SimpRightTemplate 1.x<br/>the core and its docs, two seams"]
+  kit["SimpRight Kit 1.x<br/>CLI, scenarios, portal, CI actions,<br/>setup and QA skills, in one release"]
   coverage["API coverage package<br/>private, optional"]
   subgraph own [SimpRight]
     app["The Toolshop's app layer"]
