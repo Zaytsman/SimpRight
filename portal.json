@@ -44,5 +44,8 @@
       "published": true
     }
   ],
-  "coverage": true
+  "coverage": true,
+  "testCases": true,
+  "submitScenario": true,
+  "bugs": true
 }
