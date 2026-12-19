@@ -42,6 +42,7 @@ A validator checks that every scenario and its test match: IDs, names, tags and 
 ✅ **API contracts** - every API area documented, with an optional coverage report against them.<br>
 ✅ **API Coverage Tool** - measure API test coverage against documented API contracts.<br>
 ✅ **Test cases** - a searchable catalog of every scenario, with steps, status, known issues and links to the specs.<br>
+✅ **Submit Scenario** - a [form](https://zaytsman.github.io/SimpRight/submit-scenario/) where anyone can propose a scenario, which arrives as a pull request.<br>
 ✅ **Bug tracking** - one file per root cause, linked to the tests that hit it.<br>
 ✅ **AI agents** - contracts → scenarios → specs → review → healing, with human checkpoints.
 
@@ -121,7 +122,9 @@ The exact conventions a new test must follow are in [docs/framework/conventions.
 
 ## Contributing
 
-Fork the repository, branch from `develop` and open a pull request into `develop`. Pull requests run the `verify` check (typecheck, scenario validation, `doctor` with the core files against SimpRightTemplate, and the Test Cases and Bugs page builds), so run the specs you changed locally before you push.
+To propose a test scenario, fill in the portal's [Submit Scenario](https://zaytsman.github.io/SimpRight/submit-scenario/) form: you only need a GitHub account ([how it works](https://github.com/Zaytsman/SimpRight/wiki/Submit-Scenario)).
+
+For a code change, fork the repository, branch from `develop` and open a pull request into `develop`. Pull requests run the `verify` check (typecheck, scenario validation, `doctor` with the core files against SimpRightTemplate, and the build of the portal's pages), so run the specs you changed locally before you push.
 
 ## Security
 

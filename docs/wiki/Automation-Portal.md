@@ -6,7 +6,7 @@ The **Automation Portal** is SimpRight's dashboard on GitHub Pages: [zaytsman.gi
 
 It's a single static page, the dashboard of [`@simpright/portal`](https://github.com/Zaytsman/SimpRightKit/tree/main/packages/portal) (one of the SimpRight Kit's npm packages), published as `index.html`. It has no backend: it reads the JSON files the CI publishes next to it on `gh-pages` (see [GitHub Pages Publishing](GitHub-Pages-Publishing)).
 
-Its look follows the README banner's logo: GitHub's dark greys with the logo's green. Green means passing or healthy, red failing, amber a known issue. The [Test Cases Pages](Test-Cases-Pages) and the [Bugs Page](Bugs-Page) use the same colors and the same logo, which leads back to the portal.
+Its look follows the README banner's logo: GitHub's dark greys with the logo's green. Green means passing or healthy, red failing, amber a known issue. The [Test Cases](Test-Cases-Pages), [Submit Scenario](Submit-Scenario) and [Bugs](Bugs-Page) pages use the same colors and the same logo, which leads back to the portal.
 
 ## What's on it
 
@@ -27,8 +27,9 @@ On a narrow screen the side panel moves above the content.
 | Button | Opens | Shown when |
 |---|---|---|
 | **API coverage** | The coverage report of the latest full API regression (new tab) | `latest/api-coverage/totals.json` exists |
-| **UI test cases**, **API test cases** | The [Test Cases Pages](Test-Cases-Pages) (new tab) | `test-cases/<layer>/scenarios-data.js` exists |
-| **Bugs** | The [Bugs Page](Bugs-Page) (new tab) | `bugs/bugs-data.js` exists |
+| **Test Cases** | The [Test Cases page](Test-Cases-Pages), UI and API (new tab) | `portal.json` says the site has it |
+| **Submit Scenario** | The [Submit Scenario](Submit-Scenario) page, where anyone can propose a scenario (new tab) | `portal.json` says the site has it |
+| **Bugs** | The [Bugs Page](Bugs-Page) (new tab) | `portal.json` says the site has it |
 
 ### Status
 
@@ -83,15 +84,13 @@ One row per run in `simpright.yml` (UI regression, API regression, Smoke, Custom
 
 | Section | Files read |
 |---|---|
-| The brand, the side panel's sentence, the repository links, which runs to list, the thresholds | `portal.json`, written next to `index.html` on every publish from `simpright.yml` (`portal` and `runs`) |
+| The brand, the side panel's sentence, the repository links, which runs to list, the thresholds, the **Test Cases**, **Submit Scenario** and **Bugs** buttons | `portal.json`, written next to `index.html` on every publish from `simpright.yml` (`portal` and `runs`) and the pages the site has |
 | Status, trends | the `<family>-history.json` of each layer's regression, the run with that `trend` (`daily-ui-regression`, `daily-api-regression`): the stats of the last 10 runs with results. A layer without such a run has no status card or trends |
 | Known issues | the same files (the newest run's known issues) |
 | Run history, the dots in Latest reports | `<family>-history.json` of every run in `portal.json` |
 | Coverage cards and button | `latest/api-coverage/totals.json` (`overallCoveragePct`, `coveredEndpoints`, `totalEndpoints`) |
-| Test case buttons | a `HEAD` request for `test-cases/<layer>/scenarios-data.js` |
-| Bugs button | a `HEAD` request for `bugs/bugs-data.js` |
 
-Everything optional is hidden until its file exists, so the portal works in a fork without the coverage package, and before the first run of any family ("No runs published yet").
+Everything optional is hidden until the site has it, so the portal works in a fork without the coverage package, and before the first run of any family ("No runs published yet").
 
 ## Changing the portal
 
@@ -113,4 +112,4 @@ Common changes:
 
 The number of runs kept on the site is set separately, by the `keep-runs` input of `playwright-run.yml` (10 by default; the custom workflows ask for it).
 
-See also: [Test Cases Pages](Test-Cases-Pages), [CI Runs](CI-Runs#review-test-run-results).
+See also: [Test Cases Pages](Test-Cases-Pages), [Submit Scenario](Submit-Scenario), [CI Runs](CI-Runs#review-test-run-results).

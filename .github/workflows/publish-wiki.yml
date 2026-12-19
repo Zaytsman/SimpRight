@@ -37,7 +37,7 @@ jobs:
           persist-credentials: false
 
       - name: Sync docs/wiki to the wiki
-        uses: Zaytsman/SimpRightKit/actions/publish-wiki@8ffd99a01428c8b1663b58a086634201e5025b18 # v1.0.0
+        uses: Zaytsman/SimpRightKit/actions/publish-wiki@c49c61a7dcc841db098b125be0edda08901dcb6a # v1.1.0
         with:
           source: docs/wiki
           token: ${{ github.token }}

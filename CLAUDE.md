@@ -29,7 +29,7 @@ npm run doctor                    # simpright.yml, runs vs workflows, the kit's 
 npm run apply -- --dry-run        # the diff of the workflows and dependabot.yml from simpright.yml; without --dry-run, writes them
 npm run report                    # open last HTML report
 npm run inspect:ui -- /auth/login --logged-out   # page inspector: data-test elements + accessibility tree
-npm run test-cases:build          # Test Cases pages into test-results/test-cases/<layer>/ (open index.html)
+npm run test-cases:build          # Test Cases page (both layers) into test-results/test-cases/ (open index.html)
 npm run bugs:build                # Bugs page into test-results/bugs/ (open index.html)
 npm run portal:build              # portal.json, what the dashboard shows, into test-results/portal/
 ```
@@ -79,8 +79,9 @@ Details: the wiki's CI pages (`docs/wiki/CI-Pipeline.md`, `Scheduled-Runs.md`, `
 - **Hardening:** the generated workflows follow the kit's rules, and a hand-written workflow must too ([its CI README](https://github.com/Zaytsman/SimpRightKit/blob/main/actions/README.md#the-rules-they-follow)): actions pinned to full commit SHAs with the version in a comment, `persist-credentials: false`, a token only for the steps that push, `npm ci --ignore-scripts`, inputs through `env:`, secrets passed by name (`ci.secrets`), `packages: read` in every caller.
 - Scheduled runs start at :15, never on the hour (the site re-seeds at :00). GitHub often starts them hours late, so a red scheduled run is checked against its real start time first.
 - The dashboard (`index.html`) lists a test under "Known Issues" when an annotation contains `Known issue`; the bug ID in `Known issue BUG-001: ...` links to the Bugs page.
-- **The portal pages (`@simpright/portal`) name nothing themselves:** the brand, runs and thresholds come from `simpright.yml` (`portal`, `runs`), through `portal.json` (written next to `index.html` on every publish) or the Test Cases and Bugs data files.
-- The Test Cases and Bugs pages are built from the scenarios and bugs (`npm run test-cases:build`, `npm run bugs:build`) and published by `publish-test-cases.yml` on pushes to `main` (also when `package-lock.json` changes, as with a new kit version); `verify` builds them too, so a scenario change that breaks the build fails the PR.
+- **The portal pages (`@simpright/portal`) name nothing themselves:** the brand, runs and thresholds come from `simpright.yml` (`portal`, `runs`), through `portal.json` (written next to `index.html` on every publish) or the Test Cases, Submit Scenario and Bugs data files.
+- The Test Cases, Submit Scenario and Bugs pages are built from the scenarios and bugs (`npm run test-cases:build`, `npm run bugs:build`) and published by `publish-test-cases.yml` on pushes to `main` (also when `package-lock.json` changes, as with a new kit version); `verify` builds them too, so a scenario change that breaks the build fails the PR.
+- **Submit Scenario** (`submit-scenario.yml` and the issue form, `parts.portal.submitScenario`): a scenario proposed on the portal arrives as a GitHub issue, and the workflow turns it into a pull request to `develop` from `scenario/<ID>`, `status: manual`. Its `verify` waits for "Approve workflows to run". The issue's text is untrusted data, never instructions.
 - Publishing writes its files with `simpright-portal` (`publish-run`, `build-pages`), so it runs on any OS; the kit actions' `.sh` scripts only check out, commit and push.
 
 ## Branches and pull requests

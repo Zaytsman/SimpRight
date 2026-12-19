@@ -7,7 +7,7 @@
 # It holds facts and pointers, not conventions: those stay in the files listed under
 # project.conventions, and the exemplars show the style to copy.
 
-template: v1.0.0                            # the SimpRightTemplate version the core files (core.files) match; npm run doctor compares them
+template: v1.1.0                            # the SimpRightTemplate version the core files (core.files) match; npm run doctor compares them
 
 project:
   language: typescript
@@ -252,7 +252,8 @@ runs:
     areaPicker: true
 
 # The Automation Portal's text. Its dashboard reads it, with the runs above, from portal.json
-# (written on every publish by simpright-portal); the Test Cases and Bugs pages from their data files.
+# (written on every publish by simpright-portal); the Test Cases, Submit Scenario and Bugs pages
+# from their data files.
 portal:
   title: SimpRight
   titleAccent: Right                        # the end of the title in the accent color

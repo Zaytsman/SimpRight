@@ -28,11 +28,11 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "@simpright/portal": "1.0.0",
-    "@simpright/scenarios": "1.0.0",
+    "@simpright/portal": "1.1.0",
+    "@simpright/scenarios": "1.1.0",
     "@types/node": "^26.6.12",
     "dotenv": "^18.0.10",
-    "simpright": "1.0.0",
+    "simpright": "1.1.0",
     "typescript": "^7.0.2"
   },
   "optionalDependencies": {

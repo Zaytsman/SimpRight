@@ -9,7 +9,7 @@ Everything the CI produces for people to look at lives on **GitHub Pages**, serv
 ```
 gh-pages/
 ├── index.html                       the Automation Portal (@simpright/portal's dashboard, written on every publish)
-├── portal.json                      what the portal shows: the brand, the runs, the thresholds (from simpright.yml, on every publish)
+├── portal.json                      what the portal shows: the brand, the runs, the thresholds, the pages the site has (on every publish)
 ├── .nojekyll                        serve files as they are (no Jekyll processing)
 ├── site.json                        the site's layout version (written when it's missing)
 ├── daily-api-regression/
@@ -26,9 +26,10 @@ gh-pages/
 │   ├── daily-ui-regression/
 │   ├── smoke/, custom-api/, custom-ui/
 │   └── api-coverage/                API coverage of the latest full API regression (+ totals.json for the portal)
-├── test-cases/
-│   ├── ui/                          index.html + scenarios-data.js
+├── test-cases/                      index.html + layers.js
+│   ├── ui/                          scenarios-data.js + index.html, the forward from the layer's old page
 │   └── api/
+├── submit-scenario/                 index.html + submit-data.js
 └── bugs/                            index.html + bugs-data.js
 ```
 
@@ -38,7 +39,8 @@ gh-pages/
 | `/<family>/run-<N>/` | The Playwright report of run number N (the workflow's run number) |
 | `/latest/<family>/` | The newest run of a family |
 | `/latest/api-coverage/` | The API coverage report |
-| `/test-cases/ui/`, `/test-cases/api/` | [Test Cases Pages](Test-Cases-Pages) |
+| `/test-cases/` | [Test Cases page](Test-Cases-Pages); `/test-cases/ui/` and `/test-cases/api/` forward to it |
+| `/submit-scenario/` | [Submit Scenario](Submit-Scenario) |
 | `/bugs/` | [Bugs Page](Bugs-Page) |
 
 ## Who publishes what
@@ -48,7 +50,7 @@ gh-pages/
 | The `publish-run` action (`publish-run.sh`) | `playwright-run.yml`, after every test run | Checks out `gh-pages`, runs `simpright-portal publish-run`, commits and pushes |
 | The `publish-pages` action (`publish-pages.sh`) | `publish-test-cases.yml`, on pushes to `main` | Checks out `gh-pages`, runs `simpright-portal build-pages`, commits and pushes |
 | `simpright-portal publish-run` | `publish-run.sh` | Writes the run's report, `latest/<family>/`, the manifest and history, the coverage (with the flag) and the portal |
-| `simpright-portal build-pages` | `publish-pages.sh`, and `verify` on every pull request | Writes `test-cases/`, `bugs/` and the portal |
+| `simpright-portal build-pages` | `publish-pages.sh`, and `verify` on every pull request | Writes `test-cases/`, `submit-scenario/`, `bugs/` and the portal |
 | `actions/lib/gh-pages-lib.sh` | both shell scripts | The shared checkout and push |
 
 Each script replaces only its own files and leaves the rest of the branch alone, so test runs and Test Cases publishing never overwrite each other. The files are written by `simpright-portal` (from [`@simpright/portal`](https://github.com/Zaytsman/SimpRightKit/tree/main/packages/portal), a devDependency) and the shell scripts only do git, so the file part runs on any machine ([Previewing locally](#previewing-locally)). The actions and their shell scripts are the [SimpRight Kit](https://github.com/Zaytsman/SimpRightKit/tree/main/actions)'s ([CI Pipeline](CI-Pipeline#the-kits-actions)), and each action gets the push token as its `token` input.
@@ -70,7 +72,7 @@ Runs are sorted by number, so `run-100` comes after `run-99`.
 
 The `publish-pages` action's `publish-pages.sh` checks out `gh-pages`, runs `npx --no-install simpright-portal build-pages --site .gh-pages`, then commits and pushes. The command:
 
-1. Replaces the whole `test-cases/` and `bugs/` folders (so a removed layer disappears too) with new builds, the ones `npm run test-cases:build` and `npm run bugs:build` make.
+1. Replaces the whole `test-cases/`, `submit-scenario/` and `bugs/` folders (so a removed layer disappears too) with new builds. `npm run test-cases:build` and `npm run bugs:build` make the same Test Cases and Bugs pages.
 2. Builds the run summaries of the families that have none yet, so a portal change published before their next run finds its data.
 3. Writes the portal, as above.
 
@@ -101,20 +103,21 @@ The wiki isn't on GitHub Pages: it's the repository's GitHub wiki, published fro
 1. Add the `ADMIN_USER` and `ADMIN_PASSWORD` repository secrets.
 2. Run any test workflow once (Actions tab → Run workflow). Its publish step creates the `gh-pages` branch.
 3. Settings → Pages → Source: *Deploy from a branch*, branch `gh-pages`, folder `/ (root)`.
-4. Optional: run **Publish Test Cases** by hand to add the Test Cases pages.
+4. Optional: run **Publish Test Cases** by hand to add the Test Cases, Submit Scenario and Bugs pages.
+5. For Submit Scenario, turn on the fork's issues (Settings → General → Features; forks start without them) and the setting in [Submit Scenario](Submit-Scenario#what-it-needs).
 
 Forks have no access to the private coverage package, so their portal shows no coverage. Everything else works.
 
 ## Previewing locally
 
-The commands that write the site run on any OS, Windows included, and write into any folder; `.gh-pages/` is git-ignored, and nothing is pushed (only the CI scripts do git). The portal and the Test Cases pages load their data with `fetch`, which browsers block for `file://` pages, so serve the folder over HTTP (`preview` serves it on `http://127.0.0.1:4173/`):
+The commands that write the site run on any OS, Windows included, and write into any folder; `.gh-pages/` is git-ignored, and nothing is pushed (only the CI scripts do git). The portal loads its data with `fetch`, which browsers block for `file://` pages, so serve the folder over HTTP (`preview` serves it on `http://127.0.0.1:4173/`):
 
 ```bash
 npx simpright-portal build-pages --site .gh-pages
 npx simpright-portal preview --site .gh-pages
 ```
 
-The portal then shows the brand, the Test Cases buttons and a row per run, but no results (those exist only on `gh-pages`). To preview with real runs, start from a copy of the branch (`git worktree add --detach .gh-pages origin/gh-pages`, after `git fetch origin gh-pages`) and build into it.
+The portal then shows the brand, the buttons of its pages and a row per run, but no results (those exist only on `gh-pages`). To preview with real runs, start from a copy of the branch (`git worktree add --detach .gh-pages origin/gh-pages`, after `git fetch origin gh-pages`) and build into it.
 
 After a local test run, `npx simpright-portal publish-run --site .gh-pages --run custom-ui --number 1` adds it as run 1 of Custom UI, as CI would. The JSON reporter writes `results.json` on every run, so a local run gets its stats too, as a CI run does.
 

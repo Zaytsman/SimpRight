@@ -99,7 +99,7 @@ It prints a line per check; in the template, offline:
 
 ```
 Config OK: simpright.yml matches its schema, and every path it names exists.
-Kit OK: simpright, @simpright/scenarios at 1.0.0.
+Kit OK: simpright, @simpright/scenarios at 1.1.0.
 Generated OK: 9 file(s) as simpright apply writes them (.simpright/state.json).
 Package OK: package.json has the kit's packages and scripts as simpright apply writes them.
 Core OK: 34 file(s), the code importing only each other, 2 seam(s) and packages.
@@ -121,7 +121,13 @@ The scenarios tagged `@smoke`: critical happy paths only, automated, no known is
 
 ## Pages built from the files
 
-With the kit's portal part (`parts.portal`), the scenarios and bugs become pages on the portal: a **Test Cases page** per layer (a tree by area and file, with search, status and known-issue filters, the steps, the YAML, and links to the spec and the user story) and a **Bugs page** (every bug with its linked tests and their latest result; an open bug whose known-issue test passed is flagged for a re-check). See [`@simpright/portal`](https://github.com/Zaytsman/SimpRightKit/tree/main/packages/portal).
+With the kit's portal part (`parts.portal`), the scenarios and bugs become pages on the portal:
+
+- **Test Cases:** every scenario, with a switch between the layers: a tree by area and file, with search, status and known-issue filters, the steps, the YAML, and links to the spec and the user story.
+- **Submit Scenario:** a form where anyone can propose a scenario, on with the Test Cases page unless `parts.portal.submitScenario` is `false`. It opens a GitHub issue, and a workflow checks the scenario with the validator, gives it the next free ID and opens a pull request with it as `status: manual`. Nothing gets in without your merge.
+- **Bugs:** every bug with its linked tests and their latest result; an open bug whose known-issue test passed is flagged for a re-check.
+
+See [`@simpright/portal`](https://github.com/Zaytsman/SimpRightKit/tree/main/packages/portal).
 
 ## The page inspector
 

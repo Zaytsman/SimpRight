@@ -31,6 +31,6 @@ jobs:
           persist-credentials: false
 
       - name: Squash gh-pages
-        uses: Zaytsman/SimpRightKit/actions/squash-pages@8ffd99a01428c8b1663b58a086634201e5025b18 # v1.0.0
+        uses: Zaytsman/SimpRightKit/actions/squash-pages@c49c61a7dcc841db098b125be0edda08901dcb6a # v1.1.0
         with:
           token: ${{ github.token }}

@@ -149,11 +149,11 @@ Defined in `tsconfig.json` and resolved by Playwright, so imports don't climb fo
 | `simpright-scenarios check-step-titles` | `npm run check:step-titles`, CI | Compares each test's step titles in a run's JSON report with its scenario's steps |
 | `simpright doctor` | `npm run doctor`, CI | Checks `simpright.yml`, that the runs match their workflows, the kit's action steps, the parts' rules, the generated files (the workflows and the plugins' plain files), the kit's entries in `package.json`, what the core files import, and the core files against SimpRightTemplate at the version `template` names |
 | `simpright apply` | `npm run apply` | Writes the workflows and `dependabot.yml` (`parts.ci`), the plugins' plain files in `.claude/` and the kit's entries in `package.json` from `simpright.yml`; `--dry-run` shows the diff and writes nothing |
-| `simpright-portal build-test-cases` | `npm run test-cases:build` | Builds the UI and API Test Cases pages from the scenarios |
+| `simpright-portal build-test-cases` | `npm run test-cases:build` | Builds the Test Cases page (UI and API) from the scenarios |
 | `simpright-portal build-bugs` | `npm run bugs:build` | Builds the Bugs page from `bugs/` and the scenarios that name them |
 | `simpright-portal build-config` | `npm run portal:build` | Writes `portal.json`, what the portal shows (the brand, the runs, the thresholds), from `simpright.yml` |
 | `simpright-portal publish-run` | the `publish-run` action, or by hand on any OS | Writes a run's report into a site folder, keeps the latest runs (`keep-runs`, 10 by default) and refreshes the portal |
-| `simpright-portal build-pages` | the `publish-pages` action, CI | Writes the Test Cases and Bugs pages and the portal into a site folder |
+| `simpright-portal build-pages` | the `publish-pages` action, CI | Writes the Test Cases, Submit Scenario and Bugs pages and the portal into a site folder |
 | `simpright-portal preview` | by hand | Serves a site folder on `http://127.0.0.1:4173/` |
 
 ## CI actions
@@ -162,10 +162,11 @@ The workflows' steps are the [SimpRight Kit's actions](https://github.com/Zaytsm
 
 | Action (script) | Used by | What it does |
 |---|---|---|
-| `setup` | `playwright-run.yml`, `pr-checks.yml`, `publish-test-cases.yml` | Node.js, `npm ci --ignore-scripts`, and the browsers for UI runs |
+| `setup` | `playwright-run.yml`, `pr-checks.yml`, `publish-test-cases.yml`, `submit-scenario.yml` | Node.js, `npm ci --ignore-scripts`, and the browsers for UI runs |
 | `run-tests` | `playwright-run.yml` | The tests, then the step-title check |
 | `publish-run` (`publish-run.sh`) | `playwright-run.yml` | Publishes a run to `gh-pages`: checkout, `simpright-portal publish-run`, push |
-| `publish-pages` (`publish-pages.sh`) | `publish-test-cases.yml` | Publishes the Test Cases and Bugs pages and the portal to `gh-pages`: checkout, `simpright-portal build-pages`, push |
+| `publish-pages` (`publish-pages.sh`) | `publish-test-cases.yml` | Publishes the Test Cases, Submit Scenario and Bugs pages and the portal to `gh-pages`: checkout, `simpright-portal build-pages`, push |
+| `submit-scenario` (`submit-scenario.sh`) | `submit-scenario.yml` | Turns a scenario submitted in an issue into a pull request (`simpright-scenarios add`), or comments what to fix |
 | `squash-pages` (`squash-pages.sh`) | `squash-gh-pages.yml`, monthly | Replaces the `gh-pages` history with one commit of the current site |
 | `publish-wiki` (`publish-wiki.sh`) | `publish-wiki.yml` | Copies `docs/wiki/` to this wiki |
 | `lib/gh-pages-lib.sh` (not an action) | `publish-run.sh`, `publish-pages.sh` | The git steps: checkout of `gh-pages` and push with retries |
@@ -182,7 +183,8 @@ The workflows' steps are the [SimpRight Kit's actions](https://github.com/Zaytsm
 | `custom-api-tests.yml`, `custom-ui-tests.yml` | by hand | One area, optionally filtered with `--grep` |
 | `smoke-tests.yml` | by hand | The smoke set (tests tagged `@smoke`) of both projects |
 | `playwright-run.yml` | called by the five above | Runs one project (or both) and publishes its report |
-| `publish-test-cases.yml` | the scenarios, the bugs, `simpright.yml` or the kit's version change on `main` | Rebuilds the Test Cases and Bugs pages and the dashboard |
+| `publish-test-cases.yml` | the scenarios, the bugs, `simpright.yml` or the kit's version change on `main` | Rebuilds the Test Cases, Submit Scenario and Bugs pages and the dashboard |
+| `submit-scenario.yml` | an issue made with the scenario form | Opens a pull request to `develop` with the scenario, or comments what to fix ([Submit Scenario](Submit-Scenario)) |
 | `publish-wiki.yml` | `docs/wiki/` changes on `main` | Copies `docs/wiki/` to this wiki |
 | `squash-gh-pages.yml` | the 1st of each month, or by hand | Replaces the `gh-pages` history with one commit |
 
@@ -195,7 +197,7 @@ None of these are committed:
 | `.env` | Your secrets |
 | `.auth/` | Saved logins in `storageState` mode |
 | `node_modules/` | Dependencies |
-| `test-results/` | Raw results, the coverage report, inspector output, built Test Cases pages |
+| `test-results/` | Raw results, the coverage report, inspector output, the built Test Cases page |
 | `playwright-report/` | The HTML report (`npm run report`) |
 | `.gh-pages/` | The `gh-pages` checkout made by the publish actions, or a site folder built locally |
 
