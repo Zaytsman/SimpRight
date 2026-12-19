@@ -18,7 +18,7 @@ window.SUBMIT_SCENARIO = {
   {
    "layer": "ui",
    "label": "UI",
-   "nextId": "UI-100",
+   "nextId": "UI-101",
    "areas": [
     {
      "area": "products",
@@ -678,6 +678,11 @@ window.SUBMIT_SCENARIO = {
     {
      "id": "UI-007",
      "name": "Search with a 41-character term is rejected",
+     "file": "test-scenarios/ui/products/product-search.yml"
+    },
+    {
+     "id": "UI-100",
+     "name": "Clearing the search shows all products again",
      "file": "test-scenarios/ui/products/product-search.yml"
     },
     {

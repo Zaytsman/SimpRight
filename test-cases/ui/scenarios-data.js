@@ -3,8 +3,8 @@ window.SCENARIO_CATALOG = {
  "layer": "ui",
  "title": "UI Test Cases",
  "prefix": "UI",
- "generatedAt": "2026-12-19T18:30:26.236Z",
- "commit": "b2d7a06d1c846a6b0d15965cb14c4889a8226a64",
+ "generatedAt": "2026-12-19T18:45:47.699Z",
+ "commit": "6d4e2c916a28017936c3f27100e98d3a9ab7896e",
  "repoUrl": "https://github.com/Zaytsman/SimpRight",
  "branch": "main",
  "projectPath": "",
@@ -15,11 +15,11 @@ window.SCENARIO_CATALOG = {
  },
  "workflowUrl": "https://github.com/Zaytsman/SimpRight/actions/workflows/custom-ui-tests.yml",
  "stats": {
-  "total": 99,
+  "total": 100,
   "automated": 61,
-  "manual": 38,
+  "manual": 39,
   "knownIssues": 6,
-  "automatedPct": 62
+  "automatedPct": 61
  },
  "tree": [
   {
@@ -270,7 +270,8 @@ window.SCENARIO_CATALOG = {
       "UI-004",
       "UI-005",
       "UI-006",
-      "UI-007"
+      "UI-007",
+      "UI-100"
      ]
     },
     {
@@ -2899,6 +2900,32 @@ window.SCENARIO_CATALOG = {
     "@products"
    ],
    "yaml": "- id: UI-007\n  name: Search with a 41-character term is rejected\n  ref: docs/ui/user-stories/Product_Overview.md#AC4\n  status: automated\n  automatedIn: tests/ui/products/product-search.spec.ts\n  preconditions:\n    - The home page is open.\n  steps:\n    - Search for a term of exactly 41 characters.\n    - 'Verify no \"Searched for:\" caption is shown.'\n    - Verify the product grid still shows the first page of all products."
+  },
+  {
+   "id": "UI-100",
+   "name": "Clearing the search shows all products again",
+   "status": "manual",
+   "preconditions": [
+    "The home page is open."
+   ],
+   "steps": [
+    "Search for \"pliers\".",
+    "Verify the caption reads \"Searched for: pliers\".",
+    "Verify every product name contains \"pliers\" (case-insensitive).",
+    "Click \"X\" next to the search field.",
+    "Verify no \"Searched for:\" caption is shown.",
+    "Verify the product grid shows the first page of all products."
+   ],
+   "ref": [],
+   "area": "products",
+   "areaLabel": "Products",
+   "file": "test-scenarios/ui/products/product-search.yml",
+   "fileLabel": "Product search",
+   "suite": "Product search",
+   "tags": [
+    "@products"
+   ],
+   "yaml": "- id: UI-100\n  name: Clearing the search shows all products again\n  status: manual\n  preconditions:\n    - The home page is open.\n  steps:\n    - Search for \"pliers\".\n    - 'Verify the caption reads \"Searched for: pliers\".'\n    - Verify every product name contains \"pliers\" (case-insensitive).\n    - Click \"X\" next to the search field.\n    - Verify no \"Searched for:\" caption is shown.\n    - Verify the product grid shows the first page of all products."
   },
   {
    "id": "UI-008",
