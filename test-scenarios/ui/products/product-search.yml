@@ -74,3 +74,15 @@ scenarios:
       - Search for a term of exactly 41 characters.
       - 'Verify no "Searched for:" caption is shown.'
       - Verify the product grid still shows the first page of all products.
+  - id: UI-100
+    name: Clearing the search shows all products again
+    status: manual
+    preconditions:
+      - The home page is open.
+    steps:
+      - Search for "pliers".
+      - 'Verify the caption reads "Searched for: pliers".'
+      - Verify every product name contains "pliers" (case-insensitive).
+      - Click "X" next to the search field.
+      - Verify no "Searched for:" caption is shown.
+      - Verify the product grid shows the first page of all products.
