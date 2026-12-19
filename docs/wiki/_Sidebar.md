@@ -7,6 +7,7 @@
 **Test Scenarios**
 - [Add API Scenarios](Add-API-Scenarios)
 - [Add UI Scenarios](Add-UI-Scenarios)
+- [Submit Scenario](Submit-Scenario)
 
 **Automation**
 - [API Automation](API-Automation)

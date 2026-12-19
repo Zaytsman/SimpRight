@@ -107,7 +107,7 @@ npm run report
 | `npm run check:step-titles -- <report.json>` | Compare each test's step titles in a JSON report with its scenario's steps |
 | `npm run doctor` | Check `simpright.yml`, the runs against their workflows, and the core files against SimpRightTemplate at the version in `simpright.yml` (reads GitHub) |
 | `npm run inspect:ui -- /auth/login --logged-out` | List a page's `data-test` elements and accessibility tree (for writing UI tests) |
-| `npm run test-cases:build` | Build the Test Cases pages into `test-results/test-cases/` |
+| `npm run test-cases:build` | Build the Test Cases page into `test-results/test-cases/` |
 
 ## 7. Choose how tests run (optional)
 

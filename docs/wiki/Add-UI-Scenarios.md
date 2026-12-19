@@ -2,13 +2,14 @@
 
 # Add UI Scenarios
 
-Test scenarios say **what** gets tested, in plain language, before any test code exists. Every automated test implements exactly one scenario, and the [UI Test Cases page](https://zaytsman.github.io/SimpRight/test-cases/ui/) lists them all. This page shows the three ways to add UI scenarios, and how to check them.
+Test scenarios say **what** gets tested, in plain language, before any test code exists. Every automated test implements exactly one scenario, and the [Test Cases page](https://zaytsman.github.io/SimpRight/test-cases/#layer=ui) lists them all. This page shows the ways to add UI scenarios, and how to check them.
 
 | You have | Use | Section |
 |---|---|---|
 | A user story, bug report or feature description | `/simpright-qa-analyze-requirements` | [From a story or bug](#from-a-story-or-bug) |
 | Test steps you already have, in plain text | `/simpright-qa-write-ui-scenarios-from-steps` | [From test steps](#from-test-steps) |
 | One scenario you know exactly | your editor | [By hand](#by-hand) |
+| One scenario to propose, without a copy of the project | the portal's form | [Submit Scenario](Submit-Scenario) |
 
 There's no UI counterpart of the API's contract mode: what a page should do comes from a story or from your steps.
 
@@ -163,4 +164,4 @@ It checks the schema, unique IDs, file names, and that scenarios and specs point
 - **Known bugs are scenarios too.** A scenario with `knownIssue` documents the bug and turns red the day it's fixed.
 - **One reason to fail per scenario.** A different starting state, different actions or a different outcome is a different scenario.
 
-See also: [Add API Scenarios](Add-API-Scenarios), [/simpright-qa-write-ui-scenarios-from-steps](Write-UI-Scenarios-From-Steps), [/simpright-qa-analyze-requirements](Analyze-Requirements).
+See also: [Add API Scenarios](Add-API-Scenarios), [Submit Scenario](Submit-Scenario), [/simpright-qa-write-ui-scenarios-from-steps](Write-UI-Scenarios-From-Steps), [/simpright-qa-analyze-requirements](Analyze-Requirements).

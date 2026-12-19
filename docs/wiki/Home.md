@@ -26,6 +26,7 @@ It is also an example of **AI-assisted test automation**: Claude Code agents wri
 
 1. [Add API Scenarios](Add-API-Scenarios): from a story or bug (`/simpright-qa-analyze-requirements`), a contract (`/simpright-qa-write-api-scenarios-from-contract`), your test steps, request/response JSON or a Bruno collection (`/simpright-qa-write-api-scenarios-from-steps`), or by hand.
 2. [Add UI Scenarios](Add-UI-Scenarios): from a story or bug (`/simpright-qa-analyze-requirements`), your test steps in plain text (`/simpright-qa-write-ui-scenarios-from-steps`), or by hand.
+3. [Submit Scenario](Submit-Scenario): propose a scenario from a form on the portal, which arrives as a pull request.
 
 ## Automation
 
@@ -68,7 +69,7 @@ Each slash command, the agent it starts and what you get:
 2. [Scheduled Runs](Scheduled-Runs): the nightly regressions, and how to change, add, pause or stop a schedule.
 3. [GitHub Pages Publishing](GitHub-Pages-Publishing): what the CI publishes to `gh-pages`, by which script, and how the branch stays small.
 4. [Automation Portal](Automation-Portal): the dashboard: status, charts, known issues, coverage and run history.
-5. [Test Cases Pages](Test-Cases-Pages): the browsable catalog of UI and API scenarios, and how it is built and published.
+5. [Test Cases Pages](Test-Cases-Pages): the browsable catalog of UI and API scenarios on one page, and how it is built and published.
 6. [Bugs Page](Bugs-Page): the bugs found in the app, the tests that hit them and their latest results.
 
 ## Framework
@@ -95,8 +96,8 @@ SimpRight's own: [The Toolshop App Layer](https://github.com/Zaytsman/SimpRight/
 |---|---|
 | Repository | [github.com/Zaytsman/SimpRight](https://github.com/Zaytsman/SimpRight) |
 | Automation Portal (dashboard) | [zaytsman.github.io/SimpRight](https://zaytsman.github.io/SimpRight/) |
-| UI Test Cases | [zaytsman.github.io/SimpRight/test-cases/ui](https://zaytsman.github.io/SimpRight/test-cases/ui/) |
-| API Test Cases | [zaytsman.github.io/SimpRight/test-cases/api](https://zaytsman.github.io/SimpRight/test-cases/api/) |
+| Test Cases, UI and API | [zaytsman.github.io/SimpRight/test-cases](https://zaytsman.github.io/SimpRight/test-cases/) |
+| Submit Scenario | [zaytsman.github.io/SimpRight/submit-scenario](https://zaytsman.github.io/SimpRight/submit-scenario/) |
 | Bugs | [zaytsman.github.io/SimpRight/bugs](https://zaytsman.github.io/SimpRight/bugs/) |
 | The AI workflow | [docs/AI_WORKFLOW.md](https://github.com/Zaytsman/SimpRight/blob/main/docs/AI_WORKFLOW.md) |
 | Conventions in detail | [conventions.md](https://github.com/Zaytsman/SimpRight/blob/main/docs/framework/conventions.md) (the framework's), [CLAUDE.md](https://github.com/Zaytsman/SimpRight/blob/main/CLAUDE.md) (SimpRight's own) |

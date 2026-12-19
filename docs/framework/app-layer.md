@@ -242,7 +242,7 @@ const { product } = await putProductInCart(page, productsService, cartsService, 
 - **The numbers** (`npm run validate:scenarios`, 2026-12-06): `Scenarios OK: 770 scenario(s), 732 automated.` (every API scenario, and 61 of the 99 UI ones), `Bugs OK: 49 bug(s), 48 open, 1 without a scenario.`
 - **`doctor`** ([9](09-scenarios-and-bugs.md#the-project-check-npm-run-doctor)): with every part on, it also checks SimpRight's five runs against their workflows, the kit's action steps pinned to the release commit, the files `npm run apply` wrote, and the QA agents' skills and agents in `.claude/`.
 - **The smoke set** ([9](09-scenarios-and-bugs.md#the-smoke-set)): 25 scenarios (16 API, 9 UI), run with `npm run test:smoke` locally and `smoke-tests.yml` on CI by hand (about 2–3 minutes). Left out: invoices and messages (the API can't delete them), reports (cached and throttled) and the UI login (no scenario).
-- **The pages** built from the files, the Test Cases and Bugs pages, are published from `main` on the portal (the wiki's [Test Cases Pages](../wiki/Test-Cases-Pages.md) and [Bugs Page](../wiki/Bugs-Page.md)).
+- **The pages** built from the files, Test Cases, Submit Scenario and Bugs, are published from `main` on the portal (the wiki's [Test Cases Pages](../wiki/Test-Cases-Pages.md), [Submit Scenario](../wiki/Submit-Scenario.md) and [Bugs Page](../wiki/Bugs-Page.md)). A submitted scenario arrives as a pull request to `develop`.
 
 ## 10. Reporting ([10](10-reporting-and-secrets.md))
 

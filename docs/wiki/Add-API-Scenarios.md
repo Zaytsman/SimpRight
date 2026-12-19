@@ -2,7 +2,7 @@
 
 # Add API Scenarios
 
-Test scenarios say **what** gets tested, in plain language, before any test code exists. Every automated test implements exactly one scenario, and the [API Test Cases page](https://zaytsman.github.io/SimpRight/test-cases/api/) lists them all. This page shows the four ways to add API scenarios, and how to check them.
+Test scenarios say **what** gets tested, in plain language, before any test code exists. Every automated test implements exactly one scenario, and the [Test Cases page](https://zaytsman.github.io/SimpRight/test-cases/#layer=api) lists them all. This page shows the ways to add API scenarios, and how to check them.
 
 | You have | Use | Section |
 |---|---|---|
@@ -10,6 +10,7 @@ Test scenarios say **what** gets tested, in plain language, before any test code
 | An API area to cover endpoint by endpoint | `/simpright-qa-write-api-scenarios-from-contract` | [From a contract](#from-a-contract) |
 | Test cases you already have: steps, request/response JSON, a Bruno collection | `/simpright-qa-write-api-scenarios-from-steps` | [From test steps](#from-test-steps) |
 | One scenario you know exactly | your editor | [By hand](#by-hand) |
+| One scenario to propose, without a copy of the project | the portal's form | [Submit Scenario](Submit-Scenario) |
 
 ```
 story / bug ──────────────/simpright-qa-analyze-requirements───────────────────────► analysis (API first) ──► API (and UI) scenarios
@@ -168,4 +169,4 @@ It checks the schema, unique IDs, file names, and that scenarios and specs point
 - **One reason to fail per scenario.** Different requests or expected status codes are different scenarios.
 - `unconfirmed` scenarios may fail because the spec was wrong, not the API: worth a look before automating.
 
-See also: [Add UI Scenarios](Add-UI-Scenarios), [/simpright-qa-write-api-scenarios-from-contract](Write-API-Scenarios-From-Contract), [/simpright-qa-analyze-requirements](Analyze-Requirements).
+See also: [Add UI Scenarios](Add-UI-Scenarios), [Submit Scenario](Submit-Scenario), [/simpright-qa-write-api-scenarios-from-contract](Write-API-Scenarios-From-Contract), [/simpright-qa-analyze-requirements](Analyze-Requirements).
