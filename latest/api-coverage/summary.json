@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-21T09:13:32.297Z",
+  "generatedAt": "2026-12-22T09:14:48.013Z",
   "totalEndpoints": 85,
   "coveredEndpoints": 85,
   "endpointCoveragePct": 100,
   "totalDocumentedStatusCodes": 256,
-  "coveredStatusCodes": 244,
-  "statusCodeCoveragePct": 95,
+  "coveredStatusCodes": 248,
+  "statusCodeCoveragePct": 97,
   "totalRequiredFields": 59,
   "coveredRequiredFields": 59,
   "requiredFieldCoveragePct": 100,
   "totalOptionalFields": 115,
-  "coveredOptionalFields": 91,
-  "optionalFieldCoveragePct": 79,
+  "coveredOptionalFields": 90,
+  "optionalFieldCoveragePct": 78,
   "overallCoveragePct": 97,
   "services": {
     "Brands": {
@@ -252,9 +252,9 @@
           "callCount": 9,
           "isCovered": true,
           "testedStatusCodes": [
-            200,
             422,
             409,
+            200,
             404
           ],
           "documentedStatusCodes": [
@@ -538,8 +538,8 @@
           "isCovered": true,
           "testedStatusCodes": [
             200,
-            415,
-            500
+            500,
+            415
           ],
           "documentedStatusCodes": [
             200,
@@ -608,7 +608,7 @@
               }
             }
           },
-          "callCount": 95,
+          "callCount": 93,
           "isCovered": true,
           "testedStatusCodes": [
             201
@@ -955,7 +955,7 @@
               }
             }
           },
-          "callCount": 97,
+          "callCount": 95,
           "isCovered": true,
           "testedStatusCodes": [
             204,
@@ -1337,8 +1337,8 @@
           "callCount": 7,
           "isCovered": true,
           "testedStatusCodes": [
-            200,
-            500
+            500,
+            200
           ],
           "documentedStatusCodes": [
             200,
@@ -1398,8 +1398,8 @@
           "isCovered": true,
           "testedStatusCodes": [
             200,
-            415,
-            500
+            500,
+            415
           ],
           "documentedStatusCodes": [
             200,
@@ -1571,9 +1571,9 @@
           "testedStatusCodes": [
             422,
             409,
-            200,
             500,
-            404
+            404,
+            200
           ],
           "documentedStatusCodes": [
             200,
@@ -1793,8 +1793,8 @@
           "isCovered": true,
           "testedStatusCodes": [
             201,
-            422,
             401,
+            422,
             409
           ],
           "documentedStatusCodes": [
@@ -2023,9 +2023,9 @@
       "coveredRequiredFields": 21,
       "requiredFieldCoveragePct": 100,
       "totalOptionalFields": 20,
-      "coveredOptionalFields": 8,
-      "optionalFieldCoveragePct": 40,
-      "overallCoveragePct": 91,
+      "coveredOptionalFields": 7,
+      "optionalFieldCoveragePct": 35,
+      "overallCoveragePct": 90,
       "endpoints": [
         {
           "endpoint": {
@@ -2281,7 +2281,7 @@
               }
             }
           },
-          "callCount": 23,
+          "callCount": 21,
           "isCovered": true,
           "testedStatusCodes": [
             200,
@@ -2498,8 +2498,8 @@
           "isCovered": true,
           "testedStatusCodes": [
             200,
-            422,
             401,
+            422,
             404,
             500
           ],
@@ -2581,14 +2581,14 @@
               }
             }
           },
-          "callCount": 67,
+          "callCount": 61,
           "isCovered": true,
           "testedStatusCodes": [
             201,
             422,
-            401,
             404,
-            500
+            500,
+            401
           ],
           "documentedStatusCodes": [
             201,
@@ -2609,17 +2609,17 @@
           "missingRequiredFields": [],
           "requiredFieldCoveragePct": 100,
           "testedOptionalFields": [
-            "billing_state",
             "billing_postal_code"
           ],
           "missingOptionalFields": [
+            "billing_state",
             "invoice_date"
           ],
-          "optionalFieldCoveragePct": 67,
+          "optionalFieldCoveragePct": 33,
           "testedQueryParams": [],
           "missingQueryParams": [],
           "queryParamCoveragePct": 100,
-          "overallCoveragePct": 95
+          "overallCoveragePct": 89
         },
         {
           "endpoint": {
@@ -2679,9 +2679,9 @@
           "isCovered": true,
           "testedStatusCodes": [
             201,
-            500,
             422,
-            404
+            404,
+            500
           ],
           "documentedStatusCodes": [
             201,
@@ -2780,10 +2780,10 @@
           "callCount": 9,
           "isCovered": true,
           "testedStatusCodes": [
-            200,
+            401,
             422,
             404,
-            401
+            200
           ],
           "documentedStatusCodes": [
             200,
@@ -2877,8 +2877,8 @@
           "testedStatusCodes": [
             200,
             422,
-            404,
-            401
+            401,
+            404
           ],
           "documentedStatusCodes": [
             200,
@@ -3325,9 +3325,9 @@
           "isCovered": true,
           "testedStatusCodes": [
             200,
-            401,
             404,
-            422
+            422,
+            401
           ],
           "documentedStatusCodes": [
             200,
@@ -3520,7 +3520,7 @@
               }
             }
           },
-          "callCount": 29,
+          "callCount": 28,
           "isCovered": true,
           "testedStatusCodes": [
             200,
@@ -3557,15 +3557,15 @@
       "coveredEndpoints": 6,
       "endpointCoveragePct": 100,
       "documentedStatusCodes": 16,
-      "coveredStatusCodes": 13,
-      "statusCodeCoveragePct": 81,
+      "coveredStatusCodes": 16,
+      "statusCodeCoveragePct": 100,
       "totalRequiredFields": 2,
       "coveredRequiredFields": 2,
       "requiredFieldCoveragePct": 100,
       "totalOptionalFields": 4,
       "coveredOptionalFields": 4,
       "optionalFieldCoveragePct": 100,
-      "overallCoveragePct": 95,
+      "overallCoveragePct": 100,
       "endpoints": [
         {
           "endpoint": {
@@ -3677,14 +3677,14 @@
               }
             }
           },
-          "callCount": 24,
+          "callCount": 34,
           "isCovered": true,
           "testedStatusCodes": [
             201,
             401,
             422,
-            302,
-            500
+            500,
+            302
           ],
           "documentedStatusCodes": [
             201,
@@ -3754,7 +3754,7 @@
               }
             }
           },
-          "callCount": 8,
+          "callCount": 15,
           "isCovered": true,
           "testedStatusCodes": [
             404,
@@ -3840,11 +3840,14 @@
               }
             }
           },
-          "callCount": 5,
+          "callCount": 16,
           "isCovered": true,
           "testedStatusCodes": [
+            200,
+            401,
             422,
-            302
+            302,
+            404
           ],
           "documentedStatusCodes": [
             200,
@@ -3853,7 +3856,7 @@
             404,
             422
           ],
-          "statusCodeCoveragePct": 40,
+          "statusCodeCoveragePct": 100,
           "testedRequiredFields": [],
           "missingRequiredFields": [],
           "requiredFieldCoveragePct": 100,
@@ -3867,7 +3870,7 @@
           "testedQueryParams": [],
           "missingQueryParams": [],
           "queryParamCoveragePct": 100,
-          "overallCoveragePct": 72
+          "overallCoveragePct": 100
         },
         {
           "endpoint": {
@@ -3912,7 +3915,7 @@
               }
             }
           },
-          "callCount": 18,
+          "callCount": 29,
           "isCovered": true,
           "testedStatusCodes": [
             204,
@@ -3990,15 +3993,15 @@
       "coveredEndpoints": 10,
       "endpointCoveragePct": 100,
       "documentedStatusCodes": 26,
-      "coveredStatusCodes": 25,
-      "statusCodeCoveragePct": 96,
+      "coveredStatusCodes": 26,
+      "statusCodeCoveragePct": 100,
       "totalRequiredFields": 7,
       "coveredRequiredFields": 7,
       "requiredFieldCoveragePct": 100,
       "totalOptionalFields": 33,
       "coveredOptionalFields": 33,
       "optionalFieldCoveragePct": 100,
-      "overallCoveragePct": 99,
+      "overallCoveragePct": 100,
       "endpoints": [
         {
           "endpoint": {
@@ -4108,12 +4111,11 @@
               }
             }
           },
-          "callCount": 196,
+          "callCount": 180,
           "isCovered": true,
           "testedStatusCodes": [
             200,
-            500,
-            0
+            500
           ],
           "documentedStatusCodes": [
             200,
@@ -4190,9 +4192,9 @@
           "callCount": 13,
           "isCovered": true,
           "testedStatusCodes": [
-            415,
+            200,
             500,
-            200
+            415
           ],
           "documentedStatusCodes": [
             200,
@@ -4269,18 +4271,19 @@
               }
             }
           },
-          "callCount": 88,
+          "callCount": 103,
           "isCovered": true,
           "testedStatusCodes": [
             201,
-            422
+            422,
+            500
           ],
           "documentedStatusCodes": [
             201,
             422,
             500
           ],
-          "statusCodeCoveragePct": 67,
+          "statusCodeCoveragePct": 100,
           "testedRequiredFields": [
             "name",
             "price",
@@ -4302,7 +4305,7 @@
           "testedQueryParams": [],
           "missingQueryParams": [],
           "queryParamCoveragePct": 100,
-          "overallCoveragePct": 89
+          "overallCoveragePct": 100
         },
         {
           "endpoint": {
@@ -4344,11 +4347,11 @@
               }
             }
           },
-          "callCount": 24,
+          "callCount": 25,
           "isCovered": true,
           "testedStatusCodes": [
-            200,
-            404
+            404,
+            200
           ],
           "documentedStatusCodes": [
             200,
@@ -4423,8 +4426,8 @@
           "callCount": 11,
           "isCovered": true,
           "testedStatusCodes": [
-            200,
             422,
+            200,
             404
           ],
           "documentedStatusCodes": [
@@ -4591,14 +4594,14 @@
               }
             }
           },
-          "callCount": 88,
+          "callCount": 100,
           "isCovered": true,
           "testedStatusCodes": [
             204,
             409,
-            401,
             404,
-            403
+            403,
+            401
           ],
           "documentedStatusCodes": [
             204,
@@ -4659,8 +4662,8 @@
           "callCount": 3,
           "isCovered": true,
           "testedStatusCodes": [
-            500,
-            200
+            200,
+            500
           ],
           "documentedStatusCodes": [
             200,
@@ -4994,9 +4997,9 @@
           "callCount": 5,
           "isCovered": true,
           "testedStatusCodes": [
-            200,
             401,
-            403
+            403,
+            200
           ],
           "documentedStatusCodes": [
             200,
@@ -5052,9 +5055,9 @@
           "callCount": 4,
           "isCovered": true,
           "testedStatusCodes": [
-            200,
             401,
-            403
+            403,
+            200
           ],
           "documentedStatusCodes": [
             200,
@@ -5111,8 +5114,8 @@
           "isCovered": true,
           "testedStatusCodes": [
             401,
-            200,
-            403
+            403,
+            200
           ],
           "documentedStatusCodes": [
             200,
@@ -5177,8 +5180,8 @@
           "isCovered": true,
           "testedStatusCodes": [
             200,
-            403,
-            401
+            401,
+            403
           ],
           "documentedStatusCodes": [
             200,
@@ -5339,14 +5342,15 @@
               }
             }
           },
-          "callCount": 157,
+          "callCount": 163,
           "isCovered": true,
           "testedStatusCodes": [
             200,
+            0,
             500,
             401,
-            403,
-            400
+            400,
+            403
           ],
           "documentedStatusCodes": [
             200,
@@ -5431,10 +5435,11 @@
               }
             }
           },
-          "callCount": 155,
+          "callCount": 157,
           "isCovered": true,
           "testedStatusCodes": [
             201,
+            0,
             422,
             409
           ],
@@ -5510,8 +5515,8 @@
           "callCount": 3,
           "isCovered": true,
           "testedStatusCodes": [
-            404,
             200,
+            404,
             422
           ],
           "documentedStatusCodes": [
@@ -5965,8 +5970,8 @@
           "isCovered": true,
           "testedStatusCodes": [
             200,
-            415,
-            401
+            401,
+            415
           ],
           "documentedStatusCodes": [
             200,
@@ -6034,8 +6039,8 @@
           "callCount": 14,
           "isCovered": true,
           "testedStatusCodes": [
-            200,
             404,
+            200,
             401
           ],
           "documentedStatusCodes": [
@@ -6121,8 +6126,8 @@
           "callCount": 6,
           "isCovered": true,
           "testedStatusCodes": [
-            422,
-            200
+            200,
+            422
           ],
           "documentedStatusCodes": [
             200,
@@ -6320,11 +6325,12 @@
               }
             }
           },
-          "callCount": 141,
+          "callCount": 140,
           "isCovered": true,
           "testedStatusCodes": [
             204,
             409,
+            0,
             403,
             500,
             401
@@ -6574,9 +6580,9 @@
       "callCount": 9,
       "isCovered": true,
       "testedStatusCodes": [
-        200,
         422,
         409,
+        200,
         404
       ],
       "documentedStatusCodes": [
@@ -6860,8 +6866,8 @@
       "isCovered": true,
       "testedStatusCodes": [
         200,
-        415,
-        500
+        500,
+        415
       ],
       "documentedStatusCodes": [
         200,
@@ -6912,7 +6918,7 @@
           }
         }
       },
-      "callCount": 95,
+      "callCount": 93,
       "isCovered": true,
       "testedStatusCodes": [
         201
@@ -7259,7 +7265,7 @@
           }
         }
       },
-      "callCount": 97,
+      "callCount": 95,
       "isCovered": true,
       "testedStatusCodes": [
         204,
@@ -7623,8 +7629,8 @@
       "callCount": 7,
       "isCovered": true,
       "testedStatusCodes": [
-        200,
-        500
+        500,
+        200
       ],
       "documentedStatusCodes": [
         200,
@@ -7684,8 +7690,8 @@
       "isCovered": true,
       "testedStatusCodes": [
         200,
-        415,
-        500
+        500,
+        415
       ],
       "documentedStatusCodes": [
         200,
@@ -7857,9 +7863,9 @@
       "testedStatusCodes": [
         422,
         409,
-        200,
         500,
-        404
+        404,
+        200
       ],
       "documentedStatusCodes": [
         200,
@@ -8061,8 +8067,8 @@
       "isCovered": true,
       "testedStatusCodes": [
         201,
-        422,
         401,
+        422,
         409
       ],
       "documentedStatusCodes": [
@@ -8513,7 +8519,7 @@
           }
         }
       },
-      "callCount": 23,
+      "callCount": 21,
       "isCovered": true,
       "testedStatusCodes": [
         200,
@@ -8730,8 +8736,8 @@
       "isCovered": true,
       "testedStatusCodes": [
         200,
-        422,
         401,
+        422,
         404,
         500
       ],
@@ -8813,14 +8819,14 @@
           }
         }
       },
-      "callCount": 67,
+      "callCount": 61,
       "isCovered": true,
       "testedStatusCodes": [
         201,
         422,
-        401,
         404,
-        500
+        500,
+        401
       ],
       "documentedStatusCodes": [
         201,
@@ -8841,17 +8847,17 @@
       "missingRequiredFields": [],
       "requiredFieldCoveragePct": 100,
       "testedOptionalFields": [
-        "billing_state",
         "billing_postal_code"
       ],
       "missingOptionalFields": [
+        "billing_state",
         "invoice_date"
       ],
-      "optionalFieldCoveragePct": 67,
+      "optionalFieldCoveragePct": 33,
       "testedQueryParams": [],
       "missingQueryParams": [],
       "queryParamCoveragePct": 100,
-      "overallCoveragePct": 95
+      "overallCoveragePct": 89
     },
     {
       "endpoint": {
@@ -8911,9 +8917,9 @@
       "isCovered": true,
       "testedStatusCodes": [
         201,
-        500,
         422,
-        404
+        404,
+        500
       ],
       "documentedStatusCodes": [
         201,
@@ -9012,10 +9018,10 @@
       "callCount": 9,
       "isCovered": true,
       "testedStatusCodes": [
-        200,
+        401,
         422,
         404,
-        401
+        200
       ],
       "documentedStatusCodes": [
         200,
@@ -9109,8 +9115,8 @@
       "testedStatusCodes": [
         200,
         422,
-        404,
-        401
+        401,
+        404
       ],
       "documentedStatusCodes": [
         200,
@@ -9539,9 +9545,9 @@
       "isCovered": true,
       "testedStatusCodes": [
         200,
-        401,
         404,
-        422
+        422,
+        401
       ],
       "documentedStatusCodes": [
         200,
@@ -9698,7 +9704,7 @@
           }
         }
       },
-      "callCount": 29,
+      "callCount": 28,
       "isCovered": true,
       "testedStatusCodes": [
         200,
@@ -9837,14 +9843,14 @@
           }
         }
       },
-      "callCount": 24,
+      "callCount": 34,
       "isCovered": true,
       "testedStatusCodes": [
         201,
         401,
         422,
-        302,
-        500
+        500,
+        302
       ],
       "documentedStatusCodes": [
         201,
@@ -9914,7 +9920,7 @@
           }
         }
       },
-      "callCount": 8,
+      "callCount": 15,
       "isCovered": true,
       "testedStatusCodes": [
         404,
@@ -10000,11 +10006,14 @@
           }
         }
       },
-      "callCount": 5,
+      "callCount": 16,
       "isCovered": true,
       "testedStatusCodes": [
+        200,
+        401,
         422,
-        302
+        302,
+        404
       ],
       "documentedStatusCodes": [
         200,
@@ -10013,7 +10022,7 @@
         404,
         422
       ],
-      "statusCodeCoveragePct": 40,
+      "statusCodeCoveragePct": 100,
       "testedRequiredFields": [],
       "missingRequiredFields": [],
       "requiredFieldCoveragePct": 100,
@@ -10027,7 +10036,7 @@
       "testedQueryParams": [],
       "missingQueryParams": [],
       "queryParamCoveragePct": 100,
-      "overallCoveragePct": 72
+      "overallCoveragePct": 100
     },
     {
       "endpoint": {
@@ -10072,7 +10081,7 @@
           }
         }
       },
-      "callCount": 18,
+      "callCount": 29,
       "isCovered": true,
       "testedStatusCodes": [
         204,
@@ -10250,12 +10259,11 @@
           }
         }
       },
-      "callCount": 196,
+      "callCount": 180,
       "isCovered": true,
       "testedStatusCodes": [
         200,
-        500,
-        0
+        500
       ],
       "documentedStatusCodes": [
         200,
@@ -10332,9 +10340,9 @@
       "callCount": 13,
       "isCovered": true,
       "testedStatusCodes": [
-        415,
+        200,
         500,
-        200
+        415
       ],
       "documentedStatusCodes": [
         200,
@@ -10411,18 +10419,19 @@
           }
         }
       },
-      "callCount": 88,
+      "callCount": 103,
       "isCovered": true,
       "testedStatusCodes": [
         201,
-        422
+        422,
+        500
       ],
       "documentedStatusCodes": [
         201,
         422,
         500
       ],
-      "statusCodeCoveragePct": 67,
+      "statusCodeCoveragePct": 100,
       "testedRequiredFields": [
         "name",
         "price",
@@ -10444,7 +10453,7 @@
       "testedQueryParams": [],
       "missingQueryParams": [],
       "queryParamCoveragePct": 100,
-      "overallCoveragePct": 89
+      "overallCoveragePct": 100
     },
     {
       "endpoint": {
@@ -10486,11 +10495,11 @@
           }
         }
       },
-      "callCount": 24,
+      "callCount": 25,
       "isCovered": true,
       "testedStatusCodes": [
-        200,
-        404
+        404,
+        200
       ],
       "documentedStatusCodes": [
         200,
@@ -10565,8 +10574,8 @@
       "callCount": 11,
       "isCovered": true,
       "testedStatusCodes": [
-        200,
         422,
+        200,
         404
       ],
       "documentedStatusCodes": [
@@ -10733,14 +10742,14 @@
           }
         }
       },
-      "callCount": 88,
+      "callCount": 100,
       "isCovered": true,
       "testedStatusCodes": [
         204,
         409,
-        401,
         404,
-        403
+        403,
+        401
       ],
       "documentedStatusCodes": [
         204,
@@ -10801,8 +10810,8 @@
       "callCount": 3,
       "isCovered": true,
       "testedStatusCodes": [
-        500,
-        200
+        200,
+        500
       ],
       "documentedStatusCodes": [
         200,
@@ -11118,9 +11127,9 @@
       "callCount": 5,
       "isCovered": true,
       "testedStatusCodes": [
-        200,
         401,
-        403
+        403,
+        200
       ],
       "documentedStatusCodes": [
         200,
@@ -11176,9 +11185,9 @@
       "callCount": 4,
       "isCovered": true,
       "testedStatusCodes": [
-        200,
         401,
-        403
+        403,
+        200
       ],
       "documentedStatusCodes": [
         200,
@@ -11235,8 +11244,8 @@
       "isCovered": true,
       "testedStatusCodes": [
         401,
-        200,
-        403
+        403,
+        200
       ],
       "documentedStatusCodes": [
         200,
@@ -11301,8 +11310,8 @@
       "isCovered": true,
       "testedStatusCodes": [
         200,
-        403,
-        401
+        401,
+        403
       ],
       "documentedStatusCodes": [
         200,
@@ -11445,14 +11454,15 @@
           }
         }
       },
-      "callCount": 157,
+      "callCount": 163,
       "isCovered": true,
       "testedStatusCodes": [
         200,
+        0,
         500,
         401,
-        403,
-        400
+        400,
+        403
       ],
       "documentedStatusCodes": [
         200,
@@ -11537,10 +11547,11 @@
           }
         }
       },
-      "callCount": 155,
+      "callCount": 157,
       "isCovered": true,
       "testedStatusCodes": [
         201,
+        0,
         422,
         409
       ],
@@ -11616,8 +11627,8 @@
       "callCount": 3,
       "isCovered": true,
       "testedStatusCodes": [
-        404,
         200,
+        404,
         422
       ],
       "documentedStatusCodes": [
@@ -12071,8 +12082,8 @@
       "isCovered": true,
       "testedStatusCodes": [
         200,
-        415,
-        401
+        401,
+        415
       ],
       "documentedStatusCodes": [
         200,
@@ -12140,8 +12151,8 @@
       "callCount": 14,
       "isCovered": true,
       "testedStatusCodes": [
-        200,
         404,
+        200,
         401
       ],
       "documentedStatusCodes": [
@@ -12227,8 +12238,8 @@
       "callCount": 6,
       "isCovered": true,
       "testedStatusCodes": [
-        422,
-        200
+        200,
+        422
       ],
       "documentedStatusCodes": [
         200,
@@ -12426,11 +12437,12 @@
           }
         }
       },
-      "callCount": 141,
+      "callCount": 140,
       "isCovered": true,
       "testedStatusCodes": [
         204,
         409,
+        0,
         403,
         500,
         401
