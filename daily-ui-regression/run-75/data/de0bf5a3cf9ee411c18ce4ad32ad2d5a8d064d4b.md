@@ -70,7 +70,7 @@ Call log:
   - text: "on"
   - link "Unsplash":
     - /url: https://unsplash.com/photos/t5YUoHW6zRo
-  - text: . v2.5 | Built 2026-11-26 | Angular 20.0.5
+  - text: . v2.5 | Built 2026-12-22 | Angular 20.0.5
 - button "Open chat":
   - img
 - button "Show live shop activity"
