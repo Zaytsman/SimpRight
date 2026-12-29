@@ -30,7 +30,9 @@ gh-pages/
 │   ├── ui/                          scenarios-data.js + index.html, the forward from the layer's old page
 │   └── api/
 ├── submit-scenario/                 index.html + submit-data.js
-└── bugs/                            index.html + bugs-data.js
+├── bugs/                            index.html + bugs-data.js
+├── runs-schedule/                   index.html + schedule-data.js (on every publish, like the portal)
+└── portal-assets/                   Chart.js and the fonts, with their licenses (on every publish; the pages load nothing from outside the site)
 ```
 
 | URL | Content |
@@ -42,6 +44,7 @@ gh-pages/
 | `/test-cases/` | [Test Cases page](Test-Cases-Pages); `/test-cases/ui/` and `/test-cases/api/` forward to it |
 | `/submit-scenario/` | [Submit Scenario](Submit-Scenario) |
 | `/bugs/` | [Bugs Page](Bugs-Page) |
+| `/runs-schedule/` | Runs Schedule: the scheduled runs with their next start in the reader's time, then the ones started by hand |
 
 ## Who publishes what
 
@@ -64,7 +67,7 @@ The `publish-run` action's `publish-run.sh` checks out `gh-pages` (see below), r
 3. **Prune:** keeps the newest `--keep` runs of the family (the workflow's `keep-runs` input; without it, the run's `keep` in `simpright.yml`, else 10), deletes older ones, and rebuilds `<family>-manifest.json` from what's left.
 4. **Summarize**: writes the run's `run-summary.json` (stats, known issues, each scenario test's last status) and rebuilds `<family>-history.json`. The portal and the Bugs page read only these small files: an API regression's `results.json` is about 8 MB, and the portal used to download ten of them. Then it removes the family's `results.json` files: the HTML report doesn't need them, and the run's artifact keeps the full file for 14 days.
 5. Replaces `latest/<family>/` with a copy of the newest kept run. With `--latest-coverage` (without the flag, the run's `publishCoverage`), it also replaces `latest/api-coverage/` with that run's coverage and refreshes its `totals.json`; only the full API regression passes it, because only its coverage represents the whole suite.
-6. Writes the portal: `index.html` (the package's dashboard page), its `portal.json` from `simpright.yml`, `.nojekyll` and, when it's missing, `site.json`, so a portal change (in `simpright.yml`, or a new kit version) goes live with the next publish of either kind.
+6. Writes the portal: `index.html` (the package's dashboard page), its `portal.json` from `simpright.yml`, `runs-schedule/`, `portal-assets/`, `.nojekyll` and, when it's missing, `site.json`, so a portal change (in `simpright.yml`, or a new kit version) goes live with the next publish of either kind.
 
 Runs are sorted by number, so `run-100` comes after `run-99`.
 
@@ -118,6 +121,8 @@ npx simpright-portal preview --site .gh-pages
 ```
 
 The portal then shows the brand, the buttons of its pages and a row per run, but no results (those exist only on `gh-pages`). To preview with real runs, start from a copy of the branch (`git worktree add --detach .gh-pages origin/gh-pages`, after `git fetch origin gh-pages`) and build into it.
+
+To look at the published portal itself, `npm run portal:open` fetches the newest `gh-pages`, serves it from git on `http://127.0.0.1:4173/` (only to this machine) and opens it in the browser.
 
 After a local test run, `npx simpright-portal publish-run --site .gh-pages --run custom-ui --number 1` adds it as run 1 of Custom UI, as CI would. The JSON reporter writes `results.json` on every run, so a local run gets its stats too, as a CI run does.
 

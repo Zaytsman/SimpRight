@@ -21,19 +21,20 @@
     "test-cases:build": "simpright-portal build-test-cases",
     "bugs:build": "simpright-portal build-bugs",
     "portal:build": "simpright-portal build-config",
-    "install:browsers": "playwright install --with-deps chromium"
+    "install:browsers": "playwright install --with-deps chromium",
+    "portal:open": "simpright-portal open"
   },
   "engines": {
     "node": ">=22.18"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.2",
-    "@simpright/portal": "1.1.0",
-    "@simpright/scenarios": "1.1.0",
+    "@playwright/test": "^1.66.1",
+    "@simpright/portal": "1.4.0",
+    "@simpright/scenarios": "1.4.0",
     "@types/node": "^26.6.12",
     "dotenv": "^18.0.10",
-    "simpright": "1.1.0",
-    "typescript": "^7.0.2"
+    "simpright": "1.4.0",
+    "typescript": "^7.1.2"
   },
   "optionalDependencies": {
     "@zaytsman/playwright-api-coverage": "^0.5.0"
