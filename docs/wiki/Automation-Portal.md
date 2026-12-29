@@ -6,7 +6,7 @@ The **Automation Portal** is SimpRight's dashboard on GitHub Pages: [zaytsman.gi
 
 It's a single static page, the dashboard of [`@simpright/portal`](https://github.com/Zaytsman/SimpRightKit/tree/main/packages/portal) (one of the SimpRight Kit's npm packages), published as `index.html`. It has no backend: it reads the JSON files the CI publishes next to it on `gh-pages` (see [GitHub Pages Publishing](GitHub-Pages-Publishing)).
 
-Its look follows the README banner's logo: GitHub's dark greys with the logo's green. Green means passing or healthy, red failing, amber a known issue. The [Test Cases](Test-Cases-Pages), [Submit Scenario](Submit-Scenario) and [Bugs](Bugs-Page) pages use the same colors and the same logo, which leads back to the portal.
+Its look follows the README banner's logo: GitHub's dark greys with the logo's green, or a light theme with the same green. It follows the visitor's system until they press the sun or moon switch at the top right of any page; the choice stays in their browser, from page to page. Green means passing or healthy, red failing, amber a known issue. The [Test Cases](Test-Cases-Pages), [Submit Scenario](Submit-Scenario), [Bugs](Bugs-Page) and Runs Schedule pages use the same colors and the same logo, which leads back to the portal. The Playwright and API coverage reports keep their own look.
 
 ## What's on it
 
@@ -15,10 +15,10 @@ Its look follows the README banner's logo: GitHub's dark greys with the logo's g
 | Part | Shows |
 |---|---|
 | Logo | The brand from `portal` in `simpright.yml`: **SimpRight**, Automation Framework |
-| **Navigate** | **Known issues** and **Run history** (jump to those sections), **Schedule a test run** (the repository's Actions tab, to start a run by hand; see [CI Runs](CI-Runs)) and **Wiki** (this wiki); the last two open in a new tab |
+| **Navigate** | **Known issues** and **Run history** (jump to those sections), **Runs Schedule** (the scheduled runs with their next start in the reader's time, then the ones started by hand), **Start a test run** (the repository's Actions tab, to start a run by hand; see [CI Runs](CI-Runs)) and **Wiki** (this wiki); the last three open in a new tab |
 | **Latest reports** | Links to the newest report of each run in `simpright.yml`: UI regression, API regression, Smoke, Custom UI, Custom API. A dot shows how the newest run went: for the regressions (the runs with a `trend`) green **healthy**, red **unhealthy**; for the others green without failures, red with failures; grey before the first run, and when the newest run had no tests |
 
-The **Schedule a test run** and **Wiki** links point to the repository the site was published from (`repository` in `portal.json`, which the publish takes from GitHub Actions), so a fork's portal links to the fork.
+The **Start a test run** and **Wiki** links point to the repository the site was published from (`repository` in `portal.json`, which the publish takes from GitHub Actions), so a fork's portal links to the fork.
 
 On a narrow screen the side panel moves above the content.
 
@@ -59,7 +59,7 @@ The charts are **collapsed**: **Show trends** opens two of them (and becomes **H
 | Chart | Shows |
 |---|---|
 | **Failure rate per run** | A line of the failure rate, each point green up to the health threshold and red above it, and the threshold as a dashed line. The line is green when the latest run is healthy, red when it isn't |
-| **Duration per run** | A line of the run duration in seconds |
+| **Duration per run** | A line of the run duration in minutes |
 
 How the numbers are counted, from the stats of Playwright's JSON report (`results.json`), which the publish copies into the family's history file:
 
@@ -94,7 +94,7 @@ Everything optional is hidden until the site has it, so the portal works in a fo
 
 ## Changing the portal
 
-1. What the portal names (the brand, the runs, the thresholds) is in `simpright.yml`, not in the page: change it there. The page itself is `@simpright/portal`'s, `packages/portal/pages/dashboard.html` in [SimpRightKit](https://github.com/Zaytsman/SimpRightKit): its own CSS (the colors are the variables at the top of its `<style>`), Chart.js from the jsDelivr CDN, and plain JavaScript, with no build step. A change to the page is made there and reaches SimpRight with a kit release.
+1. What the portal names (the brand, the runs, the thresholds) is in `simpright.yml`, not in the page: change it there. The page itself is `@simpright/portal`'s, `packages/portal/pages/dashboard.html` in [SimpRightKit](https://github.com/Zaytsman/SimpRightKit): its own CSS (the colors, of both themes, are the variables in `packages/portal/pages/theme.css`, which every page of the portal shares), Chart.js from the package (published in `portal-assets/`, so the page loads nothing from outside the site), and plain JavaScript, with no build step. A change to the page is made there and reaches SimpRight with a kit release.
 2. Preview it over HTTP (see [GitHub Pages Publishing](GitHub-Pages-Publishing#previewing-locally)): `npx simpright-portal build-pages --site .gh-pages` writes the page with its `portal.json`, and the trends stay empty unless the folder starts as a copy of `gh-pages`.
 3. Merge to `main`. **Publish Test Cases** runs on changes to `simpright.yml` or `package-lock.json` (a new kit version) and publishes the page and `portal.json` at once; every test run also writes both.
 
@@ -108,7 +108,7 @@ Common changes:
 | Which run feeds a layer's status, trends and known issues | `trend: ui` or `trend: api` on that run in `simpright.yml` (one run per layer) |
 | How many runs the trends and the history show | The `limit` arguments of `toSeries` and `renderHistoryList` in the dashboard page (default 10; a kit change) |
 | How many known issues the collapsed table shows | `KNOWN_ISSUES_PREVIEW` in the dashboard page (3; a kit change) |
-| The colors | The CSS variables in `:root`, and `COLORS` in the script for the charts (the dashboard page; a kit change) |
+| The colors | The CSS variables in `theme.css`, the charts' included, in both palettes (light and dark; a kit change) |
 
 The number of runs kept on the site is set separately, by the `keep-runs` input of `playwright-run.yml` (10 by default; the custom workflows ask for it).
 

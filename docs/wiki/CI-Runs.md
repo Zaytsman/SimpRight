@@ -14,7 +14,7 @@ Besides the nightly regressions, the tests can be run on **GitHub Actions** by h
 
 ### From the GitHub web UI
 
-1. Open the repository's **Actions** tab (or click **Schedule a test run** in the side panel of the [Automation Portal](Automation-Portal)).
+1. Open the repository's **Actions** tab (or click **Start a test run** in the side panel of the [Automation Portal](Automation-Portal); **Runs Schedule**, next to it, shows when the scheduled runs start).
 2. Pick **Custom API test run**, **Custom UI test run** or **Smoke test run** in the list on the left.
 3. Click **Run workflow** (top right of the run list).
 4. Choose the **branch** to test: `main`, `develop` or a feature branch.

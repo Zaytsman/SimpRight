@@ -32,6 +32,7 @@ npm run inspect:ui -- /auth/login --logged-out   # page inspector: data-test ele
 npm run test-cases:build          # Test Cases page (both layers) into test-results/test-cases/ (open index.html)
 npm run bugs:build                # Bugs page into test-results/bugs/ (open index.html)
 npm run portal:build              # portal.json, what the dashboard shows, into test-results/portal/
+npm run portal:open               # the newest published portal (gh-pages), served on this machine
 ```
 
 ## The app under test (the Toolshop)

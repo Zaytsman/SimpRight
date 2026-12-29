@@ -155,6 +155,7 @@ Defined in `tsconfig.json` and resolved by Playwright, so imports don't climb fo
 | `simpright-portal publish-run` | the `publish-run` action, or by hand on any OS | Writes a run's report into a site folder, keeps the latest runs (`keep-runs`, 10 by default) and refreshes the portal |
 | `simpright-portal build-pages` | the `publish-pages` action, CI | Writes the Test Cases, Submit Scenario and Bugs pages and the portal into a site folder |
 | `simpright-portal preview` | by hand | Serves a site folder on `http://127.0.0.1:4173/` |
+| `simpright-portal open` | `npm run portal:open` | Fetches the newest published portal (`gh-pages`), serves it from git on `http://127.0.0.1:4173/`, only to this machine, and opens it in the browser |
 
 ## CI actions
 
