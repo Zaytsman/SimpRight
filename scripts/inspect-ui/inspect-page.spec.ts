@@ -15,6 +15,8 @@ import { redact } from '@utils/assertHelpers';
 
 const OUTPUT_DIR = path.join('test-results', 'inspect');
 const TEST_ID = project.testIdAttribute;
+/** The attributes apps usually mark elements with for tests: looked for when a page has none of the project's. */
+const COMMON_TEST_IDS = ['data-testid', 'data-test', 'data-test-id', 'data-qa', 'data-cy'];
 const MAX_TEXT = 80;
 /** Ids such as product-01JZ... (ULIDs) are collapsed to product-<id>, so a grid of cards is one row. */
 const RECORD_ID = /-[0-9A-HJKMNP-TV-Z]{26}$/;
@@ -186,6 +188,25 @@ function testIdTable(elements: TestIdElement[]): string {
   return lines.join('\n');
 }
 
+/**
+ * What to say when the page has no element with the project's test-id attribute: the common one it uses instead, if
+ * any, and where to set it.
+ */
+async function otherTestIds(page: Page): Promise<string[]> {
+  const found: { attribute: string; count: number }[] = [];
+  for (const attribute of COMMON_TEST_IDS.filter((name) => name !== TEST_ID)) {
+    const count = await page.locator(`[${attribute}]`).count();
+    if (count > 0) found.push({ attribute, count });
+  }
+  if (found.length === 0) return [];
+  const most = found.reduce((a, b) => (b.count > a.count ? b : a));
+  const counts = found.map(({ attribute, count }) => `${count} with \`${attribute}\``).join(', ');
+  return [
+    `No elements with \`${TEST_ID}\`, but ${counts}. If the app marks its elements with \`${most.attribute}\`, set \`testIdAttribute: '${most.attribute}'\` in \`src/config/project.ts\`.`,
+    '',
+  ];
+}
+
 test('inspect page', async ({ page, role, authMode }) => {
   const request = findInspectRequest();
   if (!request) throw new Error('No inspection requested: run it with `npm run inspect:ui -- <path>`.');
@@ -208,6 +229,7 @@ test('inspect page', async ({ page, role, authMode }) => {
     '',
     `## ${TEST_ID} elements (${elements.length})`,
     '',
+    ...(elements.length === 0 ? await otherTestIds(page) : []),
     testIdTable(elements),
     '',
     '## Accessibility tree',
