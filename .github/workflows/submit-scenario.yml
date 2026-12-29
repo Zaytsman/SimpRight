@@ -42,13 +42,13 @@ jobs:
 
       # The kit's packages (the validator and simpright-scenarios add); optional packages aren't needed.
       - name: Set up Node.js and install
-        uses: Zaytsman/SimpRightKit/actions/setup@c49c61a7dcc841db098b125be0edda08901dcb6a # v1.1.0
+        uses: Zaytsman/SimpRightKit/actions/setup@d848d91f0012a997c29888bdac9a8ed1382c0eaf # v1.2.0
         with:
           node-version: 24
           omit-optional: true
 
       - name: Check the request and open the pull request
-        uses: Zaytsman/SimpRightKit/actions/submit-scenario@c49c61a7dcc841db098b125be0edda08901dcb6a # v1.1.0
+        uses: Zaytsman/SimpRightKit/actions/submit-scenario@d848d91f0012a997c29888bdac9a8ed1382c0eaf # v1.2.0
         with:
           base: develop
           token: ${{ github.token }}
