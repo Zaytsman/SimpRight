@@ -169,7 +169,7 @@ Forks don't have access to the coverage package, so their runs have no coverage 
 | Problem | Cause and fix |
 |---|---|
 | PowerShell: *"...ps1 cannot be loaded... not digitally signed"* | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or use `npm.cmd` / `npx.cmd`, or another terminal (cmd, Git Bash). |
-| *Missing environment variables: ADMIN_USER...* | `.env` is missing or incomplete: see [step 5](#5-configure-the-secrets). |
+| *Missing environment variables: ADMIN_USER...* | On your machine, `.env` is missing or incomplete: see [step 5](#5-configure-the-secrets). In a GitHub Actions run, the repository secret with that name is missing (Settings → Secrets and variables → Actions). |
 | A login or registration returns **500**, often right at the full hour | The demo site re-seeds its data every hour, and calls fail for a minute or two. Re-run a little later. |
 | A login returns **423 Locked** | Too many wrong passwords locked the account. It unlocks after a while; don't retry in a loop. Never test wrong passwords against a shared account. |
 | *Executable doesn't exist* when UI tests start | The browser isn't installed: run `npm run install:browsers`. |

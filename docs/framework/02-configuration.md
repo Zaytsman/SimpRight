@@ -16,7 +16,7 @@ Everything that differs between environments or machines (URLs, timeouts, creden
 ## How `env.ts` loads it
 
 1. `dotenv` loads `.env` (quietly; a missing file is fine on CI).
-2. The selected JSON is read, and `resolvePlaceholders` ([`src/utils/envUtils.ts`](../../src/utils/envUtils.ts)) replaces every `${VAR}` with `process.env.VAR`. It collects **all** missing variables and throws once, so a new machine sees every gap in one message.
+2. The selected JSON is read, and `resolvePlaceholders` ([`src/utils/envUtils.ts`](../../src/utils/envUtils.ts)) replaces every `${VAR}` with `process.env.VAR`. It collects **all** missing variables and throws once, so a new machine sees every gap in one message. On GitHub the values are the repository's secrets, and a run without them stops here, before any test.
 3. Every field is validated: URLs must be `http(s)` (a trailing `/` is dropped), timeouts must be positive numbers, and each configured user needs a username and a password, under one of the roles in `src/config/roles.ts`. An unknown `TEST_ENV`, `UI_AUTH_MODE`, `uiAuthMode` or `HEADLESS` value fails with the list of allowed values.
 4. The result is `Object.freeze`d and exported as `env`. Resolved config holds passwords, so it stays in memory and is never written to disk.
 

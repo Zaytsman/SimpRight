@@ -64,7 +64,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node.js and install
-        uses: Zaytsman/SimpRightKit/actions/setup@ad7b1d26efe9ba5a8562e04aa387cfb37a8e05c4 # v1.4.0
+        uses: Zaytsman/SimpRightKit/actions/setup@236e0197dbcdcb333728214acf9f8c5b40ec60a9 # v1.4.2
         with:
           node-version: 24
           # Lets npm ci install the optional private coverage package with the token below.
@@ -83,7 +83,7 @@ jobs:
       - name: Run tests
         id: tests
         continue-on-error: true
-        uses: Zaytsman/SimpRightKit/actions/run-tests@ad7b1d26efe9ba5a8562e04aa387cfb37a8e05c4 # v1.4.0
+        uses: Zaytsman/SimpRightKit/actions/run-tests@236e0197dbcdcb333728214acf9f8c5b40ec60a9 # v1.4.2
         with:
           project: ${{ inputs.project }}
           paths: ${{ inputs.paths }}
@@ -92,7 +92,7 @@ jobs:
 
       - name: Publish report to GitHub Pages
         if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
-        uses: Zaytsman/SimpRightKit/actions/publish-run@ad7b1d26efe9ba5a8562e04aa387cfb37a8e05c4 # v1.4.0
+        uses: Zaytsman/SimpRightKit/actions/publish-run@236e0197dbcdcb333728214acf9f8c5b40ec60a9 # v1.4.2
         with:
           run-id: ${{ inputs.family }}
           keep: ${{ inputs.keep-runs }}
@@ -115,5 +115,10 @@ jobs:
         env:
           FAMILY: ${{ inputs.family }}
         run: |
-          echo "::error::Tests failed. Report: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/${FAMILY}/run-${GITHUB_RUN_NUMBER}/"
+          # No report when the tests never started, such as with a secret missing: then there is no page to link to.
+          if [ -f playwright-report/index.html ]; then
+            echo "::error::Tests failed. Report: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/${FAMILY}/run-${GITHUB_RUN_NUMBER}/ (with GitHub Pages off: npm run portal:open, then ${FAMILY}, run ${GITHUB_RUN_NUMBER})"
+          else
+            echo "::error::The tests did not start, so there is no report. The Run tests step above says why."
+          fi
           exit 1
