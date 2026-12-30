@@ -32,7 +32,7 @@ jobs:
       # Without a token npm skips the optional private package (GitHub Packages answers 401), as in forks.
       # --omit=optional would also drop TypeScript's compiler, which comes as an optional platform package.
       - name: Set up Node.js and install
-        uses: Zaytsman/SimpRightKit/actions/setup@ad7b1d26efe9ba5a8562e04aa387cfb37a8e05c4 # v1.4.0
+        uses: Zaytsman/SimpRightKit/actions/setup@236e0197dbcdcb333728214acf9f8c5b40ec60a9 # v1.4.2
         with:
           node-version: 24
 

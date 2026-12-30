@@ -27,7 +27,7 @@ export function resolvePlaceholders<T>(value: T, source: NodeJS.ProcessEnv = pro
 
   const result = walk(value) as T;
   if (missing.size > 0) {
-    throw new Error(`Missing environment variables: ${[...missing].join(', ')}. Add them to .env.`);
+    throw new Error(`Missing environment variables: ${[...missing].join(', ')}. Add them to .env, or on GitHub to the repository's secrets.`);
   }
   return result;
 }

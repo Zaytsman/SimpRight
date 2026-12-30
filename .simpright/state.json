@@ -1,5 +1,5 @@
 {
-  "kit": "1.4.0",
+  "kit": "1.4.2",
   "files": {
     ".claude/agents/simpright-qa-api-contract-writer.md": "sha256-522205358a2c171b9cc7897b70409a9cf91d38ae3a7cbbf6301fed636428a6d0",
     ".claude/agents/simpright-qa-api-scenario-writer.md": "sha256-5ce150a6de03942ab02a77e020ade50bfb358602bf3119b8a7b203352033bec1",
@@ -10,12 +10,12 @@
     ".claude/agents/simpright-qa-test-reviewer.md": "sha256-15112fa1bb9422ba0ac6af72d7fa772421d5f09bf7d8c9eba3b5c7b789f19670",
     ".claude/agents/simpright-qa-ui-scenario-writer.md": "sha256-270799de3754bb63f85b73313deb918f9fee23f15c4f6d5990fd91e626d350bb",
     ".claude/agents/simpright-qa-ui-test-engineer.md": "sha256-c9adc1ad61cdb1ec3274687ff7ca9981ab00644c34c8f56c5f11a9e6ffdfa997",
-    ".claude/simpright-qa/how-to-ask.md": "sha256-35e0ecd97476917bccdbb26bce8fc4887d1c67f4ad6420c5f1185f34e655d990",
+    ".claude/simpright-qa/how-to-ask.md": "sha256-576561e62cc31f1d012af9cc068518d2566f742d016c6d30ab867b2eaa215b80",
     ".claude/simpright-qa/README.md": "sha256-617f87bf0da015c9dc98fcb07861126463c95074914dc1bc80835789ba7c348e",
-    ".claude/simpright/github.md": "sha256-5aa1efa0da1b8a3974a91af847d9baa38251da7b4d980773c363751d565da54a",
-    ".claude/simpright/how-to-ask.md": "sha256-35e0ecd97476917bccdbb26bce8fc4887d1c67f4ad6420c5f1185f34e655d990",
+    ".claude/simpright/github.md": "sha256-ad5eb56941f3a73c684b46ef2ecdd4c18d3a3057f157ba82f97b9cd4bbca4b31",
+    ".claude/simpright/how-to-ask.md": "sha256-576561e62cc31f1d012af9cc068518d2566f742d016c6d30ab867b2eaa215b80",
     ".claude/simpright/README.md": "sha256-bbeff92b9c8052d45b0e34fc1785b7bf3532eb0889cbf5b05f7af4f070c8b826",
-    ".claude/skills/simpright-doctor/SKILL.md": "sha256-95b85c35a134f80636af497dc654732c2b143dd5d76bddb94c652342e2bdffb9",
+    ".claude/skills/simpright-doctor/SKILL.md": "sha256-01735256a1c45584c9f81c02ef05fac150c3421e9a7a6956f8155c8283b3bc01",
     ".claude/skills/simpright-qa-analyze-requirements/references/analysis-format.md": "sha256-0f5878b896a2866b333a3738690dd21dc9591aa74b86f6e24648cf780128bd50",
     ".claude/skills/simpright-qa-analyze-requirements/references/layer-rules.md": "sha256-4e09376678b0fc713ec34bf17777565da5fe50a9031641635d4780cee2a90acf",
     ".claude/skills/simpright-qa-analyze-requirements/SKILL.md": "sha256-bb57a253fc378fde9b5cffebd683d6b8e13667b65085ac4aa5e2a935ad148f25",
@@ -42,16 +42,16 @@
     ".claude/skills/simpright-qa-write-api-scenarios-from-steps/SKILL.md": "sha256-cb2989cec0b02f9bd24c112ad2757705c722e621287d8d5c7b65f05295ed7dc6",
     ".claude/skills/simpright-qa-write-ui-scenarios-from-steps/references/from-steps.md": "sha256-9aab20c800a969cb50f5da8a8e21ab349a390c362008258276588a0f1fd567ea",
     ".claude/skills/simpright-qa-write-ui-scenarios-from-steps/SKILL.md": "sha256-6a070e4cb28fcbe0097e0c5a08a30c898e7b4fe95c53ac39b4799732657b13b2",
-    ".claude/skills/simpright-setup/references/interview.md": "sha256-645d1ef35cbfd3f0e3e7afa7e2df5524296c55ec183cf015e2666ecf1873cee1",
+    ".claude/skills/simpright-setup/references/interview.md": "sha256-9a1c02e2304ff9c0617e5a9de10c861efc4afaa4fcb9406b337ef0ef55f8aa4f",
     ".claude/skills/simpright-setup/references/login.md": "sha256-a2f6143d6836e8939b21e00b6ce523f383307baf55648b90b0f9201bf2d44a14",
-    ".claude/skills/simpright-setup/references/parts.md": "sha256-ad9c583acc56da0e7fd8c135f436dd167212bd9e0f7e9867c91cf201c8aa80fb",
-    ".claude/skills/simpright-setup/references/project-docs.md": "sha256-d58c615ae91298c333c713998df22213bc36a785026591fe21c8edd3c202a9f8",
-    ".claude/skills/simpright-setup/SKILL.md": "sha256-71b995d914cd4c209e7f4b90509ee47c8ef9bc3673ee5c0d79a3da4e5cb5582a",
+    ".claude/skills/simpright-setup/references/parts.md": "sha256-81bbf3190acc8c893595bf00993ed5ec2a21c3a8b0330ee7768a1320a6d65583",
+    ".claude/skills/simpright-setup/references/project-docs.md": "sha256-1eba5ba0a654a434a30ab9291ddf91445820ddb5ff7c954c07e5164ca7d7c320",
+    ".claude/skills/simpright-setup/SKILL.md": "sha256-f59199e248df88948678a2da1751f869e4e8265b0fa5fbba909b2b332a3b0816",
     ".github/dependabot.yml": "sha256-feb6f7b6bc2f34c1321a1619279a62f307cff6428a19a694b9f7f445daba7128",
     ".github/ISSUE_TEMPLATE/simpright-scenario.yml": "sha256-cf76a752b34225035bfe3698a5cbe91a595d125c9a19a38700d5da8d4efaa5d0",
     ".github/workflows/custom-api-tests.yml": "sha256-3d8dd1d06aacd1a5e6f7b24bcc1df27900d383aabb468ff738f314df0acceaa5",
     ".github/workflows/custom-ui-tests.yml": "sha256-ae97a6d3d0ca815dc8cc91e76e1fd4f65c35ba19406d65bb5cb170cd4f9410a9",
-    ".github/workflows/playwright-run.yml": "sha256-de2b4356fab924272a2cd5848f15f478948fe2867bf2d16c93276b975dd0c0e9",
+    ".github/workflows/playwright-run.yml": "sha256-0d2ae353a60f29d20d2196efe025932f8f1c7d10fd3c0d3651152fcea766eee6",
     ".github/workflows/pr-checks.yml": "sha256-d03f15eb0a7d775432400ecf71c3750382154d063a3aa9099998e67d107b1005",
     ".github/workflows/publish-test-cases.yml": "sha256-80f037c5c6e4dc3e034eabd8201d16c9d1b857ceb7e48b9fe9ec4e3bfef116ba",
     ".github/workflows/publish-wiki.yml": "sha256-6c81a938bb26c8b700923c634fe8a46100326ae0d9e4212d40bb0f8fee23b4d9",
@@ -63,9 +63,9 @@
   },
   "packageJson": {
     "devDependencies": {
-      "@simpright/portal": "1.4.0",
-      "@simpright/scenarios": "1.4.0",
-      "simpright": "1.4.0"
+      "@simpright/portal": "1.4.2",
+      "@simpright/scenarios": "1.4.2",
+      "simpright": "1.4.2"
     },
     "scripts": {
       "apply": "simpright apply",
